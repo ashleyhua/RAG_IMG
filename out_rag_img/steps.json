@@ -1,0 +1,157 @@
+[
+  {
+    "id": 1,
+    "section": "Reagent Preparation",
+    "text": "Briefly centrifuge small vials at low speed prior to opening."
+  },
+  {
+    "id": 2,
+    "section": "Reagent Preparation",
+    "text": "Warm the DMSO solution at 37\u202f\u00b0C until completely thawed (~ 5 minutes), vortex briefly to create a homogenous solution, and spin down briefly to collect any contents trapped in the cap or seal."
+  },
+  {
+    "id": 3,
+    "section": "Reagent Preparation",
+    "text": "Reconstitute Developer Mix B in 220 \u00b5L Assay Buffer 2."
+  },
+  {
+    "id": 4,
+    "section": "Standard Preparation",
+    "text": "Prepare a 1 mL of 1 nmol/\u00b5L Glucose standard by diluting 10 \u00b5L of the Glucose Standard in 990 \u00b5L of Assay Buffer 2."
+  },
+  {
+    "id": 5,
+    "section": "Standard Preparation",
+    "text": "Prepare standard curve dilution as described in the table in a microplate or microcentrifuge tubes."
+  },
+  {
+    "id": 6,
+    "section": "Sample Preparation",
+    "text": "Harvest the amount of cells necessary for each assay (initial recommendation = 2 x 106 cells)."
+  },
+  {
+    "id": 7,
+    "section": "Sample Preparation",
+    "text": "Wash cells with cold PBS."
+  },
+  {
+    "id": 8,
+    "section": "Sample Preparation",
+    "text": "Resuspend cells in 100 \u00b5L of Assay Buffer 2."
+  },
+  {
+    "id": 9,
+    "section": "Sample Preparation",
+    "text": "Homogenize cells quickly by pipetting up and down a few times."
+  },
+  {
+    "id": 10,
+    "section": "Sample Preparation",
+    "text": "Centrifuge 2 minutes at 4\u00b0C at top speed in a cold microcentrifuge to remove any insoluble material."
+  },
+  {
+    "id": 11,
+    "section": "Sample Preparation",
+    "text": "Collect supernatant and transfer to a clean tube."
+  },
+  {
+    "id": 12,
+    "section": "Sample Preparation",
+    "text": "Remove enzymes from sample by using Deproteinizing Sample Preparation Kit \u2013 TCA (ab204708)."
+  },
+  {
+    "id": 13,
+    "section": "Sample Preparation",
+    "text": "Harvest the amount of tissue necessary for each assay (initial recommendation = 10 mg tissue)."
+  },
+  {
+    "id": 14,
+    "section": "Sample Preparation",
+    "text": "Wash tissue in cold PBS."
+  },
+  {
+    "id": 15,
+    "section": "Sample Preparation",
+    "text": "Resuspend tissue in 100 \u00b5L of Assay Buffer 2."
+  },
+  {
+    "id": 16,
+    "section": "Sample Preparation",
+    "text": "Homogenize tissue with a Dounce homogenizer or pestle sitting on ice, with 10 \u2013 15 passes."
+  },
+  {
+    "id": 17,
+    "section": "Sample Preparation",
+    "text": "Centrifuge sample for 2 \u2013 5 minutes at top speed at 4\u00b0C in a cold microcentrifuge to remove any insoluble material."
+  },
+  {
+    "id": 18,
+    "section": "Sample Preparation",
+    "text": "Collect supernatant and transfer to a clean tube."
+  },
+  {
+    "id": 19,
+    "section": "Sample Preparation",
+    "text": "Remove enzymes from sample by using Deproteinizing Sample Preparation Kit \u2013 TCA (ab204708)."
+  },
+  {
+    "id": 20,
+    "section": "Sample Preparation",
+    "text": "Add sample to the spin column, centrifuge at 10,000 x g for 10 minutes at 4\u00b0C and collect the filtrate."
+  },
+  {
+    "id": 21,
+    "section": "Alternative Deproteinization Protocol",
+    "text": "Add PCA to a final concentration of 1M in the homogenate solution and vortex briefly to mix well."
+  },
+  {
+    "id": 22,
+    "section": "Alternative Deproteinization Protocol",
+    "text": "Incubate on ice for 5 minutes."
+  },
+  {
+    "id": 23,
+    "section": "Alternative Deproteinization Protocol",
+    "text": "Centrifuge samples at 13,000 x g for 2 minutes at 4\u00b0C in a cold centrifuge and transfer supernatant to a fresh tube."
+  },
+  {
+    "id": 24,
+    "section": "Alternative Deproteinization Protocol",
+    "text": "Precipitate excess PCA by adding ice-cold 2M KOH that equals 34% of the supernatant to your sample and vortexing briefly."
+  },
+  {
+    "id": 25,
+    "section": "Alternative Deproteinization Protocol",
+    "text": "Adjust pH with 0.1 M KOH or PCA if necessary."
+  },
+  {
+    "id": 26,
+    "section": "Alternative Deproteinization Protocol",
+    "text": "Centrifuge at 13,000 x g for 15 minutes at 4\u00b0C and collect supernatant."
+  },
+  {
+    "id": 27,
+    "section": "Assay Procedure",
+    "text": "Prepare 50 \u00b5L of Reaction Mix for each reaction."
+  },
+  {
+    "id": 28,
+    "section": "Assay Procedure",
+    "text": "Add 50 \u00b5L of Reaction Mix into each standard and sample wells."
+  },
+  {
+    "id": 29,
+    "section": "Assay Procedure",
+    "text": "Add 50 \u00b5L of Background Reaction Mix into the background control sample wells."
+  },
+  {
+    "id": 30,
+    "section": "Assay Procedure",
+    "text": "Mix and incubate at 37\u00b0C for 30 min protected from light."
+  },
+  {
+    "id": 31,
+    "section": "Assay Procedure",
+    "text": "Measure output on a microplate reader at OD 570 nm (colorimetric) or Ex/Em =535/587 nm (fluorometric)."
+  }
+]

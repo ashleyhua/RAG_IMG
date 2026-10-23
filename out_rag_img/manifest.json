@@ -1,0 +1,1025 @@
+[
+  {
+    "step_id": 1,
+    "step_text": "Briefly centrifuge small vials at low speed prior to opening.",
+    "frame_prompt": "Gloved hands hold small vials over a centrifuge.",
+    "motion_prompt": "Hands place vials in centrifuge, close lid, and briefly spin.",
+    "refs": [
+      {
+        "video_path": "videos/level_1/3521/clip_15.mp4",
+        "caption": "Briefly allow the vial to cool enough to be handled and then uncap it while swirling the vial.",
+        "score": 0.168,
+        "image": "refs/step1_ref1.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/7921afda-71ae-4b2d-b4a0-e443df35f227.jpg"
+      },
+      {
+        "video_path": "videos/level_1/59700/clip_22.mp4",
+        "caption": "Briefly spin down the tubes and put them back on ice.",
+        "score": 0.136,
+        "image": "refs/step1_ref2.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/47d0164f-88b2-476b-8486-47080b0179d9.jpg"
+      },
+      {
+        "video_path": "videos/level_1/59555/clip_8.mp4",
+        "caption": "Cover the opening of the vial with plastic paraffin film, and sonicate the vial contents in an ultrasonic bath at 120 watts for at least one hour.",
+        "score": 0.134,
+        "image": "refs/step1_ref3.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/4ab6d87d-16ce-4038-9ce4-a65660f4809b.jpg"
+      }
+    ],
+    "frame": "frames/step1_rag_img.jpeg",
+    "frame_url": "https://d2h7xmz5gqybh9.cloudfront.net/output/6ded0502-a8e7-4a35-b210-61ee56a1fc42.jpeg",
+    "baseline_frame": null,
+    "video": null
+  },
+  {
+    "step_id": 2,
+    "step_text": "Warm the DMSO solution at 37\u202f\u00b0C until completely thawed (~ 5 minutes), vortex briefly to create a homogenous solution, and spin down briefly to collect any contents trapped in the cap or seal.",
+    "frame_prompt": "Gloved hands hold a small vial of OxiRed\u2122 Probe in DMSO, a clear colorless liquid, over a 37\u00b0C heat source on the lab bench.",
+    "motion_prompt": "Hands briefly vortex the vial, then spin it down, collecting contents trapped in the cap or seal.",
+    "refs": [
+      {
+        "video_path": "videos/level_1/59700/clip_22.mp4",
+        "caption": "Briefly spin down the tubes and put them back on ice.",
+        "score": 0.296,
+        "image": "refs/step2_ref1.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/5185de67-5c44-45a9-91b9-a63c7f7e7ab5.jpg"
+      },
+      {
+        "video_path": "videos/level_1/57385/clip_10.mp4",
+        "caption": "Next, briefly spin down the pooled hemolymph for 10 seconds.",
+        "score": 0.223,
+        "image": "refs/step2_ref2.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/36223f47-e9a0-4c58-be0d-1af5fc9bc294.jpg"
+      },
+      {
+        "video_path": "videos/level_1/57774/clip_22.mp4",
+        "caption": "Resuspend the cells in 425 microliters of digestion master mix and vortex briefly.",
+        "score": 0.203,
+        "image": "refs/step2_ref3.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/6a01e0f6-37b3-43c3-af1e-5d10c488b244.jpg"
+      }
+    ],
+    "frame": "frames/step2_rag_img.jpeg",
+    "frame_url": "https://d2h7xmz5gqybh9.cloudfront.net/output/6b208b62-bad6-44d4-9994-a6c3a9cb0b7e.jpeg",
+    "baseline_frame": null,
+    "video": null
+  },
+  {
+    "step_id": 3,
+    "step_text": "Reconstitute Developer Mix B in 220 \u00b5L Assay Buffer 2.",
+    "frame_prompt": "Gloved hands hold a vial of Developer Mix B and a pipette above a tube with 220 \u00b5L of clear Assay Buffer 2.",
+    "motion_prompt": "Pipette tips enter the tube, and the Assay Buffer 2 is slowly released into the vial, reconstituting the Developer Mix B.",
+    "refs": [
+      {
+        "video_path": "videos/level_1/58892/clip_27.mp4",
+        "caption": "Pipette the appropriate amount of assay buffer into each well of the assay plate.",
+        "score": 0.32,
+        "image": "refs/step3_ref1.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/adb1864f-b0ae-4e1a-b82b-e363f29c0cad.jpg"
+      },
+      {
+        "video_path": "videos/level_1/58283/clip_12.mp4",
+        "caption": "Grow these colonies in a shaking incubator at 220 rpm in 37 degree Celsius for 16 hours.",
+        "score": 0.134,
+        "image": "refs/step3_ref2.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/01c41de1-5525-454f-b602-197888e34290.jpg"
+      },
+      {
+        "video_path": "videos/level_1/61013/clip_19.mp4",
+        "caption": "Remove the wafer from the developer and immerse it in deionized water for one minute.",
+        "score": 0.131,
+        "image": "refs/step3_ref3.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/6e4df59c-31dc-4e0a-a3fd-72016f0ab805.jpg"
+      }
+    ],
+    "frame": "frames/step3_rag_img.jpeg",
+    "frame_url": "https://d2h7xmz5gqybh9.cloudfront.net/output/90537384-ef9a-46ef-8286-0c62aa53f6a0.jpeg",
+    "baseline_frame": null,
+    "video": null
+  },
+  {
+    "step_id": 4,
+    "step_text": "Prepare a 1 mL of 1 nmol/\u00b5L Glucose standard by diluting 10 \u00b5L of the Glucose Standard in 990 \u00b5L of Assay Buffer 2.",
+    "frame_prompt": "Gloved hands hold a pipette and a tube of Glucose Standard (clear liquid) over a tube of Assay Buffer 2 (clear liquid).",
+    "motion_prompt": "Pipette dispenses 10 \u00b5L of Glucose Standard into 990 \u00b5L of Assay Buffer 2.",
+    "refs": [
+      {
+        "video_path": "videos/level_1/58892/clip_27.mp4",
+        "caption": "Pipette the appropriate amount of assay buffer into each well of the assay plate.",
+        "score": 0.252,
+        "image": "refs/step4_ref1.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/25c43ed1-9aab-40e2-91c6-51b739bf080e.jpg"
+      },
+      {
+        "video_path": "videos/level_1/57531/clip_26.mp4",
+        "caption": "Prepare serial dilutions of the drugs in KRB buffer, supplemented with 10X final concentration of 200 millimolar glucose.",
+        "score": 0.17,
+        "image": "refs/step4_ref2.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/1581566e-4c47-4192-9494-1ecd7ee1b585.jpg"
+      },
+      {
+        "video_path": "videos/level_1/55500/clip_8.mp4",
+        "caption": "After all of the Zirconium Chloride has dissolved, add 53.29 grams of glucose to the solution.",
+        "score": 0.146,
+        "image": "refs/step4_ref3.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/e6b3c7d8-bedd-4abb-98a1-8382ee919d65.jpg"
+      }
+    ],
+    "frame": "frames/step4_rag_img.jpeg",
+    "frame_url": "https://d2h7xmz5gqybh9.cloudfront.net/output/6597fc7f-07f2-4a6a-b157-14c5f985c28a.jpeg",
+    "baseline_frame": null,
+    "video": null
+  },
+  {
+    "step_id": 5,
+    "step_text": "Prepare standard curve dilution as described in the table in a microplate or microcentrifuge tubes.",
+    "frame_prompt": "Gloved hands hold a microplate and a pipette above a tube of Assay Buffer 2 and Glucose Standard.",
+    "motion_prompt": "Pipette tips enter the frame, and hands pipette Glucose Standard into the microplate wells.",
+    "refs": [
+      {
+        "video_path": "videos/level_1/58644/clip_13.mp4",
+        "caption": "Prepare the standard protein mixture and the E. coli sample as described in the text protocol.",
+        "score": 0.251,
+        "image": "refs/step5_ref1.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/6da2db05-2dee-4c40-9dc0-9f6984aedd0a.jpg"
+      },
+      {
+        "video_path": "videos/level_1/54611/clip_49.mp4",
+        "caption": "Load the vials containing the standard curve points and the vials containing the samples to assayed into the inlet sample tray, as described in the manufacturer's instructions.",
+        "score": 0.215,
+        "image": "refs/step5_ref2.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/6dee3bd0-e303-4ee5-9781-c4dd854d5602.jpg"
+      },
+      {
+        "video_path": "videos/level_1/56074/clip_16.mp4",
+        "caption": "Transfer one milliliter from the top of the dispersion to another clean microcentrifuge tube.",
+        "score": 0.155,
+        "image": "refs/step5_ref3.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/2d72c34c-da8f-461a-914c-9a3a1440d573.jpg"
+      }
+    ],
+    "frame": "frames/step5_rag_img.jpeg",
+    "frame_url": "https://d2h7xmz5gqybh9.cloudfront.net/output/1ea8cf51-3709-47c3-ad05-f938c3444248.jpeg",
+    "baseline_frame": null,
+    "video": null
+  },
+  {
+    "step_id": 6,
+    "step_text": "Harvest the amount of cells necessary for each assay (initial recommendation = 2 x 106 cells).",
+    "frame_prompt": "Gloved hands hold a pipette over a tube containing a cell suspension, with a hemocytometer and a microscope in the background.",
+    "motion_prompt": "The pipette aspirates and dispenses a cell suspension into a new tube, while the hands adjust the pipette tip.",
+    "refs": [
+      {
+        "video_path": "videos/level_1/57499/clip_12.mp4",
+        "caption": "Harvest the cells by centrifugation at 1050 G and four degrees Celsius for three minutes.",
+        "score": 0.27,
+        "image": "refs/step6_ref1.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/0559aaea-b10a-4a89-ba2d-ba4697e113f2.jpg"
+      },
+      {
+        "video_path": "videos/level_1/4022/clip_46.mp4",
+        "caption": "To do this, harvest the cells with trypsin as before, then centrifuge the cell suspension at 250 times G for five minutes.",
+        "score": 0.26,
+        "image": "refs/step6_ref2.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/7739c016-46de-4cc4-9c79-dd1f7e2057f9.jpg"
+      },
+      {
+        "video_path": "videos/level_1/3608/clip_23.mp4",
+        "caption": "At 37 degrees Celsius, gently harvest the cells with a cell scraper and transfer to a 15 milliliter tube.",
+        "score": 0.237,
+        "image": "refs/step6_ref3.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/8bde3821-6b9a-4292-be4c-3fb78f71b141.jpg"
+      }
+    ],
+    "frame": "frames/step6_rag_img.jpeg",
+    "frame_url": "https://d2h7xmz5gqybh9.cloudfront.net/output/d246dda1-3962-49c0-bc34-652fa87882bf.jpeg",
+    "baseline_frame": null,
+    "video": null
+  },
+  {
+    "step_id": 7,
+    "step_text": "Wash cells with cold PBS.",
+    "frame_prompt": "Gloved hands hold a pipette and a tube of cold PBS over a cell sample on the lab bench.",
+    "motion_prompt": "Hands pipette cold PBS onto the cell sample, then gently swirl the tube.",
+    "refs": [
+      {
+        "video_path": "videos/level_1/55689/clip_8.mp4",
+        "caption": "Remove the fixation solution, and wash the cells twice with 10 milliliters of ice cold one X PBS.",
+        "score": 0.468,
+        "image": "refs/step7_ref1.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/fb77b5d1-4917-4299-a2e9-6bcde2583bca.jpg"
+      },
+      {
+        "video_path": "videos/level_1/201062/clip_25.mp4",
+        "caption": "Once incubation is complete, wash the cells in PBS and blocking buffer.",
+        "score": 0.291,
+        "image": "refs/step7_ref2.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/dd46f9d7-88e8-4368-97f8-d843757d66c6.jpg"
+      },
+      {
+        "video_path": "videos/level_1/57293/clip_5.mp4",
+        "caption": "Then add one milliliter of the ice cold PBS into the 10 centimeter tissue culture dish and use a cell scraper to harvest the cells.",
+        "score": 0.271,
+        "image": "refs/step7_ref3.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/917b78f5-3e41-4479-b23d-cfe455c2f74c.jpg"
+      }
+    ],
+    "frame": "frames/step7_rag_img.jpeg",
+    "frame_url": "https://d2h7xmz5gqybh9.cloudfront.net/output/a0dfef7e-6b91-4bbb-bed8-fd906570eb0f.jpeg",
+    "baseline_frame": null,
+    "video": null
+  },
+  {
+    "step_id": 8,
+    "step_text": "Resuspend cells in 100 \u00b5L of Assay Buffer 2.",
+    "frame_prompt": "Gloved hands hold a tube and pipette over a bench, with Assay Buffer 2 and a cell sample nearby.",
+    "motion_prompt": "Pipette tips enter the frame, and 100 \u00b5L of Assay Buffer 2 is dispensed into the tube with the cell sample.",
+    "refs": [
+      {
+        "video_path": "videos/level_1/58892/clip_27.mp4",
+        "caption": "Pipette the appropriate amount of assay buffer into each well of the assay plate.",
+        "score": 0.35,
+        "image": "refs/step8_ref1.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/c9e96dd9-bbc9-42bf-bbb4-1e13a8e8eaad.jpg"
+      },
+      {
+        "video_path": "videos/level_1/65848/clip_14.mp4",
+        "caption": "Resuspend the cells in one milliliter of PRDM.",
+        "score": 0.277,
+        "image": "refs/step8_ref2.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/f259efe7-9ff8-4be2-b88f-737ba2fcb041.jpg"
+      },
+      {
+        "video_path": "videos/level_1/201062/clip_8.mp4",
+        "caption": "Then resuspend the cells in one milliliter of culturing medium.",
+        "score": 0.24,
+        "image": "refs/step8_ref3.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/6c17af7f-34d1-4563-8161-e7c1b3efafd5.jpg"
+      }
+    ],
+    "frame": "frames/step8_rag_img.jpeg",
+    "frame_url": "https://d2h7xmz5gqybh9.cloudfront.net/output/43dd3608-eb0e-4d40-818d-7dd8e7365e24.jpeg",
+    "baseline_frame": null,
+    "video": null
+  },
+  {
+    "step_id": 9,
+    "step_text": "Homogenize cells quickly by pipetting up and down a few times.",
+    "frame_prompt": "Gloved hands hold a pipette over a tube containing 100 \u00b5L of Assay Buffer 2 with cells.",
+    "motion_prompt": "Pipette moves up and down a few times, homogenizing the cells.",
+    "refs": [
+      {
+        "video_path": "videos/level_1/58283/clip_26.mp4",
+        "caption": "Dilute eight microliters of lipid transfection reagent into each tube, and mix by thoroughly pipetting up and down six times.",
+        "score": 0.415,
+        "image": "refs/step9_ref1.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/2959b117-e0ae-494b-9bc8-111c8680e304.jpg"
+      },
+      {
+        "video_path": "videos/level_1/58223/clip_22.mp4",
+        "caption": "After removing the supernatant with a pipette, resuspend the cells in two milliliters of pre-chilled lysis buffer by pipetting up and down five or six times while keeping the tube on ice.",
+        "score": 0.372,
+        "image": "refs/step9_ref2.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/4037486b-df5e-49d2-81fd-b702da699089.jpg"
+      },
+      {
+        "video_path": "videos/level_1/58882/clip_50.mp4",
+        "caption": "Mix each reaction by pipetting up and down and transfer two microliters of each reaction into the wells containing HEPES.",
+        "score": 0.31,
+        "image": "refs/step9_ref3.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/9ea8440d-597d-4911-a6ab-59727f1bc865.jpg"
+      }
+    ],
+    "frame": "frames/step9_rag_img.jpeg",
+    "frame_url": "https://d2h7xmz5gqybh9.cloudfront.net/output/bed355fb-9c10-4284-9f96-1ab02aed5f3f.jpeg",
+    "baseline_frame": null,
+    "video": null
+  },
+  {
+    "step_id": 10,
+    "step_text": "Centrifuge 2 minutes at 4\u00b0C at top speed in a cold microcentrifuge to remove any insoluble material.",
+    "frame_prompt": "Gloved hands hold a microcentrifuge tube containing a cloudy cell sample in Assay Buffer 2, in front of a cold microcentrifuge.",
+    "motion_prompt": "Hands place the tube in the microcentrifuge, close the lid, and start the centrifugation.",
+    "refs": [
+      {
+        "video_path": "videos/level_1/58334/clip_28.mp4",
+        "caption": "After the spin, transfer the supernatant to fresh microtubes, and repeat the centrifugation to remove any remaining insoluble material.",
+        "score": 0.299,
+        "image": "refs/step10_ref1.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/3e6dbd1d-32e8-4275-9262-4c0919a9e503.jpg"
+      },
+      {
+        "video_path": "videos/level_1/65086/clip_7.mp4",
+        "caption": "Transfer the cell suspension to the plate and centrifuge it for three minutes at 120g.",
+        "score": 0.193,
+        "image": "refs/step10_ref2.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/9506c245-bd20-46af-87e4-f2f864605a9a.jpg"
+      },
+      {
+        "video_path": "videos/level_1/52411/clip_36.mp4",
+        "caption": "Next, transfer the volume required to obtain the appropriate number of cells to a new tube and centrifuge for five minutes.",
+        "score": 0.144,
+        "image": "refs/step10_ref3.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/4b88291a-47e7-4884-b8ec-b790c6db2931.jpg"
+      }
+    ],
+    "frame": "frames/step10_rag_img.jpeg",
+    "frame_url": "https://d2h7xmz5gqybh9.cloudfront.net/output/f635d7d4-e9b8-4b42-b83d-b81b43a3ece4.jpeg",
+    "baseline_frame": null,
+    "video": null
+  },
+  {
+    "step_id": 11,
+    "step_text": "Collect supernatant and transfer to a clean tube.",
+    "frame_prompt": "Gloved hands hold a pipette above a microcentrifuge tube containing a clear supernatant and a pellet, with another empty tube nearby.",
+    "motion_prompt": "Pipette slowly descends into the tube, aspirates the supernatant, and transfers it to the clean tube.",
+    "refs": [
+      {
+        "video_path": "videos/level_1/57531/clip_30.mp4",
+        "caption": "Once the stimulation is over, collect the supernatants and transfer them to labeled 1.5 milliliter centrifuge tubes.",
+        "score": 0.546,
+        "image": "refs/step11_ref1.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/c4ca64bb-4c1c-4c7b-91fe-f7ed3699a9a7.jpg"
+      },
+      {
+        "video_path": "videos/level_1/53618/clip_33.mp4",
+        "caption": "Collect the supernatant and filter through a 0.2 micron filter.",
+        "score": 0.319,
+        "image": "refs/step11_ref2.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/003e43cc-6798-4db3-96c4-efd283818d6d.jpg"
+      },
+      {
+        "video_path": "videos/level_1/62107/clip_30.mp4",
+        "caption": "While the samples are still warm, collect the supernatant containing the proteins.",
+        "score": 0.306,
+        "image": "refs/step11_ref3.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/198753c2-8770-4122-a01a-36cfab4d3710.jpg"
+      }
+    ],
+    "frame": "frames/step11_rag_img.jpeg",
+    "frame_url": "https://d2h7xmz5gqybh9.cloudfront.net/output/0140f7f2-3795-4b9a-aeda-1179760fa066.jpeg",
+    "baseline_frame": null,
+    "video": null
+  },
+  {
+    "step_id": 12,
+    "step_text": "Remove enzymes from sample by using Deproteinizing Sample Preparation Kit \u2013 TCA (ab204708).",
+    "frame_prompt": "Gloved hands hold a tube with cell sample and a Deproteinizing Sample Preparation Kit \u2013 TCA (ab204708) box nearby.",
+    "motion_prompt": "Hands open the kit box, revealing its contents, including a TCA solution bottle and other equipment.",
+    "refs": [
+      {
+        "video_path": "videos/level_1/53021/clip_8.mp4",
+        "caption": "Perform all sample preparation in an Argonne glove box where the water and oxygen levels are controlled and remain less than five parts per million dissolve.",
+        "score": 0.209,
+        "image": "refs/step12_ref1.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/22f4c7ca-49d9-49da-8832-2fbaa3b77afc.jpg"
+      },
+      {
+        "video_path": "videos/level_1/64175/clip_9.mp4",
+        "caption": "Add 50 microliters of enzyme P from the neural tissue dissociation kit and 30 microliters of previously prepared enzyme mix to each C tube.",
+        "score": 0.181,
+        "image": "refs/step12_ref2.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/741ed7e3-5d84-4c2c-be91-5dc514c71f41.jpg"
+      },
+      {
+        "video_path": "videos/level_1/63779/clip_17.mp4",
+        "caption": "To the sample, add 300 to 600 microliters of 10% aqueous Trichloroacetic acid or TCA.",
+        "score": 0.164,
+        "image": "refs/step12_ref3.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/7b050b0b-4903-4b1f-bf53-56cefd1a553c.jpg"
+      }
+    ],
+    "frame": "frames/step12_rag_img.jpeg",
+    "frame_url": "https://d2h7xmz5gqybh9.cloudfront.net/output/dea20566-8112-4c40-be64-1708aec25b05.jpeg",
+    "baseline_frame": null,
+    "video": null
+  },
+  {
+    "step_id": 13,
+    "step_text": "Harvest the amount of tissue necessary for each assay (initial recommendation = 10 mg tissue).",
+    "frame_prompt": "Gloved hands hold forceps over a petri dish containing tissue on a lab bench.",
+    "motion_prompt": "Hands use forceps to harvest tissue from the petri dish.",
+    "refs": [
+      {
+        "video_path": "videos/level_1/54661/clip_31.mp4",
+        "caption": "Place 10 mg of each mixture into a crucible.",
+        "score": 0.359,
+        "image": "refs/step13_ref1.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/74e3788d-fa34-4626-9334-c990488c803b.jpg"
+      },
+      {
+        "video_path": "videos/level_1/62853/clip_12.mp4",
+        "caption": "Adjust the protein concentration to 10 mg/ml with ice-cold SEM buffer.",
+        "score": 0.248,
+        "image": "refs/step13_ref2.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/9771b5a4-80f4-4bbb-ac69-57119eab0ee7.jpg"
+      },
+      {
+        "video_path": "videos/level_1/61876/clip_23.mp4",
+        "caption": "Then use a thin strip of tape or a tissue to move the legs to the front as necessary.",
+        "score": 0.157,
+        "image": "refs/step13_ref3.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/e1152947-f44e-4578-abf4-1bbc29e10c0d.jpg"
+      }
+    ],
+    "frame": "frames/step13_rag_img.jpeg",
+    "frame_url": "https://d2h7xmz5gqybh9.cloudfront.net/output/fc7a705f-2ea6-4027-8b06-d57bff71b2a4.jpeg",
+    "baseline_frame": null,
+    "video": null
+  },
+  {
+    "step_id": 14,
+    "step_text": "Wash tissue in cold PBS.",
+    "frame_prompt": "Gloved hands hold tissue over a petri dish filled with cold PBS (clear liquid).",
+    "motion_prompt": "Hands gently submerge tissue into PBS, then lift and shake it briefly.",
+    "refs": [
+      {
+        "video_path": "videos/level_1/55689/clip_8.mp4",
+        "caption": "Remove the fixation solution, and wash the cells twice with 10 milliliters of ice cold one X PBS.",
+        "score": 0.363,
+        "image": "refs/step14_ref1.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/24c25f02-7570-444a-bbab-a5026a7e6ae6.jpg"
+      },
+      {
+        "video_path": "videos/level_1/57293/clip_5.mp4",
+        "caption": "Then add one milliliter of the ice cold PBS into the 10 centimeter tissue culture dish and use a cell scraper to harvest the cells.",
+        "score": 0.309,
+        "image": "refs/step14_ref2.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/03db22e1-0e6a-4e63-b114-1de176c0b3f3.jpg"
+      },
+      {
+        "video_path": "videos/level_1/52325/clip_33.mp4",
+        "caption": "Collect the plate of 3D organotypic tissue inserts from the incubator and wash each insert on the plate three times with cold PBS and aspirate the PBS with a past pipette between washes.",
+        "score": 0.297,
+        "image": "refs/step14_ref3.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/afc1a180-b371-4820-bc62-a4322d5e98ce.jpg"
+      }
+    ],
+    "frame": "frames/step14_rag_img.jpeg",
+    "frame_url": "https://d2h7xmz5gqybh9.cloudfront.net/output/3ef34352-c1c8-4c61-a8d8-b0d9b0ad1055.jpeg",
+    "baseline_frame": null,
+    "video": null
+  },
+  {
+    "step_id": 15,
+    "step_text": "Resuspend tissue in 100 \u00b5L of Assay Buffer 2.",
+    "frame_prompt": "Gloved hands hold a tube with tissue over a 100 \u00b5L Assay Buffer 2 in a microcentrifuge tube.",
+    "motion_prompt": "Hands pipette Assay Buffer 2 into the tube with tissue, resuspending it.",
+    "refs": [
+      {
+        "video_path": "videos/level_1/50327/clip_29.mp4",
+        "caption": "After removing the PBS resuspend the tissue in 0.2%.",
+        "score": 0.417,
+        "image": "refs/step15_ref1.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/9d01e9ce-b0cc-4d29-89ba-3b7e97ea68b2.jpg"
+      },
+      {
+        "video_path": "videos/level_1/58892/clip_27.mp4",
+        "caption": "Pipette the appropriate amount of assay buffer into each well of the assay plate.",
+        "score": 0.367,
+        "image": "refs/step15_ref2.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/f2e0ef3c-dde2-4126-a743-20fd14c9b70c.jpg"
+      },
+      {
+        "video_path": "videos/level_1/54863/clip_10.mp4",
+        "caption": "Once the oligonucleotides have been prepared, resuspend them in 1x Tris-EDTA buffer to a final concentration of 100 micromolar.",
+        "score": 0.115,
+        "image": "refs/step15_ref3.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/786f689a-ad18-432b-a075-cde6c3c11293.jpg"
+      }
+    ],
+    "frame": "frames/step15_rag_img.jpeg",
+    "frame_url": "https://d2h7xmz5gqybh9.cloudfront.net/output/de62dd2f-6787-4999-850e-62dd886875ee.jpeg",
+    "baseline_frame": null,
+    "video": null
+  },
+  {
+    "step_id": 16,
+    "step_text": "Homogenize tissue with a Dounce homogenizer or pestle sitting on ice, with 10 \u2013 15 passes.",
+    "frame_prompt": "Gloved hands hold a Dounce homogenizer and a tube with 100 \u00b5L of Assay Buffer 2 and tissue on ice.",
+    "motion_prompt": "Hands move the Dounce homogenizer up and down 10-15 times to homogenize the tissue.",
+    "refs": [
+      {
+        "video_path": "videos/level_1/56013/clip_10.mp4",
+        "caption": "Add seven volumes of ice cold 1% formaldehyde and PBS and homogenize the samples on ice using a probe tissue homogenizer.",
+        "score": 0.218,
+        "image": "refs/step16_ref1.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/507308fd-5e00-4a9b-8120-d354771d337c.jpg"
+      },
+      {
+        "video_path": "videos/level_1/54144/clip_25.mp4",
+        "caption": "Sonicate the cells on ice for 10 seconds, and then cool the cells for 10 seconds.",
+        "score": 0.19,
+        "image": "refs/step16_ref2.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/a89409ed-43a9-419b-b95b-2d35552c624e.jpg"
+      },
+      {
+        "video_path": "videos/level_1/57499/clip_11.mp4",
+        "caption": "Then, dispense the cells into four 50 milliliter conical tubes and chill them on ice for 10 minutes.",
+        "score": 0.186,
+        "image": "refs/step16_ref3.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/266d1db9-f277-4274-9976-52cf9f9a46bb.jpg"
+      }
+    ],
+    "frame": "frames/step16_rag_img.jpeg",
+    "frame_url": "https://d2h7xmz5gqybh9.cloudfront.net/output/081f943c-c10d-498f-9ea5-1b39f569e29c.jpeg",
+    "baseline_frame": null,
+    "video": null
+  },
+  {
+    "step_id": 17,
+    "step_text": "Centrifuge sample for 2 \u2013 5 minutes at top speed at 4\u00b0C in a cold microcentrifuge to remove any insoluble material.",
+    "frame_prompt": "Gloved hands hold a microcentrifuge tube containing a cloudy sample, near a cold microcentrifuge.",
+    "motion_prompt": "The tube is inserted into the microcentrifuge, and the lid is closed, then the centrifuge is started.",
+    "refs": [
+      {
+        "video_path": "videos/level_1/58334/clip_28.mp4",
+        "caption": "After the spin, transfer the supernatant to fresh microtubes, and repeat the centrifugation to remove any remaining insoluble material.",
+        "score": 0.278,
+        "image": "refs/step17_ref1.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/ba676f99-e365-421e-b484-2a62e924f76b.jpg"
+      },
+      {
+        "video_path": "videos/level_1/50191/clip_27.mp4",
+        "caption": "Next, centrifuge the sample at 700 times G for 10 minutes.",
+        "score": 0.212,
+        "image": "refs/step17_ref2.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/09c706bc-6abc-4e3b-8e01-c3da939e6fa7.jpg"
+      },
+      {
+        "video_path": "videos/level_1/56013/clip_21.mp4",
+        "caption": "Then centrifuge the samples at 1,000 times g for 10 minutes at four degrees Celsius.",
+        "score": 0.206,
+        "image": "refs/step17_ref3.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/e5ab10d9-887f-47fa-96c6-4a935188ed95.jpg"
+      }
+    ],
+    "frame": "frames/step17_rag_img.jpeg",
+    "frame_url": "https://d2h7xmz5gqybh9.cloudfront.net/output/e978b935-d60a-4bef-8de2-aa759b561fc3.jpeg",
+    "baseline_frame": null,
+    "video": null
+  },
+  {
+    "step_id": 18,
+    "step_text": "Collect supernatant and transfer to a clean tube.",
+    "frame_prompt": "Gloved hands hold a microcentrifuge tube with supernatant and a clean tube nearby.",
+    "motion_prompt": "Hands pipette supernatant from one tube to the other.",
+    "refs": [
+      {
+        "video_path": "videos/level_1/57531/clip_30.mp4",
+        "caption": "Once the stimulation is over, collect the supernatants and transfer them to labeled 1.5 milliliter centrifuge tubes.",
+        "score": 0.546,
+        "image": "refs/step18_ref1.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/8da7b99b-439f-45eb-a520-b60c8ae44845.jpg"
+      },
+      {
+        "video_path": "videos/level_1/53618/clip_33.mp4",
+        "caption": "Collect the supernatant and filter through a 0.2 micron filter.",
+        "score": 0.319,
+        "image": "refs/step18_ref2.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/3c87d67b-117c-4ac3-9ba8-866b52dc6ea7.jpg"
+      },
+      {
+        "video_path": "videos/level_1/62107/clip_30.mp4",
+        "caption": "While the samples are still warm, collect the supernatant containing the proteins.",
+        "score": 0.306,
+        "image": "refs/step18_ref3.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/504bca50-23d5-41fa-a231-6d506b974179.jpg"
+      }
+    ],
+    "frame": "frames/step18_rag_img.jpeg",
+    "frame_url": "https://d2h7xmz5gqybh9.cloudfront.net/output/7e6656b1-c51e-4343-bc93-0006bfe5bbe1.jpeg",
+    "baseline_frame": null,
+    "video": null
+  },
+  {
+    "step_id": 19,
+    "step_text": "Remove enzymes from sample by using Deproteinizing Sample Preparation Kit \u2013 TCA (ab204708).",
+    "frame_prompt": "Gloved hands hold a tube with cell sample supernatant and a Deproteinizing Sample Preparation Kit \u2013 TCA (ab204708) box nearby.",
+    "motion_prompt": "Hands open the kit box, revealing a TCA-containing vial, and prepare to add TCA to the sample tube.",
+    "refs": [
+      {
+        "video_path": "videos/level_1/53021/clip_8.mp4",
+        "caption": "Perform all sample preparation in an Argonne glove box where the water and oxygen levels are controlled and remain less than five parts per million dissolve.",
+        "score": 0.209,
+        "image": "refs/step19_ref1.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/7308ed03-2749-47a4-a24b-d6dcfc9fbcb6.jpg"
+      },
+      {
+        "video_path": "videos/level_1/64175/clip_9.mp4",
+        "caption": "Add 50 microliters of enzyme P from the neural tissue dissociation kit and 30 microliters of previously prepared enzyme mix to each C tube.",
+        "score": 0.181,
+        "image": "refs/step19_ref2.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/3cc67b53-8212-4be0-a1e1-09d617f5b34c.jpg"
+      },
+      {
+        "video_path": "videos/level_1/63779/clip_17.mp4",
+        "caption": "To the sample, add 300 to 600 microliters of 10% aqueous Trichloroacetic acid or TCA.",
+        "score": 0.164,
+        "image": "refs/step19_ref3.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/f04d5f83-3ada-4187-8483-acc8612714c5.jpg"
+      }
+    ],
+    "frame": "frames/step19_rag_img.jpeg",
+    "frame_url": "https://d2h7xmz5gqybh9.cloudfront.net/output/a6caac70-e1ab-4a87-a873-2ab16e4b0663.jpeg",
+    "baseline_frame": null,
+    "video": null
+  },
+  {
+    "step_id": 20,
+    "step_text": "Add sample to the spin column, centrifuge at 10,000 x g for 10 minutes at 4\u00b0C and collect the filtrate.",
+    "frame_prompt": "Gloved hands hold a 10kD Spin Column and a biological fluid sample over a lab bench.",
+    "motion_prompt": "Hands add sample to the spin column, then place it in a centrifuge.",
+    "refs": [
+      {
+        "video_path": "videos/level_1/58882/clip_18.mp4",
+        "caption": "Centrifuge at 5,000 g and at 10 degrees Celsius for 10 minutes.",
+        "score": 0.329,
+        "image": "refs/step20_ref1.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/af6c31ca-a3d1-4b53-94aa-5420b944c443.jpg"
+      },
+      {
+        "video_path": "videos/level_1/62964/clip_18.mp4",
+        "caption": "Centrifuge for 10 minutes, and remove the supernatant with a 10-milliliter pipette.",
+        "score": 0.262,
+        "image": "refs/step20_ref2.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/e01c4ab8-83f7-472c-b67a-5e3a194b1046.jpg"
+      },
+      {
+        "video_path": "videos/level_1/63245/clip_8.mp4",
+        "caption": "Centrifuge this sample at 10,000 G for 30 minutes at four degrees Celsius.",
+        "score": 0.247,
+        "image": "refs/step20_ref3.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/488c495f-76e6-4b76-8cce-fa48a4fadea0.jpg"
+      }
+    ],
+    "frame": "frames/step20_rag_img.jpeg",
+    "frame_url": "https://d2h7xmz5gqybh9.cloudfront.net/output/dd4437bb-1abc-47b7-9d4c-6ac4549dcfcc.jpeg",
+    "baseline_frame": null,
+    "video": null
+  },
+  {
+    "step_id": 21,
+    "step_text": "Add PCA to a final concentration of 1M in the homogenate solution and vortex briefly to mix well.",
+    "frame_prompt": "Gloved hands hold a pipette and a tube with homogenate solution, next to a bottle of ice-cold Perchloric acid (PCA) 4M.",
+    "motion_prompt": "Pipette adds PCA to the homogenate solution, then vortexes briefly to mix.",
+    "refs": [
+      {
+        "video_path": "videos/level_1/57774/clip_22.mp4",
+        "caption": "Resuspend the cells in 425 microliters of digestion master mix and vortex briefly.",
+        "score": 0.278,
+        "image": "refs/step21_ref1.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/187a6694-a2ea-4ed8-9491-aff83e770be1.jpg"
+      },
+      {
+        "video_path": "videos/level_1/54899/clip_34.mp4",
+        "caption": "Then dilute the enzyme one to forty in the 1x ligation solution and vortex it.",
+        "score": 0.232,
+        "image": "refs/step21_ref2.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/6a9c10a1-d9bd-445e-811c-e4274b250039.jpg"
+      },
+      {
+        "video_path": "videos/level_1/2355/clip_20.mp4",
+        "caption": "Once the final concentration has been adjusted, add one milliliter of mosquito cells to each well of a six.",
+        "score": 0.22,
+        "image": "refs/step21_ref3.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/9a413812-8627-40de-a440-366d804048ea.jpg"
+      }
+    ],
+    "frame": "frames/step21_rag_img.jpeg",
+    "frame_url": "https://d2h7xmz5gqybh9.cloudfront.net/output/d3bad738-978d-4563-a270-4d87a3898553.jpeg",
+    "baseline_frame": null,
+    "video": null
+  },
+  {
+    "step_id": 22,
+    "step_text": "Incubate on ice for 5 minutes.",
+    "frame_prompt": "Gloved hands hold a tube with a homogenate solution and a pipette with Perchloric acid (PCA) 4M, on ice.",
+    "motion_prompt": "Pipette tips touch the homogenate, PCA is added, and the tube is briefly vortexed.",
+    "refs": [
+      {
+        "video_path": "videos/level_1/63662/clip_20.mp4",
+        "caption": "Add 200 microliters of lysis buffer to the cell pellet and incubate on ice for 30 minutes.",
+        "score": 0.317,
+        "image": "refs/step22_ref1.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/8e85d85b-aceb-4c10-a54a-ca28a025944b.jpg"
+      },
+      {
+        "video_path": "videos/level_1/57379/clip_37.mp4",
+        "caption": "Chill the samples on ice for three minutes, then place them on the magnet and collect the supernatant containing the RNAs and discard the beads.",
+        "score": 0.234,
+        "image": "refs/step22_ref2.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/9451f9e3-f86f-4723-8511-5a09d42da179.jpg"
+      },
+      {
+        "video_path": "videos/level_1/50210/clip_11.mp4",
+        "caption": "After washing, transfer the intestinal fragments to EDTA chelation, buffer, and incubate on ice for 60 minutes after chelation, most of the normal intestinal epithelial cells will be detached while tumor cells will remain attached to the mechy.",
+        "score": 0.17,
+        "image": "refs/step22_ref3.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/6d726632-6fca-4374-b25a-5d5a0901379b.jpg"
+      }
+    ],
+    "frame": "frames/step22_rag_img.jpeg",
+    "frame_url": "https://d2h7xmz5gqybh9.cloudfront.net/output/e72d162c-fdba-4c4b-be10-27836ee3536d.jpeg",
+    "baseline_frame": null,
+    "video": null
+  },
+  {
+    "step_id": 23,
+    "step_text": "Centrifuge samples at 13,000 x g for 2 minutes at 4\u00b0C in a cold centrifuge and transfer supernatant to a fresh tube.",
+    "frame_prompt": "Gloved hands hold a tube with a clear, colorless liquid (sample with PCA) over a cold centrifuge, next to a fresh, empty tube.",
+    "motion_prompt": "Hands place the tube in the centrifuge, close the lid, and start the centrifuge, then remove the tube and pour the clear supernatant into the fresh tube.",
+    "refs": [
+      {
+        "video_path": "videos/level_1/55689/clip_39.mp4",
+        "caption": "Then, transfer the supernatant to a fresh tube with the aid of the magnetic stand.",
+        "score": 0.392,
+        "image": "refs/step23_ref1.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/6d3b79f1-9457-4909-b0c0-b114e2525439.jpg"
+      },
+      {
+        "video_path": "videos/level_1/61231/clip_6.mp4",
+        "caption": "After 10 minutes at room temperature, centrifuge the samples and transfer the supernatant to a new 1.5 milliliter tube.",
+        "score": 0.322,
+        "image": "refs/step23_ref2.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/386e1983-9754-447f-8e03-0aa839ebff63.jpg"
+      },
+      {
+        "video_path": "videos/level_1/58239/clip_29.mp4",
+        "caption": "Once the beads and liquid are separated, transfer the supernatants to a fresh tube to obtain the cleaned PCR product.",
+        "score": 0.3,
+        "image": "refs/step23_ref3.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/64d06d28-c581-4603-bd03-24367ebfd136.jpg"
+      }
+    ],
+    "frame": "frames/step23_rag_img.jpeg",
+    "frame_url": "https://d2h7xmz5gqybh9.cloudfront.net/output/5eeccdf2-d676-485e-a202-659d9048d156.jpeg",
+    "baseline_frame": null,
+    "video": null
+  },
+  {
+    "step_id": 24,
+    "step_text": "Precipitate excess PCA by adding ice-cold 2M KOH that equals 34% of the supernatant to your sample and vortexing briefly.",
+    "frame_prompt": "Gloved hands hold a tube with supernatant and a pipette with ice-cold 2M KOH over it.",
+    "motion_prompt": "Hands add KOH to the supernatant, then vortex briefly.",
+    "refs": [
+      {
+        "video_path": "videos/level_1/57982/clip_18.mp4",
+        "caption": "Next, resuspend the cells in five milliliters of ice cold one times PBS.",
+        "score": 0.198,
+        "image": "refs/step24_ref1.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/2db34898-3c97-4376-8de1-a290f887b20b.jpg"
+      },
+      {
+        "video_path": "videos/level_1/50867/clip_11.mp4",
+        "caption": "Then, transfer the plate on ice to the cold room and set on the benchtop.",
+        "score": 0.168,
+        "image": "refs/step24_ref2.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/6734b895-fb33-4ee5-be30-1212eb625ae2.jpg"
+      },
+      {
+        "video_path": "videos/level_1/59700/clip_22.mp4",
+        "caption": "Briefly spin down the tubes and put them back on ice.",
+        "score": 0.166,
+        "image": "refs/step24_ref3.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/43c365fc-e5f8-4e3d-bfac-bc61fe70f75c.jpg"
+      }
+    ],
+    "frame": "frames/step24_rag_img.jpeg",
+    "frame_url": "https://d2h7xmz5gqybh9.cloudfront.net/output/55246321-9d7a-467f-a9b0-5a0f93890a47.jpeg",
+    "baseline_frame": null,
+    "video": null
+  },
+  {
+    "step_id": 25,
+    "step_text": "Adjust pH with 0.1 M KOH or PCA if necessary.",
+    "frame_prompt": "Gloved hands hold a pipette and a tube with colorless 0.1 M KOH and a tube with colorless PCA, next to a sample tube on the lab bench.",
+    "motion_prompt": "Pipette tips touch the sample, adding KOH or PCA, adjusting pH.",
+    "refs": [
+      {
+        "video_path": "videos/level_1/62754/clip_21.mp4",
+        "caption": "Adjust the colloidal gold solutions to pH 5 to 12 using 0.1 mol per liter potassium carbonate.",
+        "score": 0.207,
+        "image": "refs/step25_ref1.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/a2c2a1ae-69f9-4e6b-9c6c-c5f7de44ce5d.jpg"
+      },
+      {
+        "video_path": "videos/level_1/56655/clip_22.mp4",
+        "caption": "After mounting the chamber slide containing the T cells, adjust the microscope settings to obtain TIRF or epifluorescence illumination, as necessary.",
+        "score": 0.202,
+        "image": "refs/step25_ref2.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/47263536-597c-42a2-8308-8847e89ad162.jpg"
+      },
+      {
+        "video_path": "videos/level_1/50867/clip_27.mp4",
+        "caption": "Next, add 1.5 milliliters of PBS at pH 8.6 to the apical side of filter A.",
+        "score": 0.189,
+        "image": "refs/step25_ref3.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/f7f4523a-132d-4b47-8ba9-480c018b0748.jpg"
+      }
+    ],
+    "frame": "frames/step25_rag_img.jpeg",
+    "frame_url": "https://d2h7xmz5gqybh9.cloudfront.net/output/5c9a92c8-ba99-4f88-b643-5784ca5779df.jpeg",
+    "baseline_frame": null,
+    "video": null
+  },
+  {
+    "step_id": 26,
+    "step_text": "Centrifuge at 13,000 x g for 15 minutes at 4\u00b0C and collect supernatant.",
+    "frame_prompt": "Gloved hands hold a tube with a clear, colorless liquid (sample) near a centrifuge.",
+    "motion_prompt": "The tube is placed in the centrifuge, which starts spinning at 13,000 x g, and after 15 seconds, the hands return to collect the supernatant.",
+    "refs": [
+      {
+        "video_path": "videos/level_1/62088/clip_27.mp4",
+        "caption": "Repeat this process once more centrifuging at 13,000 x g.",
+        "score": 0.326,
+        "image": "refs/step26_ref1.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/2f53d878-30b0-462e-b669-35035d016a07.jpg"
+      },
+      {
+        "video_path": "videos/level_1/56627/clip_37.mp4",
+        "caption": "Then, centrifuge at 31,000 g for 15 minutes at four degrees celsius, with slow brake.",
+        "score": 0.293,
+        "image": "refs/step26_ref2.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/084252a2-69f6-404d-8558-195161260037.jpg"
+      },
+      {
+        "video_path": "videos/level_1/57531/clip_30.mp4",
+        "caption": "Once the stimulation is over, collect the supernatants and transfer them to labeled 1.5 milliliter centrifuge tubes.",
+        "score": 0.227,
+        "image": "refs/step26_ref3.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/8d801006-28a6-45de-ba37-a49835a85eb5.jpg"
+      }
+    ],
+    "frame": "frames/step26_rag_img.jpeg",
+    "frame_url": "https://d2h7xmz5gqybh9.cloudfront.net/output/f4f0a35f-d1ec-4c5e-95a0-58a4544d77a6.jpeg",
+    "baseline_frame": null,
+    "video": null
+  },
+  {
+    "step_id": 27,
+    "step_text": "Prepare 50 \u00b5L of Reaction Mix for each reaction.",
+    "frame_prompt": "Gloved hands hold a pipette and a tube containing Assay Buffer 2, OxiRed Probe, and Developer Mix B on a lab bench.",
+    "motion_prompt": "Hands pipette 50 \u00b5L of Reaction Mix into a tube, mixing Assay Buffer 2, OxiRed Probe, and Developer Mix B.",
+    "refs": [
+      {
+        "video_path": "videos/level_1/58882/clip_50.mp4",
+        "caption": "Mix each reaction by pipetting up and down and transfer two microliters of each reaction into the wells containing HEPES.",
+        "score": 0.303,
+        "image": "refs/step27_ref1.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/b0f6d318-e85b-47e6-ac93-8ce53007cfc3.jpg"
+      },
+      {
+        "video_path": "videos/level_1/53672/clip_13.mp4",
+        "caption": "To amplify the DNA, after titrating the primers and probe according to the text protocol, prepare 22.5 microliters of reaction mix for each reaction by adding 12.5 microliters of PCR master mix, 20 micromolar forward and reverse primers, 10 micromolar of the probe, and enough ultra-pure water as required to reach 22.5 microliters.",
+        "score": 0.235,
+        "image": "refs/step27_ref2.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/f6cf08a6-4c38-4719-863f-118d7f698af5.jpg"
+      },
+      {
+        "video_path": "videos/level_1/64041/clip_26.mp4",
+        "caption": "Next, prepare a 50-milliliter tube with 10 milliliters of sterile Tryptic Soy Broth.",
+        "score": 0.226,
+        "image": "refs/step27_ref3.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/6877fde6-44ff-4e5c-822f-5a27b0a6df5b.jpg"
+      }
+    ],
+    "frame": "frames/step27_rag_img.jpeg",
+    "frame_url": "https://d2h7xmz5gqybh9.cloudfront.net/output/b82cef80-dd25-4ec7-9a96-800238b4a279.jpeg",
+    "baseline_frame": null,
+    "video": null
+  },
+  {
+    "step_id": 28,
+    "step_text": "Add 50 \u00b5L of Reaction Mix into each standard and sample wells.",
+    "frame_prompt": "Gloved hands hold a pipette and a plate with standard and sample wells, with Reaction Mix in a nearby tube.",
+    "motion_prompt": "Pipette dispenses 50 \u00b5L of Reaction Mix into each well.",
+    "refs": [
+      {
+        "video_path": "videos/level_1/61054/clip_26.mp4",
+        "caption": "Add 25 microliters of standards and samples to the wells of the 96-well plate.",
+        "score": 0.454,
+        "image": "refs/step28_ref1.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/20c32b12-e501-453f-a132-71063efa4d92.jpg"
+      },
+      {
+        "video_path": "videos/level_1/58818/clip_30.mp4",
+        "caption": "Add 50 microliters of detection solution to each sample and standards in the 96 well plate.",
+        "score": 0.258,
+        "image": "refs/step28_ref2.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/cf908431-8506-4ff1-91b0-80521b27b4e3.jpg"
+      },
+      {
+        "video_path": "videos/level_1/2465/clip_5.mp4",
+        "caption": "The final step of the procedure is performing the measurement of standards and samples.",
+        "score": 0.225,
+        "image": "refs/step28_ref3.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/ae3b50e3-8107-4dc8-b923-7eaa15fe665a.jpg"
+      }
+    ],
+    "frame": "frames/step28_rag_img.jpeg",
+    "frame_url": "https://d2h7xmz5gqybh9.cloudfront.net/output/c3fdc7ad-c033-4844-91aa-4a3dbf6d99c1.jpeg",
+    "baseline_frame": null,
+    "video": null
+  },
+  {
+    "step_id": 29,
+    "step_text": "Add 50 \u00b5L of Background Reaction Mix into the background control sample wells.",
+    "frame_prompt": "Gloved hands hold a pipette and a tube of Background Reaction Mix above a 96-well plate.",
+    "motion_prompt": "Pipette dispenses 50 \u00b5L of Background Reaction Mix into a well.",
+    "refs": [
+      {
+        "video_path": "videos/level_1/53672/clip_17.mp4",
+        "caption": "Next add 2.5 microliters of either the sample, the extraction negative control, the PCR negative control, or the positive control sample to the corresponding reaction wells.",
+        "score": 0.236,
+        "image": "refs/step29_ref1.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/236879c8-d037-49d4-9ace-c27fcffbb164.jpg"
+      },
+      {
+        "video_path": "videos/level_1/61054/clip_26.mp4",
+        "caption": "Add 25 microliters of standards and samples to the wells of the 96-well plate.",
+        "score": 0.2,
+        "image": "refs/step29_ref2.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/2bfa4510-3b1d-4645-8323-5a3720c55c95.jpg"
+      },
+      {
+        "video_path": "videos/level_1/58099/clip_26.mp4",
+        "caption": "First run a control sample of cells not infected with the mt-Keima lentivirus.",
+        "score": 0.167,
+        "image": "refs/step29_ref3.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/b649f732-edff-4099-8bce-a1dfc0510aef.jpg"
+      }
+    ],
+    "frame": "frames/step29_rag_img.jpeg",
+    "frame_url": "https://d2h7xmz5gqybh9.cloudfront.net/output/517c189b-4728-4ed5-bd35-90d9ed3b1dd2.jpeg",
+    "baseline_frame": null,
+    "video": null
+  },
+  {
+    "step_id": 30,
+    "step_text": "Mix and incubate at 37\u00b0C for 30 min protected from light.",
+    "frame_prompt": "Gloved hands hold a microplate with Reaction Mix and samples, near an incubator.",
+    "motion_prompt": "Hands place the microplate in the incubator, then close the door.",
+    "refs": [
+      {
+        "video_path": "videos/level_1/58083/clip_32.mp4",
+        "caption": "Then allow the samples to cure overnight at four degrees Celsius protected from light.",
+        "score": 0.309,
+        "image": "refs/step30_ref1.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/7e5c40bb-325d-4f60-9a4f-38cc71eeb0a6.jpg"
+      },
+      {
+        "video_path": "videos/level_1/61180/clip_20.mp4",
+        "caption": "Store them at four degrees Celsius protected from light until imaging by confocal laser scanning microscopy according to standard protocols.",
+        "score": 0.222,
+        "image": "refs/step30_ref2.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/23ec0092-d5cd-4b46-ae5a-e75c536a88df.jpg"
+      },
+      {
+        "video_path": "videos/level_1/60982/clip_50.mp4",
+        "caption": "After washing and drying the slides as previously described, add 40 microliters of freshly prepared amplification solution, protected from light, to each 14-by-14-millimeter space.",
+        "score": 0.186,
+        "image": "refs/step30_ref3.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/29ebce37-c737-42f7-91d3-3087fce29280.jpg"
+      }
+    ],
+    "frame": "frames/step30_rag_img.jpeg",
+    "frame_url": "https://d2h7xmz5gqybh9.cloudfront.net/output/8416321e-207b-4745-9e15-daa872552e80.jpeg",
+    "baseline_frame": null,
+    "video": null
+  },
+  {
+    "step_id": 31,
+    "step_text": "Measure output on a microplate reader at OD 570 nm (colorimetric) or Ex/Em =535/587 nm (fluorometric).",
+    "frame_prompt": "Gloved hands hold a 96-well plate with clear flat bottom in front of a microplate reader.",
+    "motion_prompt": "Hands place the plate into the microplate reader, and the reader's door closes.",
+    "refs": [
+      {
+        "video_path": "videos/level_1/2465/clip_48.mp4",
+        "caption": "The microplate holding platform will move toward the front of the instrument, open the door of the microplate reader and place the 96 well plate on the holding platform with the A one well toward the front and close the door of the Microplate reader.",
+        "score": 0.242,
+        "image": "refs/step31_ref1.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/e2b5a884-f2ca-44ca-ae76-a71a6df645e8.jpg"
+      },
+      {
+        "video_path": "videos/level_1/53260/clip_41.mp4",
+        "caption": "Use an organic solvent such as nm methyl perone to remove the photo resist.",
+        "score": 0.154,
+        "image": "refs/step31_ref2.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/35d19a18-1693-40b4-bd0a-3674e908663e.jpg"
+      },
+      {
+        "video_path": "videos/level_1/58290/clip_27.mp4",
+        "caption": "Immediately after that, place the plate into a plate reader in order to let the HIPSCCMs adjust to the reader temperature for 60 minutes.",
+        "score": 0.098,
+        "image": "refs/step31_ref3.jpg",
+        "url": "https://d2h7xmz5gqybh9.cloudfront.net/media/images/cf4f539b-26c7-4f53-b665-e6710d13ab64.jpg"
+      }
+    ],
+    "frame": "frames/step31_rag_img.jpeg",
+    "frame_url": "https://d2h7xmz5gqybh9.cloudfront.net/output/78743d23-9880-4d41-9c4d-112c21304c39.jpeg",
+    "baseline_frame": null,
+    "video": null
+  }
+]
