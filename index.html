@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Design A: Original UI (connected)</title>
+<style>
+:root{--bg:#f3f5fa;--pan:#fff;--ink:#1b2236;--mut:#65708a;--line:#dde3f0;--acc:#2f5fe3;--accbg:#e8eeff;--plate:#e9edf6;--ok:#1d9a60;--warn:#a96b0f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1320;--pan:#181d2d;--ink:#e8ecf8;--mut:#9aa4bf;--line:#2a3148;--acc:#86a3ff;--accbg:#222b49;--plate:#262d42;--ok:#4cd18e;--warn:#e3ab4f}}
+:root[data-theme="dark"]{--bg:#0f1320;--pan:#181d2d;--ink:#e8ecf8;--mut:#9aa4bf;--line:#2a3148;--acc:#86a3ff;--accbg:#222b49;--plate:#262d42;--ok:#4cd18e;--warn:#e3ab4f}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Segoe UI",system-ui,-apple-system,sans-serif}
+button,select{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 20px;background:var(--pan);border-bottom:1px solid var(--line)}
+h1{font-size:18px;margin:0}h1 small{color:var(--mut);font-weight:400;margin-left:8px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:none;padding:6px 14px}
+.seg .on{background:var(--acc);color:#fff}
+.btn{border:1px solid var(--acc);background:var(--acc);color:#fff;border-radius:8px;padding:7px 14px}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.ghost{background:none;color:var(--acc)}
+.chk{display:flex;gap:6px;align-items:center;color:var(--mut);font-size:13px}
+main{display:grid;grid-template-columns:270px 1fr;gap:16px;padding:16px 20px;max-width:1300px;margin:0 auto}
+@media(max-width:820px){main{grid-template-columns:1fr}}
+.card{background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:14px}
+aside h2{font-size:15px;margin:0 0 10px}
+.st{display:grid;grid-template-columns:28px 1fr;gap:4px 10px;padding:10px;border:1px solid transparent;border-radius:10px;cursor:pointer;margin-bottom:6px}
+.st.cur{border-color:var(--acc);background:var(--accbg)}
+.st.known{opacity:.55}
+.num{width:26px;height:26px;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:600}
+.st b{font-size:14px}
+.st .th{grid-column:2;border-radius:6px;background:var(--plate);overflow:hidden;height:46px}
+.st .th svg{width:100%;height:100%}
+.st .meta{grid-column:2;display:flex;gap:8px;align-items:center;font-size:12px;color:var(--mut);flex-wrap:wrap}
+.tag{padding:1px 7px;border-radius:99px;border:1px solid var(--line)}
+.tag.ready{color:var(--ok);border-color:var(--ok)}.tag.gen{color:var(--warn);border-color:var(--warn)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:-4px 0 12px}
+.tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:8px 14px;color:var(--mut)}
+.tabs .on{color:var(--acc);border-color:var(--acc);font-weight:600}
+.stage{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:12px}
+@media(max-width:820px){.stage{grid-template-columns:1fr}}
+.frame{background:var(--plate);border-radius:10px;overflow:hidden;aspect-ratio:400/260;position:relative}
+.frame svg{width:100%;height:100%;display:block}
+.pi{position:absolute;inset:0;display:grid;place-items:center;font-size:48px;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.55);pointer-events:none}
+.cap{position:absolute;left:10px;right:10px;bottom:10px;background:rgba(20,26,45,.82);color:#fff;border-radius:8px;padding:6px 10px;font-size:13px}
+.side{background:var(--plate);border-radius:10px;padding:12px;font-size:14px}
+.side h3{margin:0 0 6px;font-size:14px}.side ul{margin:0;padding-left:18px}.side li{margin-bottom:5px}
+.side li.now{color:var(--acc);font-weight:600}
+.ctl{display:flex;gap:12px;align-items:center;margin:12px 0 6px}
+.ctl input[type=range]{flex:1;accent-color:var(--acc)}
+.ticks{position:relative;height:6px;margin:0 130px 8px 44px}
+.ticks i{position:absolute;top:0;width:2px;height:6px;background:var(--mut);opacity:.5}
+.play{width:34px;height:34px;border-radius:50%;border:0;background:var(--acc);color:#fff}
+.time{font-variant-numeric:tabular-nums;color:var(--mut);font-size:13px}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
+.strip button{border:2px solid var(--line);border-radius:8px;background:var(--pan);padding:0;overflow:hidden;text-align:left}
+.strip button.on{border-color:var(--acc)}
+.strip svg{display:block;width:100%;background:var(--plate)}.strip span{display:block;padding:4px 8px;font-size:12px;color:var(--mut)}
+.chip{border:1px solid var(--line);background:none;border-radius:99px;padding:3px 12px;font-size:13px}
+.chip.on{background:var(--accbg);border-color:var(--acc);color:var(--acc)}
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.vid{aspect-ratio:16/10;border-radius:8px;position:relative;display:grid;place-items:center;color:#fff;font-size:12px}
+.vid b{position:absolute;right:8px;bottom:6px}
+.tips{margin-top:14px}
+.nh{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:flex-start}.nh h3{margin:0;font-size:17px}.sub{color:var(--mut);font-size:13px;margin:2px 0 0}
+.in{border:1px solid var(--line);background:var(--pan);color:var(--ink);border-radius:8px;padding:7px 10px;min-width:220px;font:inherit}
+.tl{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.tp{border:1px solid var(--line);border-radius:10px;padding:12px;display:grid;gap:6px;align-content:start}.tp.un{border-left:4px solid var(--warn)}.tp p{margin:0}
+.tt{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.warnb{color:var(--warn);border-color:var(--warn)}
+blockquote{margin:0;padding:6px 10px;border-left:3px solid var(--line);color:var(--mut);font-size:13px}
+.co{position:absolute;left:10px;max-width:70%;background:#a96b0f;color:#fff;border-radius:8px;padding:6px 10px;font-size:13px;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.chip:disabled{opacity:.4;cursor:default}
+
+.empty{display:grid;place-items:center;text-align:center;gap:8px;padding:40px 12px;color:var(--mut)}
+.gen{margin:10px 20px 0;max-width:1260px}.gen[hidden]{display:none}
+@media(min-width:1340px){.gen{margin:10px auto 0}}
+.gs{display:grid;grid-template-columns:150px repeat(3,1fr);gap:6px 10px;align-items:center;font-size:13px}
+.bar{height:6px;border-radius:4px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
+.wait{display:inline-block;margin-top:8px;padding:2px 10px;border-radius:99px;background:var(--accbg);color:var(--acc);font-size:12px}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style></head><body>
+<header>
+  <h1>Design A: Original UI<small id="proto"> connected to RAG_IMG &middot; Cell staining assay</small></h1>
+  <div class="row">
+    <div class="seg" role="group" aria-label="Experience level"><button data-a="mode" data-v="junior">Junior</button><button data-a="mode" data-v="senior">Senior</button></div>
+    <label class="chk"><input type="checkbox" id="par" checked> Generate segments in parallel</label>
+    <button class="btn" id="genbtn" data-a="gen">Generate selected</button>
+    <button class="btn ghost" id="sndbtn" data-a="snd">🔊 Sound on</button>
+  </div>
+</header>
+<section class="card gen" id="genp" hidden></section>
+<main><aside class="card"><div id="conn" class="sub" style="margin-bottom:8px"></div><h2>Protocol</h2>
+<input type="file" id="pdf" accept="application/pdf" hidden>
+<button class="btn ghost" data-a="up" style="width:100%">Upload protocol PDF</button><div class="sub" id="fn" style="margin:4px 0 8px"></div>
+<label class="sub" for="eq">Equipment we have (optional)</label>
+<textarea id="eq" rows="3" class="in" style="width:100%;min-width:0;margin:4px 0 8px" placeholder="e.g. 24-well plate, P200 pipette, benchtop centrifuge"></textarea>
+<button class="btn" data-a="build" style="width:100%">Generate everything</button><div class="sub" id="pg" style="margin:6px 0 12px"></div>
+<h2>Step overview</h2><div id="list"></div></aside><section id="main"></section></main>
+<script>
+"use strict";
+const $=s=>document.querySelector(s),clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const S=[
+{t:"Prepare cells",kind:"plate",mode:"fill",col:"#d9bf94",dur:10,ready:true,
+ moves:["Resuspend the cells gently","Draw the cell suspension","Dispense into each well"],
+ bul:["Seed the same number of cells per well","Mix the suspension before every draw","Keep the plate level while pipetting"],
+ exp:"Cells sit evenly across the well floor, with no clumps.",
+ det:["24-well plate","P200 pipette and sterile tips","Warm culture medium"],
+ var:["Some labs seed by rocking the plate in a cross pattern to spread the cells."]},
+{t:"Add staining solution",kind:"plate",mode:"fill",col:"#d94f8a",dur:12,ready:true,techs:["Straight into the liquid","Along the well wall"],
+ moves:["Draw 100 µL of staining solution","Bring the tip close to the liquid surface","Dispense slowly into the well","Lift the tip and change it"],
+ bul:["Add 100 µL of staining solution to each well","Avoid creating bubbles","Keep the tip close to the liquid surface","Use a new tip for each sample"],
+ exp:"Every well shows an even pink layer with no bubbles.",
+ det:["Staining solution, 100 µL per well","Fresh tip for each sample","Bubbles can ruin the read-out"],
+ var:["Some researchers add the solution along the well wall to reduce bubbles.","In low-signal cases, cells may be too dense or washing may be insufficient."]},
+{t:"Incubate",kind:"incu",dur:8,ready:true,wait:"The 20 to 30 minute wait is skipped here",
+ moves:["Open the incubator door","Place the plate inside","Close the door and start the timer"],
+ bul:["Incubate for 20 to 30 minutes at 37 °C","Protect the plate from light"],
+ exp:"The incubator shows a green light and the timer is running.",
+ det:["37 °C incubator","Timer"],var:["Incubation time in high-performing runs is usually 20 to 30 minutes."]},
+{t:"Wash",kind:"plate",mode:"drain",col:"#d94f8a",dur:10,ready:false,
+ moves:["Aspirate the old solution","Add wash buffer","Aspirate again"],
+ bul:["Wash each well twice","Do not touch the cell layer","Use a fresh tip per sample"],
+ exp:"Wells look clear, with no pink left in the liquid.",
+ det:["Wash buffer","Aspirator or pipette"],var:["Insufficient washing is a common cause of noisy signal."]},
+{t:"Image",kind:"scope",dur:9,ready:false,
+ moves:["Place the plate on the stage","Focus on the cell layer","Capture a field of view"],
+ bul:["Focus before capturing","Capture the same number of fields per well"],
+ exp:"Stained cells show as clear, separate spots in the field of view.",
+ det:["Fluorescence microscope","Image-capture software"],var:["Dense cells can blur together; capture a sparser area."]}];
+S.forEach(s=>{s.prog=[0,0,0];s.v=0});
+const st={i:2,mode:"junior",tab:"anim",p:0,play:false,speed:1,more:false,known:new Set(),sel:new Set([3,4]),busy:false};
+
+const path=(p,k)=>{for(let i=1;i<k.length;i++)if(p<=k[i][0]){const a=k[i-1],b=k[i],t=(p-a[0])/(b[0]-a[0]||1);return[a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t]}const e=k[k.length-1];return[e[1],e[2]]};
+function pip(x,y,glove){return `<g transform="translate(${x} ${y}) rotate(16)"><rect x="-6" y="-92" width="12" height="66" rx="6" fill="#33509a"/><rect x="-9" y="-100" width="18" height="12" rx="4" fill="#223468"/><path d="M-4 -26h8l-3 26h-2z" fill="#a9bcec" stroke="#33509a"/>${glove?'<ellipse cx="2" cy="-106" rx="28" ry="20" fill="#7b5fc4"/><ellipse cx="24" cy="-92" rx="10" ry="16" fill="#6a4fb3"/>':""}</g>`}
+function scene(s,p,v,glove){
+ let b="";
+ if(s.kind==="plate"){
+  const tx=250+(v?12:0),[px,py]=path(p,[[0,70,60],[.2,70,98],[.4,70,60],[.6,tx,66],[.78,tx,v?106:114],[1,tx+50,46]]);
+  for(let r=0;r<4;r++)for(let c=0;c<6;c++){const i=r*6+c,l=i<12?clamp((p-(.3+i*.03))*8):0,lv=s.mode==="fill"?l:(i<12?1-l:0);
+   b+=`<ellipse cx="${152+c*37}" cy="${142+r*29}" rx="14" ry="11" fill="#fff" stroke="#9aa6c4"/>${lv>0?`<ellipse cx="${152+c*37}" cy="${142+r*29}" rx="12" ry="9" fill="${s.col}" opacity="${lv.toFixed(2)}"/>`:""}`}
+  b=`<rect x="128" y="118" width="236" height="124" rx="10" fill="#f6f8fd" stroke="#9aa6c4"/>${b}<rect x="40" y="120" width="40" height="86" rx="8" fill="#fff" stroke="#9aa6c4"/><rect x="43" y="${206-(s.mode==="fill"?70-p*38:30)}" width="34" height="${s.mode==="fill"?70-p*38:30}" rx="6" fill="${s.col}" opacity=".85"/>${pip(px,py,glove)}`;
+ }else if(s.kind==="incu"){
+  const cl=p<.25?0:p<.5?(p-.25)/.25:1;
+  b=`<rect x="90" y="40" width="220" height="180" rx="12" fill="#e4e9f6" stroke="#9aa6c4"/><rect x="130" y="150" width="140" height="34" rx="6" fill="#f6f8fd" stroke="#9aa6c4" opacity="${1-cl*.7}"/><rect x="${310-220*cl}" y="40" width="${220*cl}" height="180" rx="12" fill="#c7d1ea" stroke="#9aa6c4"/><circle cx="332" cy="62" r="8" fill="${p>.8?"#1d9a60":"#9aa6c4"}"/><text x="332" y="100" font-size="11" text-anchor="middle" fill="#65708a">${p>.5?"37 °C":""}</text>${p<.5?pip(170+p*60,90+p*30,glove):""}`;
+ }else{
+  let d="";const n=Math.floor(p*18);for(let i=0;i<n;i++)d+=`<circle cx="${320+Math.sin(i*7.3)*44}" cy="${110+Math.cos(i*4.1)*40}" r="${4+(i%3)}" fill="#d94f8a" opacity=".85"/>`;
+  b=`<rect x="130" y="224" width="110" height="14" rx="4" fill="#33509a"/><rect x="178" y="70" width="14" height="156" fill="#33509a"/><rect x="150" y="${112-(p<.5?0:6)}" width="30" height="40" rx="5" fill="#223468"/><rect x="120" y="182" width="110" height="9" fill="#9aa6c4"/><rect x="${130-(1-clamp(p*3))*70}" y="170" width="80" height="12" rx="3" fill="#f6f8fd" stroke="#9aa6c4"/><circle cx="320" cy="110" r="62" fill="#0e1424"/>${d}<circle cx="320" cy="110" r="62" fill="none" stroke="#9aa6c4" stroke-width="3"/>${glove&&p<.3?pip(110+p*60,70,glove):""}`;
+ }
+ return `<svg viewBox="0 0 400 260" role="img" aria-label="${s.t} illustration">${b}</svg>`;
+}
+const fmt=x=>{x=Math.round(x);return String(Math.floor(x/60)).padStart(2,"0")+":"+String(x%60).padStart(2,"0")};
+const sv=()=>({...S[st.i-1],v:S[st.i-1].v});
+const mi=(s)=>Math.min(s.moves.length-1,Math.floor(st.p*s.moves.length));
+
+function list(){
+ $("#list").innerHTML=S.map((s,k)=>{const n=k+1,g=s.busy?'<span class="tag gen">Generating</span>':s.ready?'<span class="tag ready">Ready</span>':'<span class="tag">Not generated</span>';
+  return `<div class="st ${n===st.i?"cur":""} ${st.known.has(n)?"known":""}" data-a="go" data-v="${n}"><div class="num">${n}</div><b>${s.t}</b><div class="th">${s.frames?`<img src="${s.frames[1]}" alt="" style="width:100%;height:100%;object-fit:cover">`:API?"":scene(s,.5,0,true)}</div>
+  <div class="meta">${g}<label class="chk" title="Generate this step"><input type="checkbox" data-a="sel" data-v="${n}" ${st.sel.has(n)?"checked":""}> generate</label><label class="chk" title="Skip steps you already know"><input type="checkbox" data-a="known" data-v="${n}" ${st.known.has(n)?"checked":""}> I know this</label></div></div>`}).join("")+
+  `<button class="btn ghost" data-a="all" style="width:100%">Select all not generated</button>`;
+}
+function main(){
+ const s=S[st.i-1],n=st.i;
+ const tabs=[["anim","Animation (AI-generated)"],["vids","Example videos (from others)"],["det","Key details"]];
+ let body="";
+ if(st.tab==="anim")body=!s.ready?`<div class="empty"><b>Step ${n} is not generated yet</b><span>${s.msg||"Generate only the steps you need."}</span><button class="btn" data-a="gen1">Generate this step</button></div>`:animTab(s);
+ if(st.tab==="vids"){const c=["#5b6fd6","#7b5fc4","#3b8f9e","#b0587a","#6a8f3c","#a8743a"];body=`<div class="vids">${c.slice(0,st.more?6:3).map((x,k)=>`<button class="vid" data-a="ex" data-v="${k}" aria-label="Play example from Lab ${k+1}" style="border:0;cursor:pointer;background:linear-gradient(135deg,${x},#1b2236)">▶ Lab ${k+1}<b>0:${String(7+k*2).padStart(2,"0")}</b></button>`).join("")}</div><p><button class="btn ghost" data-a="more">${st.more?"Show fewer":"View more"}</button></p>`}
+ if(st.tab==="det")body=`<div class="stage"><div class="side"><h3>What you need</h3><ul>${s.det.map(x=>`<li>${x}</li>`).join("")}</ul></div><div class="side"><h3>${st.mode==="junior"?"Do it right":"Expected result"}</h3>${st.mode==="junior"?`<ul>${s.bul.map(x=>`<li>${x}</li>`).join("")}</ul>`:`<p>${s.exp}</p>`}</div></div>`;
+ $("#main").innerHTML=`<div class="card"><h2 style="margin:0 0 10px;font-size:20px">Step ${n}: ${s.t}</h2><div class="tabs">${tabs.map(t=>`<button data-a="tab" data-v="${t[0]}" class="${st.tab===t[0]?"on":""}">${t[1]}</button>`).join("")}</div>${body}</div>
+ <div class="card tips" id="notes"></div>`;
+ notes();if(st.tab==="anim"&&s.ready)paint();
+}
+function animTab(s){
+ const jr=st.mode==="junior";
+ const chips=s.techs?`<p class="row" style="margin:0 0 8px"><span style="color:var(--mut);font-size:13px">Technique</span>${s.techs.map((t,k)=>`<button class="chip ${s.v===k?"on":""}" data-a="tech" data-v="${k}">${t}</button>`).join("")}</p>`:"";
+ const ticks=s.moves.slice(1).map((_,k)=>`<i style="left:${(k+1)/s.moves.length*100}%"></i>`).join("");
+ return `${chips}<div class="stage"><div><div class="frame" id="frame" data-a="play" title="Click to play or pause" style="cursor:pointer">${s.video?`<video id="vid" src="${s.video}" playsinline muted preload="auto" onloadedmetadata="paint()" style="width:100%;height:100%;object-fit:cover;display:block"></video><div id="ov"></div>`:""}</div>
+ <div class="ctl"><button class="play" id="play" data-a="play" aria-label="Play or pause">▶</button><input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Scrub through the step"><span class="time" id="time"></span>
+ <select id="spd" aria-label="Speed"><option>0.5</option><option selected>1</option><option>2</option></select><button class="chip" data-a="fs" aria-label="Fullscreen">⛶</button></div>
+ <div class="ticks">${jr?ticks:""}</div>${s.wait?`<span class="wait">⏱ ${s.wait}</span>`:""}
+ <div class="strip" id="strip"></div></div>
+ <div class="side" id="side"></div></div>`;
+}
+function paint(){
+ const s=S[st.i-1];if(st.tab!=="anim"||!s.ready||!$("#frame"))return;
+ const v=s.video&&$("#vid");if(v){v.playbackRate=st.speed;const d=v.duration||s.dur;if(st.play){if(v.paused)v.play().catch(()=>{});st.p=clamp(v.currentTime/d);if(v.ended||st.p>=.995){st.play=false;st.p=1;v.pause()}}else{if(!v.paused)v.pause();if(Math.abs(v.currentTime-st.p*d)>.08)v.currentTime=st.p*d}}
+ const jr=st.mode==="junior",m=mi(s);if(st.play&&m!==st.lm){st.lm=m;if(jr){tone(660,.07);say(`${m+1}. ${s.moves[m]}.`);const pn=T.filter(t=>t.step===st.i&&st.pins.has(t.id)&&t.at===m);if(pn.length){tone(330,.15);tone(247,.2,.17);say("Careful. "+pn[0].text.split(". ")[0]+".",1)}}}
+ (s.video?$("#ov"):$("#frame")).innerHTML=(s.video?"":scene(s,st.p,s.v,jr))+(st.play?"":'<div class="pi">▶</div>')+callouts(s,m)+(jr?`<div class="cap">${m+1}/${s.moves.length}: ${s.moves[m]}</div>`:`<div class="cap">Expected: ${s.exp}</div>`);
+ $("#scrub").value=Math.round(st.p*1000);$("#time").textContent=`${fmt(st.p*s.dur)} / ${fmt(s.dur)}`;$("#play").textContent=st.play?"❚❚":"▶";
+ $("#strip").innerHTML=[["Before",0],["During",.5],["After",1]].map(([l,p])=>`<button data-a="seek" data-v="${p}" class="${Math.abs(st.p-p)<.17?"on":""}">${s.frames?`<img src="${s.frames[p===0?0:p===1?2:1]}" alt="${l}" style="width:100%;display:block">`:scene(s,p,s.v,jr)}<span>${l}</span></button>`).join("");
+ $("#side").innerHTML=jr?`<h3>Movements</h3><ul>${s.moves.map((x,k)=>`<li class="${k===m?"now":""}">${x}</li>`).join("")}</ul><h3 style="margin-top:12px">Key points</h3><ul>${(s.v&&s.techs?["Run along the wall to reduce bubbles",...s.bul.slice(1)]:s.bul).map(x=>`<li>${x}</li>`).join("")}</ul>`:`<h3>What it should look like</h3><p>${s.exp}</p><div class="frame" style="margin-top:8px">${s.frames?`<img src="${s.frames[2]}" alt="After" style="width:100%;display:block">`:scene(s,1,s.v,false)}</div>`;
+}
+/* tips and notes: simulated text retrieval over sample guides */
+const T=[
+{id:"t1",step:1,cat:"mistake",at:2,un:1,text:"Mix the suspension right before every draw. Cells settle within a minute, so the last wells end up too sparse.",src:"Cell culture forum: seeding evenly in 24-well plates",ex:"...people forget that cells settle fast, so the last wells you seed get far fewer cells than the first..."},
+{id:"t9",step:1,cat:"equipment",un:1,text:"Warm the medium to 37 °C first so the cells are not stressed during seeding.",src:"Lab skills blog: seeding adherent cells",ex:"...cold medium slows attachment and can change how cells spread..."},
+{id:"t2",step:2,cat:"mistake",at:2,un:1,text:"Avoid air bubbles: dispense only to the first stop of the pipette and keep the tip just under the liquid surface.",src:"Plate-assay guide: preventing bubbles in multiwell plates",ex:"Bubbles scatter light and give false readings. Dispense to the first stop, never the second, and keep the tip touching the liquid..."},
+{id:"t3",step:2,cat:"technique",at:2,un:1,text:"Touch the tip to the well wall and let the staining solution slide down slowly. It is the most common way to avoid bubbles.",src:"Lab skills blog: pipetting into multiwell plates",ex:"...angle the tip against the wall of the well and dispense slowly so the liquid runs down..."},
+{id:"t4",step:2,cat:"equipment",un:1,text:"Use filter tips for staining solutions to avoid carry-over between samples.",src:"Methods Q&A thread: staining reagents",ex:"...a fresh filter tip for every sample keeps stain from cross-contaminating wells..."},
+{id:"t5",step:3,cat:"mistake",un:1,text:"Check that the incubator reads 37 °C before loading the plate. Opening the door often changes the temperature for several minutes.",src:"Core facility guide: incubator etiquette",ex:"...limit door openings and confirm the set temperature before loading..."},
+{id:"t6",step:4,cat:"technique",at:0,un:1,text:"Tilt the plate and aspirate from the well edge so you do not scrape the cell layer.",src:"Methods Q&A thread: washing adherent cells",ex:"...pull liquid from the edge with the tip angled away from the center of the well..."},
+{id:"t7",step:4,cat:"mistake",un:0,text:"Washing too gently is a common cause of high background signal. Do both washes fully.",src:"Staining troubleshooting guide",ex:"...high background usually means unbound stain was left in the well..."},
+{id:"t8",step:5,cat:"technique",at:1,un:1,text:"Focus on the edge of the well first. The center can mislead you about how dense the cells are.",src:"Microscopy tips: imaging multiwell plates",ex:"...start at the edge, then move inward to judge density..."},
+{id:"t10",step:5,cat:"mistake",un:1,text:"Wipe the underside of the plate before imaging. Smudges look like out-of-focus cells.",src:"Microscopy tips: imaging multiwell plates",ex:"...fingerprints on the bottom are the most common false cells..."}];
+Object.assign(st,{cat:"all",q:"",pins:new Set(["t2"]),my:[],help:{},open:null,searching:false,res:[],rstep:0});
+const SW=new Set(["the","and","for","with","into","each","from","that","this","are","not","you","use","will","can","your"]);
+const tok=s=>(s.toLowerCase().match(/[a-z]{3,}/g)||[]).filter(w=>!SW.has(w));
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function retrieve(q){const s=S[st.i-1],qt=new Set(tok(q||`${s.t} ${s.moves.join(" ")} ${s.bul.join(" ")}`));
+ return T.map(t=>{const d=tok(t.text+" "+t.src+" "+t.ex),h=d.filter(w=>qt.has(w)).length;return{...t,sc:Math.min(.99,h/Math.sqrt((qt.size*d.length)||1)*2.2+(t.step===st.i?(q?.15:.45):0))}}).filter(t=>t.sc>.2).sort((a,b)=>b.sc-a.sc).slice(0,6)}
+function callouts(s,m){return T.filter(t=>t.step===st.i&&st.pins.has(t.id)&&t.at===m).map((t,k)=>`<div class="co" style="top:${10+k*44}px">⚠ ${t.text.split(". ")[0]}</div>`).join("")}
+function doSearch(){st.q=($("#q")?.value||"").trim();st.searching=true;notes();setTimeout(()=>{st.res=retrieve(st.q);st.searching=false;notes()},700)}
+function addNote(){const v=($("#nt")?.value||"").trim();if(v){st.my.push({id:"m"+Date.now(),step:st.i,text:v});notes()}}
+function notes(){
+ if(!$("#notes"))return;if(st.rstep!==st.i){st.res=retrieve(st.q);st.rstep=st.i}
+ const s=S[st.i-1],cats=[["all","All"],["mistake","Common mistakes"],["technique","Technique"],["equipment","Equipment"],["variation","Variations"],["mine","My notes"]],cl={mistake:"Common mistake",technique:"Technique",equipment:"Equipment",variation:"Variation",mine:"My note"};
+ const mine=st.my.filter(n=>n.step===st.i).map(n=>({id:n.id,cat:"mine",text:esc(n.text),src:"",un:0,sc:null})),vars=s.var.map((x,k)=>({id:`v${st.i}${k}`,cat:"variation",text:x,src:"Learned from other researchers",un:0,sc:null}));
+ const all=[...mine,...st.res,...vars].filter(t=>st.cat==="all"||t.cat===st.cat);
+ $("#notes").innerHTML=`<div class="nh"><div><h3>Tips and notes <span class="tag">${all.length}</span></h3><p class="sub">Things the protocol often leaves out, found in guides people post.</p></div><div class="row"><input id="q" class="in" placeholder="Search guides, e.g. air bubbles" value="${esc(st.q)}"><button class="btn" data-a="search">Search guides</button></div></div>
+ <div class="row" style="margin:10px 0">${cats.map(([k,l])=>`<button class="chip ${st.cat===k?"on":""}" data-a="tipcat" data-v="${k}">${l}</button>`).join("")}</div>${st.searching?'<p class="sub">Searching 1,240 posted guides…</p>':""}
+ <div class="tl">${all.map(t=>`<article class="tp ${t.un?"un":""}"><div class="tt"><span class="tag">${cl[t.cat]}</span>${t.un?'<span class="tag warnb">Not in the protocol</span>':""}${t.sc!=null?`<span class="sub">match ${Math.round(t.sc*100)}%</span>`:""}</div><p>${t.text}</p>${t.src?`<div class="sub">Source: ${t.src}</div>`:""}
+ <div class="row"><button class="chip ${st.pins.has(t.id)?"on":""}" data-a="pin" data-v="${t.id}" ${t.at==null?'disabled title="No matching movement"':""}>${st.pins.has(t.id)?"Pinned to animation":"Pin to animation"}</button><button class="chip" data-a="help" data-v="${t.id}">Helpful ${st.help[t.id]||0}</button>${t.ex?`<button class="chip" data-a="ex" data-v="${t.id}">${st.open===t.id?"Hide":"Show"} excerpt</button>`:""}</div>${st.open===t.id&&t.ex?`<blockquote>${t.ex}</blockquote>`:""}</article>`).join("")||'<div class="empty">No tips match. Try another search or add your own note.</div>'}</div>
+ <div class="row" style="margin-top:12px"><input id="nt" class="in" style="flex:1" placeholder="Add your own note for this step"><button class="btn ghost" data-a="addnote">Add note</button></div><p class="sub" style="margin-top:8px">Prototype: matching uses simple keyword overlap on sample guides. The full version would retrieve passages from posted guides and forums.</p>`;
+}
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="q")doSearch();if(e.key==="Enter"&&e.target.id==="nt")addNote()});
+/* sound + playable example videos (simulated) */
+st.snd=true;st.lm=-1;let ex=null,ac;
+const tone=(f,d=.12,t=0)=>{if(!st.snd)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+t;o.frequency.value=f;g.gain.setValueAtTime(.12,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g);g.connect(ac.destination);o.start(n);o.stop(n+d)}catch{}};
+const say=(t,q)=>{if(!st.snd||!window.speechSynthesis)return;if(!q)speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(t))};
+function paintEx(){let m=$("#exm");if(!ex){m&&m.remove();return}const s=S[st.i-1];
+ if(!m){document.body.insertAdjacentHTML("beforeend",'<div id="exm" data-a="exx" style="position:fixed;inset:0;background:rgba(10,14,26,.72);display:grid;place-items:center;z-index:20;padding:16px"><div class="card" style="width:min(640px,100%)"><div class="row" style="justify-content:space-between"><b id="ext"></b><button class="btn" data-a="exc">✕ Close</button></div><div class="frame" id="exf" style="margin:10px 0"></div><div class="row"><button class="btn" data-a="exp" id="exb" style="min-width:96px"></button><input type="range" id="exs" min="0" max="1000" style="flex:1" aria-label="Scrub example"></div><p class="sub">Simulated example video from another lab.</p></div></div>')}
+ $("#ext").textContent=`Example from Lab ${ex.k+1}: ${s.t}`;$("#exf").innerHTML=scene(s,ex.p,s.techs?ex.k%2:0,true);$("#exb").textContent=ex.play?"❚❚ Pause":"▶ Play";$("#exs").value=Math.round(ex.p*1000)}
+document.addEventListener("input",e=>{if(e.target.id==="exs"&&ex){ex.p=e.target.value/1000;ex.play=false;paintEx()}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&ex){ex=null;paintEx()}});
+/* connection to the local server */
+let API=false,sig="",cur="";
+const api=async(p,o)=>{const r=await fetch(p,o);if(!r.ok){let m=await r.text();try{m=JSON.parse(m).error||m}catch{}throw new Error(m)}return r.json()};
+function apply(d,force){if(!d.steps||!d.steps.length)return;const g=JSON.stringify(d.steps.map(x=>[x.status,x.video,x.title]));
+ if(g!==sig||force){sig=g;S.length=0;T.length=0;
+  d.steps.forEach(x=>{S.push({t:x.title,kind:"plate",mode:"fill",col:"#d94f8a",dur:x.duration||10,ready:x.status==="ready",busy:x.status==="queued"||x.status==="working",msg:x.status==="failed"?x.stage:"",moves:x.moves||[x.text],bul:x.key_points||[],exp:x.expected||"",var:[],det:x.det||[],video:x.video,frames:x.frames,prog:[0,0,0],pg:[0,0,0],v:0});
+   (x.tips||[]).forEach((t,k)=>T.push({id:"s"+x.id+"_"+k,step:x.id,cat:t.cat,at:null,un:1,text:t.text,src:"AI-suggested, please verify",ex:""}))});
+  if(st.i>S.length)st.i=1;st.rstep=0;list();const c=JSON.stringify([st.i,S[st.i-1].ready,S[st.i-1].video]);if(c!==cur||force){cur=c;main()}}
+ $("#pg").textContent=d.message||""}
+async function refresh(){try{apply(await api("/api/state"))}catch{}}
+async function connect(){try{const d=await api("/api/state");API=true;$("#conn").textContent="● Connected to local server"+(d.steps.length?"":". Upload a PDF to replace the sample steps.");apply(d,true);setInterval(refresh,2500)}catch{$("#conn").textContent="○ Demo mode with sample data. Run server.py to connect."}}
+async function build(ids){ids=ids||S.map((_,k)=>k+1);if(!API)return generate(ids);const todo=ids.filter(i=>!S[i-1].ready&&!S[i-1].busy);
+ if(!todo.length){$("#pg").textContent="Nothing to generate: tick steps that are not ready.";return}
+ if(!confirm(`Generate ${todo.length} step(s)? Each makes one image and one video, billed by WaveSpeed.`))return;
+ try{apply(await api("/api/generate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({ids:todo,equipment:$("#eq").value})}),true)}catch(e){$("#pg").textContent="Could not start: "+e.message}}
+document.addEventListener("change",async e=>{if(e.target.id!=="pdf"||!e.target.files[0])return;
+ if(!API){$("#pg").textContent="Start server.py to upload a PDF (see its header).";return}
+ $("#fn").textContent=e.target.files[0].name;$("#pg").textContent="Reading the protocol and extracting steps…";
+ const fd=new FormData();fd.append("pdf",e.target.files[0]);fd.append("equipment",$("#eq").value);
+ try{const d=await api("/api/upload",{method:"POST",body:fd});st.sel=new Set(d.steps.map(x=>x.id));st.i=1;sig="";apply(d,true)}catch(err){$("#pg").textContent="Upload failed: "+err.message}});
+let last=0;
+function tick(t){if(st.play){const s=S[st.i-1];if(!s.video)st.p=clamp(st.p+(t-last)/1000*st.speed/s.dur);if(st.p>=1&&!s.video)st.play=false;paint()}if(ex&&ex.play){ex.p=clamp(ex.p+(t-last)/1000/(S[st.i-1].dur*(.8+ex.k*.15)));if(ex.p>=1)ex.play=false;paintEx()}last=t;requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+
+/* selective, parallel generation (simulated) */
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function seg(s,k,ms){const t0=performance.now();while(true){const f=(performance.now()-t0)/ms;s.prog[k]=clamp(f);genp();if(f>=1)return;await wait(80)}}
+async function generate(ids){if(API)return build(ids);
+ ids=ids.filter(i=>!S[i-1].ready);if(!ids.length||st.busy){if(!ids.length)msg("Select at least one step that is not generated yet.");return}
+ st.busy=true;$("#genbtn").disabled=true;const par=$("#par").checked,t0=performance.now(),plan=[];
+ ids.forEach(i=>{const s=S[i-1];s.busy=true;s.prog=[0,0,0];plan.push([s,[0,1,2].map(()=>1200+Math.random()*1800)])});
+ st.gids=ids;list();genp();
+ const seq=plan.reduce((a,[,d])=>a+d.reduce((x,y)=>x+y,0),0);
+ if(par)await Promise.all(plan.flatMap(([s,d])=>d.map((ms,k)=>seg(s,k,ms))));
+ else for(const[s,d]of plan)for(let k=0;k<3;k++)await seg(s,k,d[k]);
+ plan.forEach(([s])=>{s.busy=false;s.ready=true});st.busy=false;$("#genbtn").disabled=false;
+ const took=(performance.now()-t0)/1000;st.note=`Done in ${took.toFixed(1)} s${par?`. Running one after another would take about ${(seq/1000).toFixed(1)} s.`:"."}`;
+ list();main();genp();
+}
+function msg(t){st.note=t;st.gids=st.gids||[];genp()}
+function genp(){
+ const el=$("#genp");if(!st.gids&&!st.note){el.hidden=true;return}el.hidden=false;
+ el.innerHTML=`<b>Generating before, during and after frames per step</b> <span style="color:var(--mut)">${st.note||""}</span><div class="gs" style="margin-top:8px">${(st.gids||[]).map(i=>{const s=S[i-1];return `<span>Step ${i}: ${s.t}</span>${["Before","During","After"].map((l,k)=>`<div><div style="font-size:12px;color:var(--mut)">${l}</div><div class="bar"><i style="width:${s.prog[k]*100}%"></i></div></div>`).join("")}`}).join("")}</div>`;
+}
+
+document.addEventListener("click",e=>{
+ if(e.target.closest("label")&&e.target.tagName!=="INPUT")return;const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,v=b.dataset.v;
+ if(a==="sel"||a==="known"){e.stopPropagation();const n=+v,set=a==="sel"?st.sel:st.known;set.has(n)?set.delete(n):set.add(n);list();return}
+ if(a==="go"){st.i=+v;st.p=0;st.play=false;st.more=false;list();main()}
+ if(a==="mode"){st.mode=v;sync();main()}
+ if(a==="tab"){st.tab=v;main()}
+ if(a==="play"){if(st.p>=1)st.p=0;st.play=!st.play;st.lm=-1;if(st.play&&st.p===0)say(`Step ${st.i}. ${S[st.i-1].t}.`);if(!st.play&&window.speechSynthesis)speechSynthesis.cancel();paint()}
+ if(a==="seek"){st.p=+v;st.play=false;paint()}
+ if(a==="tech"){S[st.i-1].v=+v;main()}
+ if(a==="up"){$("#pdf").click();return}
+ if(a==="build"){build(null);return}
+ if(a==="exx"){if(e.target===b){ex=null;paintEx()}return}
+ if(a==="ex"){ex={k:+v,p:0,play:true};paintEx()}
+ if(a==="exc"){ex=null;paintEx()}
+ if(a==="exp"){ex.play=!ex.play;if(ex.play&&ex.p>=1)ex.p=0;paintEx()}
+ if(a==="snd"){st.snd=!st.snd;b.textContent=st.snd?"🔊 Sound on":"🔇 Sound off";if(!st.snd&&window.speechSynthesis)speechSynthesis.cancel()}
+ if(a==="more"){st.more=!st.more;main()}
+ if(a==="fs")$("#frame").requestFullscreen?.();
+ if(a==="all"){S.forEach((s,k)=>{if(!s.ready)st.sel.add(k+1)});list()}
+ if(a==="tipcat"){st.cat=v;notes()}
+ if(a==="pin"){st.pins.has(v)?st.pins.delete(v):st.pins.add(v);notes();paint()}
+ if(a==="help"){st.help[v]=(st.help[v]||0)+1;notes()}
+ if(a==="ex"){st.open=st.open===v?null:v;notes()}
+ if(a==="search")doSearch();
+ if(a==="addnote")addNote();
+ if(a==="gen")generate([...st.sel]);
+ if(a==="gen1")generate([st.i]);
+});
+document.addEventListener("input",e=>{
+ if(e.target.id==="scrub"){st.p=e.target.value/1000;st.play=false;paint()}
+ if(e.target.id==="spd")st.speed=+e.target.value;
+});
+document.addEventListener("change",e=>{if(e.target.id==="spd")st.speed=+e.target.value});
+document.addEventListener("wheel",e=>{ // scroll over the frame to scrub
+ if(e.target.closest("#frame")){e.preventDefault();st.p=clamp(st.p+e.deltaY/1500);st.play=false;paint()}},{passive:false});
+document.addEventListener("keydown",e=>{
+ if(e.target.matches("input,select"))return;
+ if(e.key===" "){e.preventDefault();st.play=!st.play;paint()}
+ if(e.key==="ArrowRight"){st.p=clamp(st.p+.05);paint()}if(e.key==="ArrowLeft"){st.p=clamp(st.p-.05);paint()}
+});
+function sync(){document.querySelectorAll('[data-a="mode"]').forEach(b=>b.classList.toggle("on",b.dataset.v===st.mode))}
+sync();list();main();connect();
+</script></body></html>
