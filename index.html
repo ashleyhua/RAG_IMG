@@ -85,7 +85,7 @@ blockquote{margin:0;padding:6px 10px;border-left:3px solid var(--line);color:var
 .ql{margin:0;font-size:13px;color:var(--mut);border-left:3px solid var(--line);padding:2px 10px;font-style:italic}.chip.sm{font-size:12px;padding:1px 10px}
 </style></head><body>
 <header>
-  <h1>Design A: Original UI<small id="proto"> connected to RAG_IMG &middot; Cell staining assay</small></h1>
+  <h1>Design A: Original UI<small id="proto"> Cell staining assay</small></h1>
   <div class="row">
     <div class="seg" role="group" aria-label="Experience level"><button data-a="mode" data-v="junior">Junior</button><button data-a="mode" data-v="senior">Senior</button></div>
     <label class="chk"><input type="checkbox" id="par" checked> Generate segments in parallel</label>
@@ -184,7 +184,7 @@ function animTab(s){
  return `${chips}<div class="stage"><div><div class="frame" id="frame" data-a="play" title="Click to play or pause" style="cursor:pointer">${s.video?`<video id="vid" src="${s.video}" playsinline muted preload="auto" onloadedmetadata="paint()" style="width:100%;height:100%;object-fit:cover;display:block"></video><div id="ov"></div>`:""}</div>
  <div class="ctl"><button class="play" id="play" data-a="play" aria-label="Play or pause">▶</button><input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Scrub through the step"><span class="time" id="time"></span>
  <select id="spd" aria-label="Speed"><option>0.5</option><option selected>1</option><option>2</option></select><button class="chip" data-a="fs" aria-label="Fullscreen">⛶</button></div>
- <div class="row" style="margin:0 0 8px"><button class="chip" data-a="prev" aria-label="Previous step">◀ Step</button><button class="chip" data-a="rep">↻ Repeat</button><button class="chip" data-a="next" aria-label="Next step">Step ▶</button><button class="chip" data-a="read">🔊 Read step aloud</button></div>
+ <div class="row" style="margin:0 0 8px"><button class="chip" data-a="prev" aria-label="Previous step">◀ Step</button><button class="chip" data-a="rep">↻ Repeat</button><button class="chip" data-a="next" aria-label="Next step">Step ▶</button><button class="chip" data-a="read">🔊 Read step aloud</button><span class="sub" id="spkmsg" role="status"></span></div>
  <div class="ticks">${jr?ticks:""}</div>${s.wait?`<span class="wait">⏱ ${s.wait}</span>`:""}
  <div class="strip" id="strip"></div>${API&&s.video?'<p><button class="chip" data-a="regen">↻ Regenerate this step</button></p>':""}</div>
  <div class="side" id="side"></div></div>`;
@@ -240,7 +240,13 @@ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="q")do
 /* sound + playable example videos (simulated) */
 st.snd=true;st.lm=-1;let ex=null,ac;
 const tone=(f,d=.12,t=0)=>{if(!st.snd)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+t;o.frequency.value=f;g.gain.setValueAtTime(.12,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g);g.connect(ac.destination);o.start(n);o.stop(n+d)}catch{}};
-const say=(t,q)=>{if(!st.snd||!window.speechSynthesis)return;if(!q)speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(t))};
+const pickVoice=()=>{const v=speechSynthesis.getVoices();return v.find(x=>/^en/i.test(x.lang)&&x.localService)||v.find(x=>/^en/i.test(x.lang))||null};
+const say=(t,q)=>{if(!st.snd||!window.speechSynthesis)return;const Y=speechSynthesis,busy=Y.speaking||Y.pending;if(!q&&busy)Y.cancel();
+ const parts=(String(t).match(/[^.!?]+[.!?]*/g)||[String(t)]).map(x=>x.trim()).filter(Boolean);  // Chrome stops long utterances, so speak sentence by sentence
+ const go=()=>{Y.resume();const v=pickVoice();parts.forEach((p,k)=>{const u=new SpeechSynthesisUtterance(p);if(v)u.voice=v;u.lang=v?v.lang:"en-US";
+  u.onstart=()=>{st.started=Date.now()};u.onend=()=>{st.quiet=Date.now()+900;if(k===parts.length-1)st.reading=false};
+  u.onerror=e=>{if(e.error&&!["interrupted","canceled"].includes(e.error))note("The browser could not speak ("+e.error+"). Check the system volume, and that this browser has a voice installed.")};Y.speak(u)})};
+ if((!q&&busy)||st.delayUntil>Date.now()){st.delayUntil=Date.now()+60;setTimeout(go,60)}else go()};  // speaking right after cancel() is dropped by Chrome, so wait a moment only then
 function paintEx(){let m=$("#exm");if(!ex){m&&m.remove();return}const s=S[st.i-1],real=s.examples&&s.examples[ex.k];
  if(!m){document.body.insertAdjacentHTML("beforeend",'<div id="exm" data-a="exx" style="position:fixed;inset:0;background:rgba(10,14,26,.72);display:grid;place-items:center;z-index:20;padding:16px"><div class="card" style="width:min(640px,100%)"><div class="row" style="justify-content:space-between"><b id="ext"></b><button class="btn" data-a="exc">✕ Close</button></div><div class="frame" id="exf" style="margin:10px 0"></div><div class="row"><button class="btn" data-a="exp" id="exb" style="min-width:96px"></button><input type="range" id="exs" min="0" max="1000" style="flex:1" aria-label="Scrub example"></div><p class="sub" id="exn">Simulated example video from another lab.</p></div></div>')}
  if(real){$("#ext").textContent=`Real example ${ex.k+1}: ${s.t}`;$("#exb").style.display=$("#exs").style.display="none";$("#exn").textContent="Real lab footage (ExpVid, from JoVE). Narration: “"+real.caption+"”";if(!$("#exv")||$("#exv").dataset.k!=ex.k)$("#exf").innerHTML=`<video id="exv" data-k="${ex.k}" src="${real.video}" controls autoplay playsinline style="width:100%;height:100%;object-fit:contain;background:#000"></video>`;return}
@@ -260,7 +266,7 @@ async function refresh(){try{apply(await api("/api/state"))}catch{}}
 async function connect(){try{const d=await api("/api/state");API=true;$("#conn").textContent="● Connected to local server"+(d.steps.length?"":". Upload a PDF to replace the sample steps.");apply(d,true);setInterval(refresh,2500)}catch{$("#conn").textContent="○ Demo mode with sample data. Run server.py to connect."}}
 async function build(ids){ids=ids||[...st.sel];if(!API)return generate(ids);const todo=ids.filter(i=>!S[i-1].ready&&!S[i-1].busy);
  if(!todo.length){$("#pg").textContent="Nothing to generate. Tick the steps you want (or press Select all), then generate.";return}
- if(!confirm(`Generate ${todo.length} step(s)? Each makes one image and one video, billed by WaveSpeed.`))return;
+ if(!confirm(`Generate ${todo.length} step(s)? Each makes one image and one video, which uses your OpenRouter credits.`))return;
  try{apply(await api("/api/generate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({ids:todo,equipment:$("#eq").value})}),true)}catch(e){$("#pg").textContent="Could not start: "+e.message}}
 document.addEventListener("change",async e=>{if(e.target.id!=="pdf"||!e.target.files[0])return;
  if(!API){$("#pg").textContent="Start server.py to upload a PDF (see its header).";return}
@@ -276,7 +282,14 @@ const toast=t=>{$("#pg").textContent=t};
 function nav(n){let i=st.i+n;while(i>=1&&i<=S.length&&st.known.has(i))i+=n;if(i<1||i>S.length){say(n>0?"That was the last step.":"This is the first step.");return}
  st.i=i;st.p=0;st.play=false;st.more=false;st.lm=-1;list();main();cue.step();const s=S[i-1];say(`Step ${i}. ${s.t}.`+(s.ready?" Say play to start.":" This step is not generated yet."))}
 function repeat(){const s=S[st.i-1];if(!s.ready)return;st.p=0;st.play=true;st.lm=-1;say(`Step ${st.i}. ${s.t}.`);paint()}
-function readStep(){const s=S[st.i-1];say(`Step ${st.i}. ${s.t}.`+(s.line?` The protocol says: ${s.line}`:"")+" "+s.moves.map((m,k)=>`${k+1}. ${m}.`).join(" ")+(s.bul.length?" Key points. "+s.bul.join(". ")+".":"")+(s.exp?" It should look like this: "+s.exp:""))}
+const note=t=>{toast(t);const e=$("#spkmsg");if(e)e.textContent=t};
+function readStep(){const s=S[st.i-1];
+ if(!window.speechSynthesis){note("This browser cannot read aloud. Try Chrome, Edge or Safari.");return}
+ if(st.reading&&speechSynthesis.speaking){speechSynthesis.cancel();st.reading=false;note("Stopped reading.");return}
+ if(!st.snd){st.snd=true;const b=$("#sndbtn");if(b)b.textContent="🔊 Sound on"}
+ st.started=0;st.reading=true;note("Reading this step aloud. Press the button again to stop.");
+ say(`Step ${st.i}. ${s.t}.`+(s.line?` The protocol says: ${s.line}`:"")+" "+s.moves.map((m,k)=>`${k+1}. ${m}.`).join(" ")+(s.bul.length?" Key points. "+s.bul.join(". ")+".":"")+(s.exp?" It should look like this: "+s.exp:""));
+ setTimeout(()=>{const Y=window.speechSynthesis;if(Y&&st.reading&&!st.started&&!Y.speaking)note(Y.getVoices().length?"The browser accepted the request but did not start speaking. Check the system volume and that this tab is not muted, or try Chrome or Edge.":"This browser has no speech voices installed, so it cannot read aloud. Try Chrome or Edge.")},2000)}
 let rec;
 function mic(){const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){toast("Voice commands are not supported in this browser.");return}
  st.mic=!st.mic;const b=$("#micbtn");b.textContent=st.mic?"🎙 Listening":"🎙 Voice commands";b.classList.toggle("ghost",!st.mic);
@@ -284,7 +297,11 @@ function mic(){const R=window.SpeechRecognition||window.webkitSpeechRecognition;
  rec=new R();rec.continuous=true;rec.onresult=e=>cmd(e.results[e.results.length-1][0].transcript.toLowerCase());rec.onend=()=>{if(st.mic)try{rec.start()}catch{}};
  rec.onerror=e=>{if(e.error==="not-allowed"){st.mic=false;b.textContent="🎙 Voice commands";b.classList.add("ghost");toast("Microphone blocked. Allow it to use voice commands.")}};
  try{rec.start();toast("Listening. Say next, back, repeat, pause, play, read or tips.")}catch{}}
-function cmd(w){if(/next/.test(w))nav(1);else if(/back|previous/.test(w))nav(-1);else if(/repeat|again/.test(w))repeat();else if(/pause|stop/.test(w)){st.play=false;paint()}else if(/play|start|resume/.test(w)){const s=S[st.i-1];if(s.ready){if(st.p>=1)st.p=0;st.play=true;paint()}}else if(/read/.test(w))readStep();else if(/tip/.test(w))readAll()}
+function cmd(w){const talking=window.speechSynthesis&&(speechSynthesis.speaking||Date.now()<(st.quiet||0));
+ if(/\b(stop|pause|quiet)\b/.test(w)){if(window.speechSynthesis)speechSynthesis.cancel();st.play=false;toast("Heard: “"+w.trim()+"”");paint();return}
+ if(talking)return;  // the microphone also hears the page's own voice, so commands are ignored while it speaks
+ toast("Heard: “"+w.trim()+"”");
+ if(/next/.test(w))nav(1);else if(/back|previous/.test(w))nav(-1);else if(/repeat|again/.test(w))repeat();else if(/play|start|resume/.test(w)){const s=S[st.i-1];if(s.ready){if(st.p>=1)st.p=0;st.play=true;paint()}}else if(/read/.test(w))readStep();else if(/tip/.test(w))readAll()}
 let last=0;
 function tick(t){if(st.play){const s=S[st.i-1];if(!s.video)st.p=clamp(st.p+(t-last)/1000*st.speed/s.dur);if(st.p>=1&&!s.video)st.play=false;paint()}if(ex&&ex.play){ex.p=clamp(ex.p+(t-last)/1000/(S[st.i-1].dur*(.8+ex.k*.15)));if(ex.p>=1)ex.play=false;paintEx()}last=t;requestAnimationFrame(tick)}
 requestAnimationFrame(tick);

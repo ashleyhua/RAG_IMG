@@ -1,32 +1,28 @@
 #!/usr/bin/env python3
 """
-Connected Design A: upload a protocol PDF, add optional equipment, generate steps, frames and videos with rag_img.py.
+Protocol visualizer server: upload a protocol PDF, add optional equipment, generate steps, frames and videos with OpenRouter.
 
-Setup (put server.py, index.html, rag_img.py and the expvid_data folder all in the same folder):
+Put server.py, pipeline.py, orouter.py, index.html and the expvid_data folder in the same folder, then:
   pip install flask requests pypdf scikit-learn opencv-python-headless huggingface_hub
-  export WAVESPEED_API_KEY="your-key"
-  python server.py            # then open http://localhost:5000
-Optional env: PORT, WORKERS (parallel steps, default 3), DURATION (5 or 10, default 10), EXPVID_DIR.
-Generating a step makes one image and one video, billed by WaveSpeed.
+  export OPENROUTER_API_KEY="your-key"
+  python server.py              # opens the page in your browser
+  python server.py --models     # list models, prices and limits (no key needed)
+Optional env: PORT, WORKERS (steps in parallel, default 3), DURATION (video seconds, default 10), EXPVID_DIR,
+OR_TEXT_MODEL, OR_IMAGE_MODEL, OR_VIDEO_MODEL (see orouter.py). Scores and costs are printed here, not shown in the page.
 """
 import difflib
 import os
 import re
 import shutil
+import sys
 import threading
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from flask import Flask, jsonify, request, send_from_directory
 
-import rag_img as R
-
-
-def _die(msg):  # rag_img.die() would exit the whole server with code 1 and hide the reason; raise it so the page can show it
-    raise RuntimeError(str(msg))
-
-
-R.die = _die
+import orouter as O
+import pipeline as R
 
 ROOT = Path(__file__).parent
 WORK, MEDIA = ROOT / "workspace", ROOT / "workspace" / "media"
@@ -40,9 +36,14 @@ R.plain_system = lambda d: _plain(d) + ("\nStyle: live-action documentary footag
 UI_SYSTEM = (
     "You turn one lab step into content for a step-by-step guide. Output only JSON: "
     '{"title": "2-5 word step title", "moves": ["3 to 4 short imperative captions, each under 9 words, in order"], '
-    '"key_points": ["2 to 4 short points on doing it right"], "expected": "one sentence: what it looks like when done", '
-    '"tips": [{"text": "one practical tip the protocol does not state", "cat": "mistake|technique|equipment", "line": "the exact protocol sentence this tip relates to"}]}. '
+    '"key_points": ["2 to 4 short points on doing it right"], "expected": "one sentence: what it looks like when done"}. '
     "Use only facts from the step and protocol; do not invent numbers."
+)
+TIPS_SYSTEM = (
+    "You are an experienced bench scientist. Give 3 to 5 practical tips for ONE protocol step, the kind researchers share in lab guides and forums "
+    "and that protocols often leave out: common mistakes, technique details, equipment notes. Output only JSON: "
+    '{"tips": [{"text": "one or two sentences", "cat": "mistake|technique|equipment", "line": "the exact protocol sentence this tip relates to"}]}. '
+    "Do not invent numbers or reagents that the protocol does not mention."
 )
 app = Flask(__name__, static_folder=None)
 ST = {"steps": [], "message": "", "equipment": "", "protocol": ""}
@@ -57,7 +58,13 @@ def index():
 
 
 def say(s, stage):
-    s["stage"], ST["message"] = stage, f"Step {s['id']}: {stage}"
+    """Short, friendly progress text for the page. Scores and costs go to the terminal instead."""
+    s["stage"] = stage
+    steps = ST["steps"]
+    if any(x["status"] in ("queued", "working") for x in steps):
+        ST["message"] = f"Step {s['id']}: {stage}"
+    else:
+        ST["message"] = f"{sum(x['status'] == 'ready' for x in steps)} of {len(steps)} steps ready"
 
 
 def keyframes(video, out, i):
@@ -92,6 +99,21 @@ def snap(text, lines):
     return (best[0], best[1]) if best and score(best) >= 0.45 else (None, text)
 
 
+def make_tips(s, eq):
+    """Tips are written by their own call (and retried), so a slip elsewhere never leaves the tips section empty."""
+    proto = " ".join(ST["protocol"].lower().split())
+    for attempt in (1, 2):
+        j = R.llm_json(TIPS_SYSTEM, f"STEP: {s['text']}\nEQUIPMENT: {eq or 'not specified'}\nPROTOCOL (copy the relevant sentence exactly into 'line'):\n{ST['protocol'][:8000]}",
+                       soft=True, max_tokens=1500 * attempt) or {}
+        tips = [{"text": str(t["text"]).strip(), "cat": t.get("cat") if t.get("cat") in ("mistake", "technique", "equipment") else "technique",
+                 "line": t["line"] if t.get("line") and " ".join(str(t["line"]).lower().split()) in proto else s["line"]}
+                for t in j.get("tips", []) if isinstance(t, dict) and t.get("text")]
+        if tips:
+            return tips
+    print(f"    [step {s['id']}] no tips came back from the model")
+    return []
+
+
 def run_step(i):
     s = next(x for x in ST["steps"] if x["id"] == i)
     out = MEDIA / f"step{i}"
@@ -103,15 +125,12 @@ def run_step(i):
         bg = (f"EQUIPMENT AVAILABLE IN THIS LAB: {eq}\n\n" if eq else "") + ST["protocol"]
         step = {"id": i, "text": s["text"]}
         p = R.write_prompts(step, bg, DUR)
-        ui = R.llm_json(UI_SYSTEM, f"STEP: {s['text']}\nEQUIPMENT: {eq or 'not specified'}\nKEY EVENT: {p['key_event']}\n"
-                                   f"ACTION: {p['single_action']}", soft=True, max_tokens=700) or {}
-        proto = " ".join(ST["protocol"].lower().split())
-        tips = [{"text": t["text"], "cat": t.get("cat") if t.get("cat") in ("mistake", "technique", "equipment") else "technique",
-                 "line": t["line"] if t.get("line") and " ".join(str(t["line"]).lower().split()) in proto else s["line"]}
-                for t in ui.get("tips", []) if isinstance(t, dict) and t.get("text")]
-        s.update(title=ui.get("title") or s["title"], moves=ui.get("moves") or [p["single_action"]],
-                 key_points=ui.get("key_points") or [], expected=ui.get("expected", ""), tips=tips,
-                 key_event=p["key_event"], det=[q.strip() for q in eq.split(",") if q.strip()])
+        ui = R.llm_json(UI_SYSTEM, f"STEP: {s['text']}\nEQUIPMENT: {eq or 'not specified'}\nKEY EVENT: {p['key_event']}\nACTION: {p['single_action']}",
+                        soft=True, max_tokens=1200) or {}
+        s.update(title=ui.get("title") or s["title"], moves=ui.get("moves") or [p["single_action"]], key_points=ui.get("key_points") or [],
+                 expected=ui.get("expected", ""), key_event=p["key_event"], det=[q.strip() for q in eq.split(",") if q.strip()])
+        say(s, "writing tips")
+        s["tips"] = make_tips(s, eq)
         say(s, "finding real lab clips")
         idx = index()
         refs = R.retrieve_refs(step, p["single_action"], idx, EXPVID, out, 2, 0.05) if idx else []
@@ -126,27 +145,15 @@ def run_step(i):
                 except Exception:
                     pass
         s["examples"] = ex
-        e = {"refs": refs, "frame_prompt": p["frame_prompt"]}
-        say(s, "making the first frame" + (" from real references" if refs else " (text only)"))
-        if refs:
-            pl = R.edit_payload(e, out, "16:9")
-            rid = R.submit(R.EDIT_MODEL, pl, fallbacks=(R.without_aspect(pl),))
-        else:
-            rid = R.submit(R.IMAGE_MODEL, {"prompt": p["frame_prompt"], "aspect_ratio": "16:9"}, fallbacks=({"prompt": p["frame_prompt"]},))
-        url = R.wait_for(rid)
-        frame = out / ("frame" + (Path(R.urlparse(url).path).suffix or ".png"))
-        R.download(url, frame)
-        say(s, "checking the frame")
-        e.update(step_text=s["text"], single_action=p["single_action"], key_event=p["key_event"], motion_prompt=p["motion_prompt"])
-        g = R.ground_motion(e, frame, DUR)
-        say(s, "making the video")
-        rid = R.submit(R.VIDEO_MODEL, {"image": R.upload(frame) or url, "prompt": g["motion_prompt"] if g else p["motion_prompt"], "duration": DUR})
-        R.download(R.wait_for(rid), out / "video.mp4")
-        s["frames"], s["video"], s["status"] = keyframes(out / "video.mp4", out, i), f"/media/step{i}/video.mp4", "ready"
+        say(s, "making the first frame and video")
+        frame, video, note = O.make(step, p, refs, out, DUR, eq, lambda m: say(s, m))
+        print(f"[step {i}] {note}")
+        s["frames"], s["video"], s["status"] = keyframes(video, out, i), f"/media/step{i}/video.mp4", "ready"
         say(s, "done")
-    except (Exception, SystemExit) as ex:
+    except Exception as ex:
         s["status"] = "failed"
-        say(s, f"failed ({ex or 'see the terminal'})")
+        say(s, f"failed ({ex})")
+        print(f"[step {i}] FAILED: {ex}")
 
 
 @app.get("/")
@@ -173,27 +180,26 @@ def clips(p):
 
 @app.get("/api/state")
 def state():
-    return jsonify(ST)
+    return jsonify({k: v for k, v in ST.items() if k != "protocol"})
 
 
 @app.post("/api/upload")
 def upload():
     try:
-        f = request.files["pdf"]
         pdf = WORK / "protocol.pdf"
-        f.save(pdf)
+        request.files["pdf"].save(pdf)
         text = R.read_pdf(str(pdf))
         steps = R.extract_steps(text)
-    except (Exception, SystemExit) as ex:
-        return jsonify(error=str(ex) or "could not read the PDF; see the terminal"), 500
+        lines, found = protocol_lines(pdf), []
+        for s in steps:
+            page, line = snap(s["text"], lines)
+            found.append({"id": s["id"], "text": s["text"], "title": s["text"][:40], "status": "idle", "duration": DUR, "stage": "", "line": line, "page": page})
+    except Exception as ex:
+        return jsonify(error=str(ex) or "could not read the PDF"), 500
     shutil.rmtree(MEDIA, ignore_errors=True)
     MEDIA.mkdir(parents=True)
-    lines, found = protocol_lines(pdf), []
-    for s in steps:
-        page, line = snap(s["text"], lines)
-        found.append({"id": s["id"], "text": s["text"], "title": s["text"][:40], "status": "idle", "duration": DUR, "stage": "", "line": line, "page": page})
-    ST.update(protocol=text, equipment=request.form.get("equipment", ""), message=f"Found {len(steps)} steps", steps=found)
-    return jsonify(ST)
+    ST.update(protocol=text, equipment=request.form.get("equipment", ""), message=f"Found {len(found)} steps", steps=found)
+    return state()
 
 
 @app.post("/api/generate")
@@ -206,25 +212,28 @@ def generate():
             s["status"] = "queued"
             say(s, "queued")
             POOL.submit(run_step, i)
-    return jsonify(ST)
+    return state()
 
 
 def free_port(start):
     import socket
     for p in range(start, start + 20):
-        with socket.socket() as s:
-            if s.connect_ex(("127.0.0.1", p)) != 0:  # nothing is listening on this port
+        with socket.socket() as sock:
+            if sock.connect_ex(("127.0.0.1", p)) != 0:  # nothing is listening on this port
                 return p
     return start
 
 
 if __name__ == "__main__":
+    if "--models" in sys.argv:  # needs no API key
+        raise SystemExit(O.list_models())
     port = free_port(int(os.environ.get("PORT", 5000)))
     url = f"http://127.0.0.1:{port}"
+    if not os.environ.get("OPENROUTER_API_KEY"):
+        print("WARNING: OPENROUTER_API_KEY is not set in this terminal. Uploads will fail until you set it and restart.")
     if not (ROOT / "index.html").exists():
         print(f"WARNING: index.html not found next to server.py in {ROOT}.")
-    if not os.environ.get("WAVESPEED_API_KEY"):
-        print("WARNING: WAVESPEED_API_KEY is not set in this terminal. Uploads will fail until you set it and restart.")
+    print(f"Models: text {R.LLM_MODEL} | image {O.IMAGE} | video {O.VIDEO}")
     print(f"\nServer starting. Open {url}\nKeep this window open while you use the page. Press Ctrl+C to stop.\n")
     threading.Timer(1.0, lambda: __import__("webbrowser").open(url)).start()
     app.run(host="127.0.0.1", port=port, threaded=True)
