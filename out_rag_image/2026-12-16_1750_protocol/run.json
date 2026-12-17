@@ -1,0 +1,748 @@
+{
+  "steps": [
+    {
+      "id": 1,
+      "text": "Briefly centrifuge small vials at low speed prior to opening.",
+      "title": "Centrifuge Closed Vials",
+      "status": "ready",
+      "duration": 10,
+      "stage": "done",
+      "line": "Centrifuge 2 minutes at 4\u00b0C at top speed in a cold microcentrifuge to remove any insoluble material.",
+      "page": 2,
+      "moves": [
+        "Keep vials closed.",
+        "Spin briefly at low speed.",
+        "Wait for the centrifuge to stop."
+      ],
+      "key_points": [
+        "Centrifuge the vials before opening.",
+        "Use low speed and a brief spin."
+      ],
+      "expected": "The closed vials have spun briefly at low speed, and the centrifuge has stopped.",
+      "key_event": "centrifuge",
+      "det": [],
+      "tips": [
+        {
+          "text": "Make sure the vial is capped securely and the outside is dry before spinning; this helps prevent spills and keeps the sample contained.",
+          "cat": "technique",
+          "line": "Reagent Preparation: Briefly centrifuge small vials at low speed prior to opening."
+        },
+        {
+          "text": "Use a rotor or adapter that holds the small vial upright and securely. An ill-fitting vial can wobble or tip during the spin.",
+          "cat": "equipment",
+          "line": "Reagent Preparation: Briefly centrifuge small vials at low speed prior to opening."
+        },
+        {
+          "text": "Balance the vial with a suitable counterbalance before centrifuging, even for a brief spin.",
+          "cat": "technique",
+          "line": "Reagent Preparation: Briefly centrifuge small vials at low speed prior to opening."
+        },
+        {
+          "text": "Avoid extending the spin or increasing the speed to compensate if contents remain on the cap; check that the vial is seated correctly and repeat a brief low-speed spin if needed.",
+          "cat": "mistake",
+          "line": "Reagent Preparation: Briefly centrifuge small vials at low speed prior to opening."
+        }
+      ],
+      "examples": [
+        {
+          "video": "/clips/videos/level_1/59700/clip_22.mp4",
+          "caption": "Briefly spin down the tubes and put them back on ice.",
+          "score": 0.193
+        },
+        {
+          "video": "/clips/videos/level_1/62623/clip_10.mp4",
+          "caption": "Transfer the suspension to a centrifuge and spin at room temperature for 20 minutes at 900 G.",
+          "score": 0.187
+        },
+        {
+          "video": "/clips/videos/level_1/3521/clip_15.mp4",
+          "caption": "Briefly allow the vial to cool enough to be handled and then uncap it while swirling the vial.",
+          "score": 0.17
+        },
+        {
+          "video": "/clips/videos/level_1/57385/clip_10.mp4",
+          "caption": "Next, briefly spin down the pooled hemolymph for 10 seconds.",
+          "score": 0.146
+        },
+        {
+          "video": "/clips/videos/level_1/51846/clip_27.mp4",
+          "caption": "Determine the maximal sustained running speed of each mouse by adjusting the speed and watching the mouse record this speed.",
+          "score": 0.129
+        },
+        {
+          "video": "/clips/videos/level_1/54899/clip_15.mp4",
+          "caption": "Then, briefly agitate the plates and aspirate the buffer.",
+          "score": 0.122
+        }
+      ],
+      "frames": [
+        "/media/2026-12-16_1750_protocol/keyframes/step01_centrifuge-closed-vials_2026-12-16_175103_before.jpg",
+        "/media/2026-12-16_1750_protocol/keyframes/step01_centrifuge-closed-vials_2026-12-16_175103_during.jpg",
+        "/media/2026-12-16_1750_protocol/keyframes/step01_centrifuge-closed-vials_2026-12-16_175103_after.jpg"
+      ],
+      "video": "/media/2026-12-16_1750_protocol/videos/step01_centrifuge-closed-vials_2026-12-16_175103.mp4"
+    },
+    {
+      "id": 2,
+      "text": "Equilibrate Assay Buffer 2 to room temperature prior to use.",
+      "title": "Equilibrate Assay Buffer",
+      "status": "ready",
+      "duration": 10,
+      "stage": "done",
+      "line": "Equilibrate to room temperature prior to use.",
+      "page": 1,
+      "moves": [
+        "Place Assay Buffer 2 on the bench",
+        "Allow the buffer to warm",
+        "Use after it reaches room temperature"
+      ],
+      "key_points": [
+        "Equilibrate Assay Buffer 2 before use",
+        "Let it reach room temperature"
+      ],
+      "expected": "Assay Buffer 2 rests on the bench and reaches room temperature before use.",
+      "key_event": "Equilibrate Assay Buffer 2 to room temperature.",
+      "det": [],
+      "tips": [
+        {
+          "text": "Let the buffer reach room temperature before dispensing; using it while still cold can make pipetting and assay setup less consistent.",
+          "cat": "technique",
+          "line": "Equilibrate to room temperature prior to use."
+        },
+        {
+          "text": "Once thawed, gently invert or swirl the buffer to ensure it is uniform; avoid vigorous shaking that could introduce bubbles.",
+          "cat": "technique",
+          "line": "Equilibrate to room temperature prior to use."
+        },
+        {
+          "text": "Bring only the volume you expect to use to room temperature, and return the remaining buffer to its specified storage promptly.",
+          "cat": "mistake",
+          "line": "Equilibrate to room temperature prior to use."
+        },
+        {
+          "text": "Check the bottle or aliquot for visible ice before use; a partly frozen solution may not dispense evenly.",
+          "cat": "mistake",
+          "line": "Equilibrate to room temperature prior to use."
+        }
+      ],
+      "examples": [
+        {
+          "video": "/clips/videos/level_1/58892/clip_27.mp4",
+          "caption": "Pipette the appropriate amount of assay buffer into each well of the assay plate.",
+          "score": 0.326
+        },
+        {
+          "video": "/clips/videos/level_1/58290/clip_17.mp4",
+          "caption": "To prepare the compound plates, warm to room temperature 40 milliliters of maintenance medium supplemented with 1% volume-by-volume penicillin streptomycin.",
+          "score": 0.184
+        },
+        {
+          "video": "/clips/videos/level_1/56779/clip_35.mp4",
+          "caption": "Incubate the ovaries in fixation buffer for 15 minutes at room temperature.",
+          "score": 0.176
+        },
+        {
+          "video": "/clips/videos/level_1/63039/clip_11.mp4",
+          "caption": "After adding DNase 1, incubate the suspension for five minutes at room temperature and centrifuge at 600 times G for three minutes at room temperature.",
+          "score": 0.168
+        },
+        {
+          "video": "/clips/videos/level_1/58164/clip_29.mp4",
+          "caption": "After this, allow the plate to incubate at room temperature for five minutes.",
+          "score": 0.167
+        },
+        {
+          "video": "/clips/videos/level_1/201062/clip_20.mp4",
+          "caption": "Now incubate the washed cells in one milliliter of blocking buffer for 30 minutes at room temperature.",
+          "score": 0.166
+        }
+      ],
+      "frames": [
+        "/media/2026-12-16_1750_protocol/keyframes/step02_equilibrate-assay-buffer_2026-12-16_175106_before.jpg",
+        "/media/2026-12-16_1750_protocol/keyframes/step02_equilibrate-assay-buffer_2026-12-16_175106_during.jpg",
+        "/media/2026-12-16_1750_protocol/keyframes/step02_equilibrate-assay-buffer_2026-12-16_175106_after.jpg"
+      ],
+      "video": "/media/2026-12-16_1750_protocol/videos/step02_equilibrate-assay-buffer_2026-12-16_175106.mp4"
+    },
+    {
+      "id": 3,
+      "text": "Warm the OxiRed\u2122 Probe DMSO solution at 37\u00b0C until completely thawed (~5 minutes), vortex briefly to create a homogenous solution, and spin down briefly to collect any contents trapped in the cap or seal.",
+      "title": "Thaw and Mix Probe",
+      "status": "ready",
+      "duration": 10,
+      "stage": "done",
+      "line": "Warm the DMSO solution at 37 \u00b0C until completely thawed (~ 5 minutes), vortex briefly to create a homogenous solution, and spin down briefly to collect any contents trapped in the cap or seal.",
+      "page": 1,
+      "moves": [
+        "Warm at 37\u00b0C until completely thawed (~5 minutes).",
+        "Vortex briefly to create a homogeneous solution.",
+        "Spin briefly to collect contents from the cap or seal."
+      ],
+      "key_points": [
+        "Vortex only after thawing.",
+        "Mix until the solution is homogeneous.",
+        "Briefly spin down after vortexing."
+      ],
+      "expected": "The thawed solution is homogeneous, with contents from the cap or seal collected at the bottom.",
+      "key_event": "vortex",
+      "det": [],
+      "tips": [
+        {
+          "text": "Check that the solution is fully thawed before vortexing; any remaining frozen material can make the probe unevenly mixed. Briefly vortex again if the solution still looks nonuniform.",
+          "cat": "technique",
+          "line": "Warm the DMSO solution at 37\u202f\u00b0C until completely thawed (~ 5 minutes), vortex briefly to create a homogenous solution, and spin down briefly to collect any contents trapped in the cap or seal."
+        },
+        {
+          "text": "Keep the vial closed while warming and mixing, and reseal promptly after use. The probe is moisture-sensitive, so avoid leaving it open while preparing the aliquot.",
+          "cat": "mistake",
+          "line": "Warm the DMSO solution at 37\u202f\u00b0C until completely thawed (~ 5 minutes), vortex briefly to create a homogenous solution, and spin down briefly to collect any contents trapped in the cap or seal."
+        },
+        {
+          "text": "After vortexing, briefly centrifuge the closed vial so droplets in the cap or seal return to the bottom; check that the vial is seated securely before spinning.",
+          "cat": "equipment",
+          "line": "Warm the DMSO solution at 37\u202f\u00b0C until completely thawed (~ 5 minutes), vortex briefly to create a homogenous solution, and spin down briefly to collect any contents trapped in the cap or seal."
+        },
+        {
+          "text": "Avoid warming the vial longer than needed once thawed. This limits unnecessary time at elevated temperature before the probe is used.",
+          "cat": "technique",
+          "line": "Warm the DMSO solution at 37\u202f\u00b0C until completely thawed (~ 5 minutes), vortex briefly to create a homogenous solution, and spin down briefly to collect any contents trapped in the cap or seal."
+        }
+      ],
+      "examples": [
+        {
+          "video": "/clips/videos/level_1/59700/clip_22.mp4",
+          "caption": "Briefly spin down the tubes and put them back on ice.",
+          "score": 0.258
+        },
+        {
+          "video": "/clips/videos/level_1/57774/clip_22.mp4",
+          "caption": "Resuspend the cells in 425 microliters of digestion master mix and vortex briefly.",
+          "score": 0.198
+        },
+        {
+          "video": "/clips/videos/level_1/57385/clip_10.mp4",
+          "caption": "Next, briefly spin down the pooled hemolymph for 10 seconds.",
+          "score": 0.194
+        },
+        {
+          "video": "/clips/videos/level_1/200229/clip_7.mp4",
+          "caption": "Afterward, close the newly completed dilution tube and briefly vortex it.",
+          "score": 0.145
+        },
+        {
+          "video": "/clips/videos/level_1/52090/clip_44.mp4",
+          "caption": "Then spin it down at 3,250 G at eight degrees Celsius for 20 minutes.",
+          "score": 0.137
+        },
+        {
+          "video": "/clips/videos/level_1/61124/clip_18.mp4",
+          "caption": "After allowing the sample to incubate overnight, collect liquid from the cap by briefly spinning the tube, then place the tube on a magnetic rack.",
+          "score": 0.132
+        }
+      ],
+      "frames": [
+        "/media/2026-12-16_1750_protocol/keyframes/step03_thaw-and-mix-probe_2026-12-16_182529_before.jpg",
+        "/media/2026-12-16_1750_protocol/keyframes/step03_thaw-and-mix-probe_2026-12-16_182529_during.jpg",
+        "/media/2026-12-16_1750_protocol/keyframes/step03_thaw-and-mix-probe_2026-12-16_182529_after.jpg"
+      ],
+      "video": "/media/2026-12-16_1750_protocol/videos/step03_thaw-and-mix-probe_2026-12-16_182529.mp4"
+    },
+    {
+      "id": 4,
+      "text": "Reconstitute Developer Mix B in 220 \u00b5L Assay Buffer 2. Keep on ice during the assay.",
+      "title": "Reconstitute Developer Mix B",
+      "status": "ready",
+      "duration": 10,
+      "stage": "done",
+      "line": "Developer Mix B: Reconstitute in 220 \u00b5L Assay Buffer 2. Keep on ice during the assay.",
+      "page": 1,
+      "moves": [
+        "Add 220 \u00b5L Assay Buffer 2 to the vial.",
+        "Let the dry Developer Mix B dissolve.",
+        "Keep the mix on ice during the assay."
+      ],
+      "key_points": [
+        "Use Assay Buffer 2.",
+        "Reconstitute with 220 \u00b5L.",
+        "Keep on ice during the assay."
+      ],
+      "expected": "Developer Mix B is dissolved in Assay Buffer 2 and kept on ice during the assay.",
+      "key_event": "Reconstitute Developer Mix B in Assay Buffer 2.",
+      "det": [],
+      "tips": [
+        {
+          "text": "Briefly spin the vial at low speed before opening so any dry material near the cap is brought down into the vial.",
+          "cat": "technique",
+          "line": "Reagent Preparation: Briefly centrifuge small vials at low speed prior to opening."
+        },
+        {
+          "text": "Pipette the specified Assay Buffer 2 into the vial carefully, avoiding splashing or loss of the dry mix while dispensing.",
+          "cat": "mistake",
+          "line": "Reconstitute in 220 \u00b5L Assay Buffer 2."
+        },
+        {
+          "text": "Mix gently until the dry material is dissolved; check the vial before use so undissolved material is not left behind.",
+          "cat": "technique",
+          "line": "Reconstitute in 220 \u00b5L Assay Buffer 2."
+        },
+        {
+          "text": "Keep the reconstituted mix on ice while setting up and running the assay, and return it promptly to ice between dispensing steps.",
+          "cat": "technique",
+          "line": "Keep on ice during the assay."
+        }
+      ],
+      "examples": [
+        {
+          "video": "/clips/videos/level_1/61054/clip_36.mp4",
+          "caption": "Dilute the secondary body in assay diluent solution and mix gently.",
+          "score": 0.116
+        },
+        {
+          "video": "/clips/videos/level_1/58892/clip_27.mp4",
+          "caption": "Pipette the appropriate amount of assay buffer into each well of the assay plate.",
+          "score": 0.34
+        },
+        {
+          "video": "/clips/videos/level_1/58283/clip_12.mp4",
+          "caption": "Grow these colonies in a shaking incubator at 220 rpm in 37 degree Celsius for 16 hours.",
+          "score": 0.122
+        },
+        {
+          "video": "/clips/videos/level_1/61013/clip_45.mp4",
+          "caption": "Remove the wafer from the developer and immerse it deionized water for one minute.",
+          "score": 0.119
+        },
+        {
+          "video": "/clips/videos/level_1/2465/clip_45.mp4",
+          "caption": "Now using a multi pipette add 150 microliters of Pico green solution to each well and mix the solution and DNA samples.",
+          "score": 0.111
+        },
+        {
+          "video": "/clips/videos/level_1/57343/clip_36.mp4",
+          "caption": "Then, using a 10-milliliter glass serological pipette, add 7.5 milliliters of TCA to each tube.",
+          "score": 0.097
+        }
+      ],
+      "frames": [
+        "/media/2026-12-16_1750_protocol/keyframes/step04_reconstitute-developer-mix-b_2026-12-16_182555_before.jpg",
+        "/media/2026-12-16_1750_protocol/keyframes/step04_reconstitute-developer-mix-b_2026-12-16_182555_during.jpg",
+        "/media/2026-12-16_1750_protocol/keyframes/step04_reconstitute-developer-mix-b_2026-12-16_182555_after.jpg"
+      ],
+      "video": "/media/2026-12-16_1750_protocol/videos/step04_reconstitute-developer-mix-b_2026-12-16_182555.mp4"
+    },
+    {
+      "id": 5,
+      "text": "Prepare 1 mL of 1 nmol/\u00b5L Glucose standard by diluting 10 \u00b5L of the Glucose Standard in 990 \u00b5L of Assay Buffer 2.",
+      "title": "Prepare 1 mL of 1 nmol/\u00b5L Glucose standa",
+      "status": "idle",
+      "duration": 10,
+      "stage": "",
+      "line": "For Colormetric Assay \u2212 Prepare a 1 mL of 1 nmol/\u00b5L Glucose standard by diluting 10 \u00b5L of the Glucose Standard in 990 \u00b5L of Assay Buffer 2. \u2212 Using 1 nmol/\u00b5L Glucose standard, prepare standard curve dilution as described in the table in a microplate or microcentrifuge tubes.",
+      "page": 1
+    },
+    {
+      "id": 6,
+      "text": "Using 1 nmol/\u00b5L Glucose standard, prepare the standard curve dilutions in a microplate or microcentrifuge tubes: standard 1, 0 \u00b5L standard + 150 \u00b5L Assay Buffer 2; standard 2, 6 \u00b5L + 144 \u00b5L; standard 3, 12 \u00b5L + 138 \u00b5L; standard 4, 18 \u00b5L + 132 \u00b5L; standard 5, 24 \u00b5L + 126 \u00b5L; standard 6, 30 \u00b5L + 120 \u00b5L.",
+      "title": "Using 1 nmol/\u00b5L Glucose standard, prepar",
+      "status": "idle",
+      "duration": 10,
+      "stage": "",
+      "line": "Using 1 nmol/\u00b5L Glucose standard, prepare the standard curve dilutions in a microplate or microcentrifuge tubes: standard 1, 0 \u00b5L standard + 150 \u00b5L Assay Buffer 2; standard 2, 6 \u00b5L + 144 \u00b5L; standard 3, 12 \u00b5L + 138 \u00b5L; standard 4, 18 \u00b5L + 132 \u00b5L; standard 5, 24 \u00b5L + 126 \u00b5L; standard 6, 30 \u00b5L + 120 \u00b5L.",
+      "page": null
+    },
+    {
+      "id": 7,
+      "text": "Prepare a 0.1 nmol/\u00b5L Glucose standard by diluting 100 \u00b5L of 1 nmol/\u00b5L Glucose Standard with 900 \u00b5L of Assay Buffer 2.",
+      "title": "Prepare a 0.1 nmol/\u00b5L Glucose standard b",
+      "status": "idle",
+      "duration": 10,
+      "stage": "",
+      "line": "For fluorometric assay \u2212 Prepare a 0.1 nmoL/\u00b5L Glucose standard by diluting 100 \u00b5L of 1 nmol/\u00b5L Glucose Standard with 900 \u00b5L of Assay Buffer 2. \u2212 Using 0.1 nmoL/\u00b5L Glucose standard, prepare standard curve dilution as described in the table in a microplate or microcentrifuge tubes. \uf044 Note: - Each dilution has enough amount of standard to set up duplicate reading (2 x 50 \u00b5L).",
+      "page": 1
+    },
+    {
+      "id": 8,
+      "text": "Using 0.1 nmol/\u00b5L Glucose standard, prepare the standard curve dilutions in a microplate or microcentrifuge tubes: standard 1, 0 \u00b5L standard + 150 \u00b5L Assay Buffer 2; standard 2, 6 \u00b5L + 144 \u00b5L; standard 3, 12 \u00b5L + 138 \u00b5L; standard 4, 18 \u00b5L + 132 \u00b5L; standard 5, 24 \u00b5L + 126 \u00b5L; standard 6, 30 \u00b5L + 120 \u00b5L.",
+      "title": "Using 0.1 nmol/\u00b5L Glucose standard, prep",
+      "status": "idle",
+      "duration": 10,
+      "stage": "",
+      "line": "Using 0.1 nmol/\u00b5L Glucose standard, prepare the standard curve dilutions in a microplate or microcentrifuge tubes: standard 1, 0 \u00b5L standard + 150 \u00b5L Assay Buffer 2; standard 2, 6 \u00b5L + 144 \u00b5L; standard 3, 12 \u00b5L + 138 \u00b5L; standard 4, 18 \u00b5L + 132 \u00b5L; standard 5, 24 \u00b5L + 126 \u00b5L; standard 6, 30 \u00b5L + 120 \u00b5L.",
+      "page": null
+    },
+    {
+      "id": 9,
+      "text": "Harvest the amount of cells necessary for each assay (initial recommendation = 2 \u00d7 10\u2076 cells).",
+      "title": "Harvest the amount of cells necessary fo",
+      "status": "idle",
+      "duration": 10,
+      "stage": "",
+      "line": "Harvest the amount of cells necessary for each assay (initial recommendation = 2 x 106 cells).",
+      "page": 2
+    },
+    {
+      "id": 10,
+      "text": "Wash cells with cold PBS.",
+      "title": "Wash cells with cold PBS.",
+      "status": "idle",
+      "duration": 10,
+      "stage": "",
+      "line": "Wash cells with cold PBS.",
+      "page": 2
+    },
+    {
+      "id": 11,
+      "text": "Resuspend cells in 100 \u00b5L of Assay Buffer 2.",
+      "title": "Resuspend cells in 100 \u00b5L of Assay Buffe",
+      "status": "idle",
+      "duration": 10,
+      "stage": "",
+      "line": "Resuspend cells in 100 \u00b5L of Assay Buffer 2.",
+      "page": 2
+    },
+    {
+      "id": 12,
+      "text": "Homogenize cells quickly by pipetting up and down a few times.",
+      "title": "Homogenize cells quickly by pipetting up",
+      "status": "idle",
+      "duration": 10,
+      "stage": "",
+      "line": "Homogenize cells quickly by pipetting up and down a few times.",
+      "page": 2
+    },
+    {
+      "id": 13,
+      "text": "Centrifuge 2 minutes at 4\u00b0C at top speed in a cold microcentrifuge to remove any insoluble material.",
+      "title": "Centrifuge 2 minutes at 4\u00b0C at top speed",
+      "status": "idle",
+      "duration": 10,
+      "stage": "",
+      "line": "Centrifuge 2 minutes at 4\u00b0C at top speed in a cold microcentrifuge to remove any insoluble material.",
+      "page": 2
+    },
+    {
+      "id": 14,
+      "text": "Collect supernatant and transfer to a clean tube. Keep on ice.",
+      "title": "Collect supernatant and transfer to a cl",
+      "status": "idle",
+      "duration": 10,
+      "stage": "",
+      "line": "Collect supernatant and transfer to a clean tube.",
+      "page": 2
+    },
+    {
+      "id": 15,
+      "text": "Remove enzymes that can interfere with the assay by using Deproteinizing Sample Preparation Kit \u2013 TCA (ab204708).",
+      "title": "Remove enzymes that can interfere with t",
+      "status": "idle",
+      "duration": 10,
+      "stage": "",
+      "line": "Cell samples may contain enzymes that can interfere with the assay. Remove these enzymes from sample by using Deproteinizing Sample Preparation Kit \u2013 TCA (ab204708).",
+      "page": 2
+    },
+    {
+      "id": 16,
+      "text": "Harvest the amount of tissue necessary for each assay (initial recommendation = 10 mg tissue).",
+      "title": "Harvest the amount of tissue necessary f",
+      "status": "idle",
+      "duration": 10,
+      "stage": "",
+      "line": "Harvest the amount of tissue necessary for each assay (initial recommendation = 10 mg tissue).",
+      "page": 2
+    },
+    {
+      "id": 17,
+      "text": "Wash tissue in cold PBS.",
+      "title": "Wash tissue in cold PBS.",
+      "status": "idle",
+      "duration": 10,
+      "stage": "",
+      "line": "Wash tissue in cold PBS.",
+      "page": 2
+    },
+    {
+      "id": 18,
+      "text": "Resuspend tissue in 100 \u00b5L of Assay Buffer 2.",
+      "title": "Resuspend tissue in 100 \u00b5L of Assay Buff",
+      "status": "idle",
+      "duration": 10,
+      "stage": "",
+      "line": "Resuspend tissue in 100 \u00b5L of Assay Buffer 2.",
+      "page": 2
+    },
+    {
+      "id": 19,
+      "text": "Homogenize tissue with a Dounce homogenizer or pestle sitting on ice, with 10\u201315 passes.",
+      "title": "Homogenize tissue with a Dounce homogeni",
+      "status": "idle",
+      "duration": 10,
+      "stage": "",
+      "line": "Homogenize tissue with a Dounce homogenizer or pestle sitting on ice, with 10 \u2013 15 passes.",
+      "page": 2
+    },
+    {
+      "id": 20,
+      "text": "Centrifuge sample for 2\u20135 minutes at top speed at 4\u00b0C in a cold microcentrifuge to remove any insoluble material.",
+      "title": "Centrifuge sample for 2\u20135 minutes at top",
+      "status": "idle",
+      "duration": 10,
+      "stage": "",
+      "line": "Centrifuge sample for 2 \u2013 5 minutes at top speed at 4\u00b0C in a cold microcentrifuge to remove any insoluble material.",
+      "page": 2
+    },
+    {
+      "id": 21,
+      "text": "Collect supernatant and transfer to a clean tube. Keep on ice.",
+      "title": "Collect supernatant and transfer to a cl",
+      "status": "idle",
+      "duration": 10,
+      "stage": "",
+      "line": "Collect supernatant and transfer to a clean tube.",
+      "page": 2
+    },
+    {
+      "id": 22,
+      "text": "Remove enzymes that can interfere with the assay by using Deproteinizing Sample Preparation Kit \u2013 TCA (ab204708).",
+      "title": "Remove enzymes that can interfere with t",
+      "status": "idle",
+      "duration": 10,
+      "stage": "",
+      "line": "Cell samples may contain enzymes that can interfere with the assay. Remove these enzymes from sample by using Deproteinizing Sample Preparation Kit \u2013 TCA (ab204708).",
+      "page": 2
+    },
+    {
+      "id": 23,
+      "text": "For serum and plasma, add 0.5\u20132 \u00b5L per assay and adjust the volume to 50 \u00b5L/well with Assay Buffer 2. Urine can be assayed directly; adjust the final volume to 50 \u00b5L with Assay Buffer 2.",
+      "title": "For serum and plasma, add 0.5\u20132 \u00b5L per a",
+      "status": "idle",
+      "duration": 10,
+      "stage": "",
+      "line": "Urine can be assayed directly. Adjust the final volume to 50 \u03bcl with Glucose Assay buffer.",
+      "page": 2
+    },
+    {
+      "id": 24,
+      "text": "For deproteinization with a 10 kD Spin Column (ab93349), add sample to the spin column, centrifuge at 10,000 \u00d7 g for 10 minutes at 4\u00b0C, and collect the filtrate.",
+      "title": "For deproteinization with a 10 kD Spin C",
+      "status": "idle",
+      "duration": 10,
+      "stage": "",
+      "line": "Remove these enzymes from sample by using a 10kD Spin column (ab93349). Add sample to the spin column, centrifuge at 10,000 x g for 10 minutes at 4\u00b0C and collect the filtrate.",
+      "page": 2
+    },
+    {
+      "id": 25,
+      "text": "Add PCA to a final concentration of 1 M in the homogenate solution and vortex briefly to mix well. High protein concentration samples might need more PCA.",
+      "title": "Add PCA to a final concentration of 1 M ",
+      "status": "idle",
+      "duration": 10,
+      "stage": "",
+      "line": "Add PCA to a final concentration of 1M in the homogenate solution and vortex briefly to mix well. NOTE: high protein concentration samples might need more PCA.",
+      "page": 2
+    },
+    {
+      "id": 26,
+      "text": "Incubate on ice for 5 minutes.",
+      "title": "Incubate on ice for 5 minutes.",
+      "status": "idle",
+      "duration": 10,
+      "stage": "",
+      "line": "Incubate on ice for 5 minutes.",
+      "page": 2
+    },
+    {
+      "id": 27,
+      "text": "Centrifuge samples at 13,000 \u00d7 g for 2 minutes at 4\u00b0C in a cold centrifuge and transfer supernatant to a fresh tube.",
+      "title": "Centrifuge samples at 13,000 \u00d7 g for 2 m",
+      "status": "idle",
+      "duration": 10,
+      "stage": "",
+      "line": "Centrifuge samples at 13,000 x g for 2 minutes at 4\u00b0C in a cold centrifuge and transfer supernatant to a fresh tube.",
+      "page": 2
+    },
+    {
+      "id": 28,
+      "text": "Measure the volume of supernatant. Add ice-cold 2 M KOH equal to 34% of the supernatant volume to the sample and vortex briefly.",
+      "title": "Measure the volume of supernatant. Add i",
+      "status": "idle",
+      "duration": 10,
+      "stage": "",
+      "line": "Precipitate excess PCA by adding ice-cold 2M KOH that equals 34% of the supernatant to your sample (for instance, 34 \u00b5L of 2 M KOH to 100 \u00b5L sample) and vortexing briefly.",
+      "page": 2
+    },
+    {
+      "id": 29,
+      "text": "After neutralization, test 1 \u00b5L of sample with pH paper. If necessary, adjust pH to 6.5\u20138 with 0.1 M KOH or PCA.",
+      "title": "After neutralization, test 1 \u00b5L of sampl",
+      "status": "idle",
+      "duration": 10,
+      "stage": "",
+      "line": "After neutralization, it is very important that pH equals 6.5 \u2013 8 (use pH paper to test 1 \u00b5L of sample). If necessary, adjust pH with 0.1 M KOH or PCA.",
+      "page": 2
+    },
+    {
+      "id": 30,
+      "text": "Centrifuge at 13,000 \u00d7 g for 15 minutes at 4\u00b0C and collect supernatant.",
+      "title": "Centrifuge at 13,000 \u00d7 g for 15 minutes ",
+      "status": "idle",
+      "duration": 10,
+      "stage": "",
+      "line": "Centrifuge at 13,000 x g for 15 minutes at 4\u00b0C and collect supernatant.",
+      "page": 2
+    },
+    {
+      "id": 31,
+      "text": "If you suspect your samples contain sucrose, set up Sample Background Controls.",
+      "title": "If you suspect your samples contain sucr",
+      "status": "idle",
+      "duration": 10,
+      "stage": "",
+      "line": "Note: If using the spike method, sample and sample background wells should have the same volume of sample.",
+      "page": 2
+    },
+    {
+      "id": 32,
+      "text": "Equilibrate all materials and prepared reagents to room temperature just prior to use and gently agitate.",
+      "title": "Equilibrate all materials and prepared r",
+      "status": "idle",
+      "duration": 10,
+      "stage": "",
+      "line": "Assay Procedure \u2013 Colorimetric & Fluorometric Assay \u2212 Equilibrate all materials and prepared reagents to room temperature just prior to use and gently agitate. \u2212 Assay all standards, controls and samples in duplicate.",
+      "page": 2
+    },
+    {
+      "id": 33,
+      "text": "Assay all standards, controls and samples in duplicate.",
+      "title": "Assay all standards, controls and sample",
+      "status": "idle",
+      "duration": 10,
+      "stage": "",
+      "line": "NOTE: high protein concentration samples might need more PCA.",
+      "page": 2
+    },
+    {
+      "id": 34,
+      "text": "Use clear plates for colorimetric assays and black-walled, clear-bottom plates for fluorometric assays.",
+      "title": "Use clear plates for colorimetric assays",
+      "status": "idle",
+      "duration": 10,
+      "stage": "",
+      "line": "Use clear plates for colorimetric assays and black-walled, clear-bottom plates for fluorometric assays.",
+      "page": null
+    },
+    {
+      "id": 35,
+      "text": "Add 50 \u00b5L standard dilutions to standard wells.",
+      "title": "Add 50 \u00b5L standard dilutions to standard",
+      "status": "idle",
+      "duration": 10,
+      "stage": "",
+      "line": "Add 50 \u00b5L of Reaction Mix into each standard and sample wells.",
+      "page": 3
+    },
+    {
+      "id": 36,
+      "text": "Add 2\u201350 \u00b5L samples to sample wells and adjust the volume to 50 \u00b5L/well with Assay Buffer 2.",
+      "title": "Add 2\u201350 \u00b5L samples to sample wells and ",
+      "status": "idle",
+      "duration": 10,
+      "stage": "",
+      "line": "Adjust the volume to 50 \u00b5l/well with Assay Buffer 2.",
+      "page": 2
+    },
+    {
+      "id": 37,
+      "text": "Add 2\u201350 \u00b5L samples to Sample Background Control wells and adjust the volume to 50 \u00b5L/well with Assay Buffer 2. Run background control wells each time you run the assay.",
+      "title": "Add 2\u201350 \u00b5L samples to Sample Background",
+      "status": "idle",
+      "duration": 10,
+      "stage": "",
+      "line": "Run background control wells, each time you run the assay.",
+      "page": 2
+    },
+    {
+      "id": 38,
+      "text": "If glucose concentrations are low, set up Sample with Spike wells using 2\u201346 \u00b5L samples plus 4 nmol glucose; adjust the volume to 50 \u00b5L/well with Assay Buffer 2. Sample and sample background wells should have the same volume of sample.",
+      "title": "If glucose concentrations are low, set u",
+      "status": "idle",
+      "duration": 10,
+      "stage": "",
+      "line": "If glucose concentrations are low, set up the experiment using the spike method \u2212 Sample with Spike wells (2-46 \u00b5L samples plus 4 nmol glucose (adjust volume to 50 \u00b5L/well with Assay Buffer 2). Note: If using the spike method, sample and sample background wells should have the same volume of sample.",
+      "page": 2
+    },
+    {
+      "id": 39,
+      "text": "Prepare 50 \u00b5L of Reaction Mix for each reaction. Mix enough reagents for the number of assays (samples and controls) to be performed and prepare a master mix. Per reaction, use Assay Buffer 2, OxiRed\u2122 Probe and Developer Mix B as follows: colorimetric, 46 \u00b5L, 2 \u00b5L and 2 \u00b5L; fluorometric, 47.6 \u00b5L, 0.4 \u00b5L and 2 \u00b5L.",
+      "title": "Prepare 50 \u00b5L of Reaction Mix for each r",
+      "status": "idle",
+      "duration": 10,
+      "stage": "",
+      "line": "Prepare 50 \u00b5L of Reaction Mix for each reaction. Mix enough reagents for the number of assays (samples and controls) to be performed.",
+      "page": 2
+    },
+    {
+      "id": 40,
+      "text": "Prepare 50 \u00b5L of Background Reaction Mix for each background control well. Per reaction, use Assay Buffer 2 and OxiRed\u2122 Probe as follows: colorimetric, 48 \u00b5L and 2 \u00b5L; fluorometric, 49.6 \u00b5L and 0.4 \u00b5L. Do not add Developer Mix B.",
+      "title": "Prepare 50 \u00b5L of Background Reaction Mix",
+      "status": "idle",
+      "duration": 10,
+      "stage": "",
+      "line": "Add 50 \u00b5L of Background Reaction Mix into the background control sample wells. Mix and incubate at 37\u00b0C for 30 min protected from light.",
+      "page": 3
+    },
+    {
+      "id": 41,
+      "text": "Add 50 \u00b5L of Reaction Mix into each standard and sample well.",
+      "title": "Add 50 \u00b5L of Reaction Mix into each stan",
+      "status": "idle",
+      "duration": 10,
+      "stage": "",
+      "line": "Add 50 \u00b5L of Reaction Mix into each standard and sample wells.",
+      "page": 3
+    },
+    {
+      "id": 42,
+      "text": "Add 50 \u00b5L of Background Reaction Mix into the background control sample wells.",
+      "title": "Add 50 \u00b5L of Background Reaction Mix int",
+      "status": "idle",
+      "duration": 10,
+      "stage": "",
+      "line": "Add 50 \u00b5L of Background Reaction Mix into the background control sample wells.",
+      "page": 3
+    },
+    {
+      "id": 43,
+      "text": "Mix and incubate at 37\u00b0C for 30 minutes protected from light.",
+      "title": "Mix and incubate at 37\u00b0C for 30 minutes ",
+      "status": "idle",
+      "duration": 10,
+      "stage": "",
+      "line": "Mix and incubate at 37\u00b0C for 30 min protected from light.",
+      "page": 3
+    },
+    {
+      "id": 44,
+      "text": "Colorimetric: Measure output on a microplate reader at OD 570 nm.",
+      "title": "Colorimetric: Measure output on a microp",
+      "status": "idle",
+      "duration": 10,
+      "stage": "",
+      "line": "Colorimetric: Measure output on a microplate reader at OD 570 nm.",
+      "page": 3
+    },
+    {
+      "id": 45,
+      "text": "Fluorometric: Measure output on a microplate reader at Ex/Em = 535/587 nm.",
+      "title": "Fluorometric: Measure output on a microp",
+      "status": "idle",
+      "duration": 10,
+      "stage": "",
+      "line": "Colorimetric: Measure output on a microplate reader at OD 570 nm.",
+      "page": 3
+    }
+  ],
+  "message": "4 of 45 steps ready",
+  "equipment": "",
+  "run": "2026-12-16_1750_protocol",
+  "pdf_name": "protocol.pdf"
+}

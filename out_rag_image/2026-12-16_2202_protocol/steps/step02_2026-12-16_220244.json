@@ -1,0 +1,100 @@
+{
+  "stamp": "2026-12-16_220244",
+  "models": {
+    "text": "openai/gpt-6-luna",
+    "image": "bytedance-seed/seedream-5-0-flash",
+    "video": "bytedance/seedance-2.5"
+  },
+  "prompts": {
+    "technical_script": "The supplied container of Assay Buffer 2 is closed and sits on the bench, with the buffer not yet equilibrated to room temperature. Leave the buffer in its supplied container and allow it to reach room temperature before use. The key visible action is quiet and gradual: the container remains at room conditions while the buffer warms. No transfer, opening, mixing, or added reagent is part of this step. There may be no obvious change in the liquid\u2019s appearance, so the viewer sees the container stay in place rather than a dramatic color or texture shift. The step is complete when Assay Buffer 2 has equilibrated to room temperature and is ready for use; its storage condition remains -20\u00b0C when it is not being used.",
+    "key_event": "Equilibrate",
+    "single_action": "The closed container of Assay Buffer 2 rests on the bench until the buffer reaches room temperature.",
+    "start_state": "The supplied container of Assay Buffer 2 is closed and on the bench, ready to equilibrate.",
+    "visual_score": 2,
+    "aligned": true,
+    "frame_prompt": "A small, closed, clear plastic bottle with a pale, clear liquid and a faint mist on its outer surface rests upright near the center of a smooth, light-gray laboratory bench. The bottle is plain and unlabeled, with its cap firmly in place. The bench fills the lower part of the view. The bottle is framed close and large enough for its surface and contents to be seen. Live-action documentary footage in a real laboratory, fixed bench-level camera, close-up, soft even natural light, photorealistic.",
+    "motion_prompt": "The closed bottle rests on the bench as its contents gradually warm to the same temperature as the room. Over the full ten seconds, the faint mist on the bottle\u2019s outside slowly clears while the liquid stays visually calm. The bottle and bench remain in frame, keep their shape, and stay still. One continuous fixed-camera shot ends with the bottle held in place."
+  },
+  "note": "frame 100% checks / realism 4/5, video 80% / 4/5, cost $4.64",
+  "files": {
+    "frame": "frames/step02_equilibrate-assay-buffer_2026-12-16_220244.png",
+    "video": "videos/step02_equilibrate-assay-buffer_2026-12-16_220244.mp4"
+  },
+  "step": {
+    "id": 2,
+    "text": "Equilibrate Assay Buffer 2 to room temperature prior to use.",
+    "title": "Equilibrate Assay Buffer",
+    "status": "ready",
+    "duration": 10,
+    "stage": "done",
+    "line": "Equilibrate to room temperature prior to use.",
+    "page": 1,
+    "moves": [
+      "Keep the container closed",
+      "Rest it on the bench",
+      "Wait until the buffer reaches room temperature"
+    ],
+    "key_points": [
+      "Use the closed container.",
+      "Equilibrate before use."
+    ],
+    "expected": "The closed container rests on the bench, and the buffer reaches room temperature.",
+    "key_event": "Equilibrate",
+    "det": [],
+    "tips": [
+      {
+        "text": "Let the buffer warm while its container is capped, and open it only when you are ready to use it to reduce contamination or evaporation risk.",
+        "cat": "technique",
+        "line": "Ready to use as supplied. Equilibrate to room temperature prior to use."
+      },
+      {
+        "text": "If the container was just removed from frozen storage, allow enough time for the entire volume\u2014not just the outside of the bottle\u2014to reach room temperature before dispensing.",
+        "cat": "mistake",
+        "line": "Ready to use as supplied. Equilibrate to room temperature prior to use."
+      },
+      {
+        "text": "Avoid using external heat to speed warming; unevenly warmed buffer may not be at room temperature throughout.",
+        "cat": "technique",
+        "line": "Ready to use as supplied. Equilibrate to room temperature prior to use."
+      }
+    ],
+    "examples": [
+      {
+        "video": "/clips/videos/level_1/58892/clip_27.mp4",
+        "caption": "Pipette the appropriate amount of assay buffer into each well of the assay plate.",
+        "score": 0.326
+      },
+      {
+        "video": "/clips/videos/level_1/56779/clip_35.mp4",
+        "caption": "Incubate the ovaries in fixation buffer for 15 minutes at room temperature.",
+        "score": 0.176
+      },
+      {
+        "video": "/clips/videos/level_1/63039/clip_11.mp4",
+        "caption": "After adding DNase 1, incubate the suspension for five minutes at room temperature and centrifuge at 600 times G for three minutes at room temperature.",
+        "score": 0.168
+      },
+      {
+        "video": "/clips/videos/level_1/58164/clip_29.mp4",
+        "caption": "After this, allow the plate to incubate at room temperature for five minutes.",
+        "score": 0.167
+      },
+      {
+        "video": "/clips/videos/level_1/201062/clip_20.mp4",
+        "caption": "Now incubate the washed cells in one milliliter of blocking buffer for 30 minutes at room temperature.",
+        "score": 0.166
+      },
+      {
+        "video": "/clips/videos/level_1/63838/clip_21.mp4",
+        "caption": "After cleaning, place the nerve back into the transport tube filled with buffer and rest the tube on ice.",
+        "score": 0.16
+      }
+    ],
+    "frames": [
+      "/media/2026-12-16_2202_protocol/keyframes/step02_equilibrate-assay-buffer_2026-12-16_220244_before.jpg",
+      "/media/2026-12-16_2202_protocol/keyframes/step02_equilibrate-assay-buffer_2026-12-16_220244_during.jpg",
+      "/media/2026-12-16_2202_protocol/keyframes/step02_equilibrate-assay-buffer_2026-12-16_220244_after.jpg"
+    ],
+    "video": "/media/2026-12-16_2202_protocol/videos/step02_equilibrate-assay-buffer_2026-12-16_220244.mp4"
+  }
+}

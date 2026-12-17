@@ -1,0 +1,337 @@
+Version 16c, Last Updated 16 July 2026 
+ 
+ab65333 – Glucose Assay kit (Colorimetric/Fluorometric) 
+For the rapid, sensitive and accurate measurement of Glucose in various samples. 
+This product is for research use only and is not intended for diagnostic use 
+Storage and Stability: Store kit at -20°C in the dark immediately upon receipt. 
+− Aliquot components in working volumes before storing at the recommended 
+temperature. 
+Materials Supplied: 
+Item Quantity Storage temperature (before preparation) Storage temperature (after preparation) 
+Assay Buffer 2 25 mL -20°C -20°C 
+OxiRed™ Probe 0.2 mL -20°C -20°C 
+Developer Mix B 1 vial -20°C -20°C 
+Glucose Standard 100 µL -20°C -20°C 
+ 
+PLEASE NOTE: OxiRed™ Probe was previously labelled as Glucose Probe (in DMSO), and Glucose 
+Standard as 100 nmol/µL Glucose Standard, and Assay Buffer 2 as Assay Buffer II and Glucose 
+Assay Buffer , and Developer Mix B as Development Enzyme Mix II and Glucose Enzyme Mix 
+(Lyophilized). The composition has not changed. 
+Materials Required, Not Supplied 
+These materials are not included, but will be required to successfully perform this assay: 
+− Microplate reader capable of measuring absorbance at OD 570 nm (colorimetric) or 
+fluorescence at Ex/Em = 535/587 nm (fluorometric) 
+− MilliQ water or other type of double distilled water (ddH2O) 
+− Pipettes and pipette tips, including multi-channel pipette 
+− Assorted glassware for the preparation of reagents and buffer solutions 
+− Tubes for the preparation of reagents and buffer solutions 
+− 96 well plate with clear flat bottom (for colorimetric assay) / 96 well plate with clear flat 
+bottom, preferably black (for fluorometric assay) 
+− Dounce homogenizer (if using tissue) 
+− Deproteinizing Sample Preparation Kit – TCA (ab204708): for deproteinization step in 
+cell or tissue samples 
+− 10 kD Spin Columns (ab93349): for deproteinization step in fluid samples 
+ 
+Reagent Preparation: Briefly centrifuge small vials at low speed prior to opening. 
+1. Assay Buffer 2: 
+Ready to use as supplied. Equilibrate to room temperature prior to use. Store at - 
+20°C. 
+2. OxiRed™ Probe: 
+Ready to use as supplied. Warm the DMSO solution at 37 °C until completely thawed 
+(~ 5 minutes), vortex briefly to create a homogenous solution, and spin down briefly 
+to collect any contents trapped in the cap or seal. Keep at room temperature during 
+use and reseal promptly to minimize moisture exposure. 
+For multiple use aliquot and store at −20 °C, protected from light and moisture. Stable 
+for up to 2 months after thawing (≤3 freeze–thaw cycles). 
+3. Developer Mix B: 
+Reconstitute in 220 µL Assay Buffer 2. Keep on ice during the assay. Aliquot Developer 
+Mix B so that you have enough volume to perform the desired number of assays. 
+Store aliquots at - 20°C. Use within two months. 
+4. Glucose Standard: 
+Ready to use as supplied. Equilibrate to room temperature prior to use. Aliquot standard so 
+that you have enough volume to perform the desired number of assays. Store at - 20°C. 
+Standard Preparation 
+− Always prepare a fresh set of standards for every use. 
+− Discard the working standard dilutions after use as they do not store well. 
+For Colormetric Assay 
+− Prepare a 1 mL of 1 nmol/µL Glucose standard by diluting 10 µL of the Glucose Standard 
+in 990 µL of Assay Buffer 2. 
+− Using 1 nmol/µL Glucose standard, prepare standard curve dilution as described in the 
+table in a microplate or microcentrifuge tubes. 
+For fluorometric assay 
+− Prepare a 0.1 nmoL/µL Glucose standard by diluting 100 µL of 1 nmol/µL Glucose 
+Standard with 900 µL of Assay Buffer 2. 
+− Using 0.1 nmoL/µL Glucose standard, prepare standard curve dilution as described in the 
+table in a microplate or microcentrifuge tubes. 
+ Note: - Each dilution has enough amount of standard to set up duplicate reading (2 x 50 µL). 
+ 
+Standard 
+# 
+Glucose 
+Standard (µL) 
+Assay 
+Buffer 2 
+(µL) 
+Final volume 
+standard in 
+well (µL) 
+End amount Glucose 
+(nmol/well) 
+Colorimetric Fluorometric 
+1 0 150 50 0 0 
+2 6 144 50 2 0.2 
+3 12 138 50 4 0.4 
+4 18 132 50 6 0.6 
+5 24 126 50 8 0.8 
+6 30 120 50 10 1.0 
+ 
+ 
+Sample Preparation 
+− We recommend performing several dilutions of your sample to ensure the readings are 
+within the standard value range. 
+− We recommend that you use fresh samples. If you cannot perform the assay at the 
+same time, we suggest that you complete the Sample Preparation step before storing 
+the samples. Alternatively, if that is not possible, we suggest that you snap freeze your 
+samples in liquid nitrogen upon extraction and store them immediately at -80°C. When 
+you are ready to test your samples, thaw them on ice. Be aware however that this 
+might affect the stability of your samples and the readings can be lower than 
+expected. 
+ 
+Cell (adherent or suspension) samples: 
+Version 16c, Last Updated 16 July 2026 
+ 
+1. Harvest the amount of cells necessary for each assay (initial recommendation = 2 x 106 
+cells). 
+2. Wash cells with cold PBS. 
+3. Resuspend cells in 100 µL of Assay Buffer 2. 
+4. Homogenize cells quickly by pipetting up and down a few times. 
+5. Centrifuge 2 minutes at 4°C at top speed in a cold microcentrifuge to remove any 
+insoluble material. 
+6. Collect supernatant and transfer to a clean tube. 
+7. Keep on ice. 
+8. Cell samples may contain enzymes that can interfere with the assay. Remove these 
+enzymes from sample by using Deproteinizing Sample Preparation Kit – TCA (ab204708). 
+Tissue Samples: 
+1. Harvest the amount of tissue necessary for each assay (initial recommendation = 10 mg 
+tissue). 
+2. Wash tissue in cold PBS. 
+3. Resuspend tissue in 100 µL of Assay Buffer 2. 
+4. Homogenize tissue with a Dounce homogenizer or pestle sitting on ice, with 10 – 15 
+passes. 
+5. Centrifuge sample for 2 – 5 minutes at top speed at 4°C in a cold microcentrifuge to 
+remove any insoluble material. 
+6. Collect supernatant and transfer to a clean tube. 
+7. Keep on ice. 
+8. Tissue samples may contain enzymes that can interfere with the assay. Remove these 
+enzymes from sample by using Deproteinizing Sample Preparation Kit – TCA (ab204708). 
+Plasma, serum, urine and other biological fluids: 
+For serum and plasma, add 0.5-2 μl/assay. Adjust the volume to 50 µl/well with Assay Buffer 2. 
+Normal serum contains ~5 nmol/µl glucose. Urine can be assayed directly. Adjust the final 
+volume to 50 μl with Glucose Assay buffer. 
+Biological fluid samples generally contain high amount of proteins which can interfere with the 
+assay. Remove these enzymes from sample by using a 10kD Spin column (ab93349). Add 
+sample to the spin column, centrifuge at 10,000 x g for 10 minutes at 4°C and collect the 
+filtrate. 
+Alternative deproteinization protocol: 
+For this step you will need additional reagents: 
+− Perchloric acid (PCA) 4M, ice cold 
+− Potassium hydroxide (KOH), 2M 
+ Note: Prepare samples as specified in protocol. You should have a clear protein sample 
+after homogenization and centrifugation. Keep your samples on ice. 
+1. Add PCA to a final concentration of 1M in the homogenate solution and vortex briefly 
+to mix well. NOTE: high protein concentration samples might need more PCA. 
+2. Incubate on ice for 5 minutes. 
+3. Centrifuge samples at 13,000 x g for 2 minutes at 4°C in a cold centrifuge and transfer 
+supernatant to a fresh tube. Measure volume of supernatant. 
+4. Precipitate excess PCA by adding ice-cold 2M KOH that equals 34% of the supernatant 
+to your sample (for instance, 34 µL of 2 M KOH to 100 µL sample) and vortexing briefly. 
+This will neutralize the sample and precipitate excess PCA. 
+5. After neutralization, it is very important that pH equals 6.5 – 8 (use pH paper to test 1 µL 
+of sample). If necessary, adjust pH with 0.1 M KOH or PCA. 
+6. Centrifuge at 13,000 x g for 15 minutes at 4°C and collect supernatant. 
+7. Samples are now deproteinized, neutralized and PCA has been removed. The samples 
+are now ready to use in the assay. 
+Sample Recovery 
+− The deproteinized samples will be diluted from the original concentration. 
+− To calculate the dilution factor of your final sample, simply apply the following formula: 
+ 
+% 𝑜𝑟𝑖𝑔𝑖𝑛𝑎𝑙 𝑐𝑜𝑛𝑐𝑒𝑛𝑡𝑟𝑎𝑡𝑖𝑜𝑛 = (𝑖𝑛𝑖𝑡𝑖𝑎𝑙 𝑠𝑎𝑚𝑝𝑙𝑒 𝑣𝑜𝑙𝑢𝑚𝑒 )𝑖𝑛𝑖𝑡𝑖𝑎𝑙 𝑠𝑎𝑚𝑝𝑙𝑒 𝑣𝑜𝑙𝑢𝑚𝑒 + 𝑣𝑜𝑙𝑢𝑚𝑒 𝑃𝐶𝐴 + 𝑣𝑜𝑙𝑢𝑚𝑒 𝐾𝑂𝐻 𝑥100 
+ 
+−  Note: We suggest using different volumes of sample to ensure readings are within the 
+standard curve range. 
+Endogenous compounds in the sample may interfere with the reaction. To ensure 
+accurate determination of Glucose in the test samples, we recommend spiking 
+samples with a known amount of Standard (4 nmol). 
+ 
+Assay Procedure – Colorimetric & Fluorometric Assay 
+− Equilibrate all materials and prepared reagents to room temperature just prior to use 
+and gently agitate. 
+− Assay all standards, controls and samples in duplicate. 
+If you suspect your samples contain sucrose, set up Sample Background Controls 
+Plate Loading (clear plate): 
+For colorimetric use clear plates and for Fluorometric use black walled, clear bottom plates. 
+− Standard wells = 50 µL standard dilutions. 
+− Sample wells = 2-50 µL samples (adjust volume to 50 µL/well with Assay Buffer 2). 
+− Sample Background Control wells = 2-50 µL samples (adjust volume to 50 µL/well with 
+Assay Buffer 2). 
+If glucose concentrations are low, set up the experiment using the spike method 
+− Sample with Spike wells (2-46 µL samples plus 4 nmol glucose (adjust volume to 50 µL/well 
+with Assay Buffer 2). 
+Note: If using the spike method, sample and sample background wells should have the 
+same volume of sample. 
+ 
+The need to run background controls for every sample depends on sample type and 
+background signal. i.e. tFor uniform samples, it may be possible to run controls for only one 
+representative sample. Run background control wells, each time you run the assay. 
+ 
+ 
+Glucose reaction mix: 
+1. Prepare 50 µL of Reaction Mix for each reaction. Mix enough reagents for the number of 
+assays (samples and controls) to be performed. Prepare a master mix of the Reaction 
+Mix to ensure consistency. We recommend the following calculation: 
+ 
+X µL component x (Number reactions +1). 
+Version 16c, Last Updated 16 July 2026 
+ 
+ 
+2. Add 50 µL of Reaction Mix into each standard and sample wells. 
+3. Add 50 µL of Background Reaction Mix into the background control sample wells. 
+4. Mix and incubate at 37°C for 30 min protected from light. 
+5. Colorimetric: Measure output on a microplate reader at OD 570 nm. 
+6. Fluorometric: Measure output on a microplate reader at Ex/Em =535/587 nm. 
+ 
+ Note: For fluorometric assays using 0.4μL/well of the OxiRed™ Probe decreases the 
+background readings, therefore increasing detection sensitivity. 
+ 
+ 
+Calculations 
+Samples producing signals greater than that of the highest standard should be further diluted 
+in appropriate buffer and reanalyzed, then multiply the concentration found by the 
+appropriate dilution factor. 
+1. Average the duplicate reading for each standard and sample. 
+2. Subtract the mean absorbance value of the blank (Standard #1) from all standard 
+readings. This is the corrected absorbance. 
+3. Plot the corrected absorbance values for each standard as a function of the final 
+amount of Glucose. 
+4. Calculate the linear equation of the standard curve. 
+5. If the sample background control is significant, then subtract the sample background 
+control from sample reading (otherwise subtract the value of the blank), to calculate the 
+corrected sample absorbance. 
+6. Use this equation of the standard curve to interpolate the amount (B nmoles) of glucose 
+in each well. 
+7. Concentration of glucose in the test samples is calculated as: 
+Glucose concentration = ( 𝐵𝑉) × 𝐷 
+Where: 
+B = amount of Glucose in the sample well calculated from the standard curve (nmol). 
+V= volume of sample added into the reaction well (µL). 
+D = sample dilution factor. 
+Glucose molecular weight: 180.2 g/mol. 
+− For spiked samples, the Amount of Glucose in sample well (nmol) is calculated as: 
+𝐺𝑙𝑢𝑐𝑜𝑠𝑒 = ( (𝑂𝐷𝑠𝑎𝑚𝑝𝑙𝑒 𝑐𝑜𝑟𝑟𝑒𝑐𝑡𝑒𝑑)(𝑂𝐷𝑠𝑝𝑖𝑘𝑒𝑑 𝑠𝑎𝑚𝑝𝑙𝑒 𝑐𝑜𝑟𝑟𝑒𝑐𝑡𝑒𝑑) − (𝑂𝐷𝑠𝑎𝑚𝑝𝑙𝑒 𝑐𝑜𝑟𝑟𝑒𝑐𝑡𝑒𝑑)) × 𝐺𝑙𝑢𝑐𝑜𝑠𝑒 𝑠𝑝𝑖𝑘𝑒 (𝑛𝑚𝑜𝑙) 
+ 
+Where: 
+𝑂𝐷𝑠𝑎𝑚𝑝𝑙𝑒 𝑐𝑜𝑟𝑟𝑒𝑐𝑡𝑒𝑑 = OD sample - OD of sample background 
+𝑂𝐷𝑠𝑝𝑖𝑘𝑒𝑑 𝑠𝑎𝑚𝑝𝑙𝑒 𝑐𝑜𝑟𝑟𝑒𝑐𝑡𝑒𝑑 = OD spiked sample- OD of sample background 
+Note: the amount of sample in the well determined using the spiked method must be 
+multiplied by the dilution factor and divided by the volume added to the well as shown in step 
+7 to determine the glucose concentration in the original sample. 
+ 
+Troubleshooting 
+Problem Reason Solution 
+Assay not 
+working 
+Use of ice-cold buffer Buffers must be at room temperature 
+Plate read at incorrect 
+wavelength 
+Check the wavelength and filter settings of 
+instrument 
+Sample 
+with erratic 
+readings 
+Samples not deproteinized 
+(if indicated on protocol) Use provided protocol for deproteinization 
+Cells/tissue samples not 
+homogenized completely 
+Use Dounce homogenizer (increase number 
+of strokes); observe for lysis under microscope 
+Samples used after multiple 
+free/ thaw cycles 
+Aliquot and freeze samples if needed to use 
+multiple times 
+Use of old or inappropriately 
+stored samples 
+Use fresh samples or store at 
+-80°C (after snap freeze in liquid nitrogen) till 
+use 
+Presence of interfering 
+substance in the sample 
+Check protocol for interfering substances; 
+deproteinize samples 
+Sample 
+with erratic 
+readings 
+Improperly thawed 
+components 
+Thaw all components completely and mix 
+gently before use 
+Allowing reagents to sit for 
+extended times on ice 
+Always thaw and prepare fresh reaction mix 
+before use 
+Incorrect incubation times 
+or temperatures 
+Verify correct incubation times and 
+temperatures in protocol 
+Pipetting errors in standard 
+or reaction mix 
+Avoid pipetting small volumes and prepare a 
+master mix whenever possible 
+Air bubbles formed in well Pipette gently against the wall of the tubes 
+Standard stock is at 
+incorrect concentration Always refer to dilutions on protocol 
+Unanticipat
+ed results 
+Measured at incorrect 
+wavelength Check equipment and filter setting 
+Samples contain interfering 
+substances Troubleshoot if it interferes with the kit 
+Sample readings above/ 
+below the linear range 
+Concentrate/ Dilute sample so as to be in the 
+linear range 
+Component 
+Reaction Mix (µL) Background Reaction Mix (µL) 
+Colorimetric Fluorometric Colorimetric Fluorometric 
+Assay Buffer 2 46 47.6 48 49.6 
+OxiRed™ Probe 2 0.4 2 0.4 
+Developer Mix B 2 2 0 0 
+Version 16c, Last Updated 16 July 2026 
+ 
+Interferences 
+These chemical or biological materials will cause interferences in this assay causing 
+compromised results or complete failure: Sucrose, Peroxide or Reducing agents. If sample 
+contains reducing substances, we recommend using Glucose Detection Kit II (ab102517). 
+FAQs 
+Will the phenol red in the media affect the assay readout? 
+Very low amounts of media are used for each sample. This will generate a very low 
+background at the best. Please use only media as a background control and subtract this 
+reading from all sample readings to accommodate for the phenol red. 
+Why does the final color development starts as pink, then goes to brown then disappears? 
+This is a very common phenomenon observed with use of the OxiRed™ Probe (contained in 
+the Glucose Probe) and is caused due to excessive analyte concentration in the samples. 
+Therefore, if your glucose samples are too concentrated, you may see this. Please dilute your 
+samples with the Assay Buffer 2 before reanalyzing. 
+Will this kit detect glucose in purified polysaccharide samples? 
+This kit has not been tested in purified polysaccharide samples. The first step of the reaction is 
+specific for glucose so it should be possible. However, background might be an issue so we 
+recommend doing a background control check. 
+ 
+Technical Support 
+Copyright © 2026 Abcam. All Rights Reserved. The Abcam logo is a registered trademark. All 
+information / detail is correct at time of going to print. 
+ 
+For all technical or commercial enquiries please go to: 
+https://www.abcam.com/en-us/contact-us 
+https://www.abcam.cn/contact-us (China) 
+https://www.abcam.co.jp/contact-us (Japan) 
+ 

@@ -11,11 +11,14 @@ Optional env: PORT, WORKERS (steps in parallel, default 3), DURATION (video seco
 OR_TEXT_MODEL, OR_IMAGE_MODEL, OR_VIDEO_MODEL (see orouter.py). Scores and costs are printed here, not shown in the page.
 """
 import difflib
+import hashlib
 import os
 import re
+import json
 import shutil
 import sys
 import threading
+import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -25,8 +28,11 @@ import orouter as O
 import pipeline as R
 
 ROOT = Path(__file__).parent
-WORK, MEDIA = ROOT / "workspace", ROOT / "workspace" / "media"
-MEDIA.mkdir(parents=True, exist_ok=True)
+OUT = ROOT / "out_rag_image"          # every upload makes its own run folder in here
+AUDIO = OUT / "audio"
+AUDIO.mkdir(parents=True, exist_ok=True)
+RUN = {"dir": None}
+SUBS = ("frames", "videos", "keyframes", "steps", "refs", "candidates")
 DUR, EXPVID = int(os.environ.get("DURATION", 10)), os.environ.get("EXPVID_DIR", "expvid_data")
 POOL = ThreadPoolExecutor(int(os.environ.get("WORKERS", 3)))
 R.TECH_SYSTEM += "\nIf the background lists EQUIPMENT AVAILABLE IN THIS LAB, depict only that equipment and describe how it looks."
@@ -46,7 +52,7 @@ TIPS_SYSTEM = (
     "Do not invent numbers or reagents that the protocol does not mention."
 )
 app = Flask(__name__, static_folder=None)
-ST = {"steps": [], "message": "", "equipment": "", "protocol": ""}
+ST = {"steps": [], "message": "", "equipment": "", "protocol": "", "run": ""}
 _idx = {}
 
 
@@ -65,18 +71,56 @@ def say(s, stage):
         ST["message"] = f"Step {s['id']}: {stage}"
     else:
         ST["message"] = f"{sum(x['status'] == 'ready' for x in steps)} of {len(steps)} steps ready"
+    save_run()
 
 
-def keyframes(video, out, i):
+def slug(t, n=40):
+    return re.sub(r"[^a-z0-9]+", "-", str(t).lower()).strip("-")[:n] or "x"
+
+
+def new_run(pdf_name):
+    """out_rag_image/2026-12-07_1530_<protocol-name>/ with frames, videos, keyframes, steps, refs, candidates."""
+    base = OUT / (time.strftime("%Y-%m-%d_%H%M") + "_" + slug(Path(pdf_name).stem, 30))
+    d, k = base, 2
+    while d.exists():
+        d, k = Path(f"{base}-{k}"), k + 1
+    for sub in SUBS:
+        (d / sub).mkdir(parents=True)
+    RUN["dir"] = d
+    return d
+
+
+def save_run():
+    if RUN["dir"]:
+        (RUN["dir"] / "run.json").write_text(json.dumps({k: v for k, v in ST.items() if k != "protocol"}, indent=2), encoding="utf-8")
+
+
+def resume():
+    """After a restart, reopen the newest run so earlier results are still in the page."""
+    runs = sorted(OUT.glob("*/run.json"), key=lambda p: p.stat().st_mtime)
+    if not runs:
+        return
+    d = runs[-1].parent
+    data = json.loads(runs[-1].read_text(encoding="utf-8"))
+    for s in data.get("steps", []):
+        if s["status"] in ("queued", "working"):
+            s["status"], s["stage"] = "idle", "interrupted by a restart"
+    ST.update(data)
+    ST["protocol"] = (d / "protocol.txt").read_text(encoding="utf-8") if (d / "protocol.txt").exists() else ""
+    RUN["dir"] = d
+
+
+def keyframes(video, d, base):
     import cv2
     cap, urls = cv2.VideoCapture(str(video)), []
     n = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
-    for k, f in enumerate((0.02, 0.5, 0.97)):
+    for f, name in zip((0.02, 0.5, 0.97), ("before", "during", "after")):
         cap.set(cv2.CAP_PROP_POS_FRAMES, int(n * f))
         ok, img = cap.read()
         if ok:
-            cv2.imwrite(str(out / f"kf{k}.jpg"), img)
-            urls.append(f"/media/step{i}/kf{k}.jpg")
+            p = d / "keyframes" / f"{base}_{name}.jpg"
+            cv2.imwrite(str(p), img)
+            urls.append(f"/media/{d.name}/keyframes/{p.name}")
     cap.release()
     return urls if len(urls) == 3 else None
 
@@ -116,8 +160,10 @@ def make_tips(s, eq):
 
 def run_step(i):
     s = next(x for x in ST["steps"] if x["id"] == i)
-    out = MEDIA / f"step{i}"
-    out.mkdir(parents=True, exist_ok=True)
+    d, stamp = RUN["dir"], time.strftime("%Y-%m-%d_%H%M%S")
+    work = d / "candidates" / f"step{i:02d}_{stamp}"  # drafts, retries and reference crops of this attempt
+    work.mkdir(parents=True, exist_ok=True)
+    info = {"stamp": stamp, "models": {"text": R.LLM_MODEL, "image": O.IMAGE, "video": O.VIDEO}}
     try:
         s["status"] = "working"
         say(s, "writing the script")
@@ -129,11 +175,12 @@ def run_step(i):
                         soft=True, max_tokens=1200) or {}
         s.update(title=ui.get("title") or s["title"], moves=ui.get("moves") or [p["single_action"]], key_points=ui.get("key_points") or [],
                  expected=ui.get("expected", ""), key_event=p["key_event"], det=[q.strip() for q in eq.split(",") if q.strip()])
+        info["prompts"] = p
         say(s, "writing tips")
         s["tips"] = make_tips(s, eq)
         say(s, "finding real lab clips")
         idx = index()
-        refs = R.retrieve_refs(step, p["single_action"], idx, EXPVID, out, 2, 0.05) if idx else []
+        refs = R.retrieve_refs(step, p["single_action"], idx, EXPVID, work, 2, 0.05) if idx else []
         ex = [{"video": "/clips/" + r["video_path"], "caption": r["caption"], "score": r["score"]} for r in refs]
         for c, sc in (idx.search(step["text"] + " " + p["single_action"], 8, 0.05) if idx else []):  # more real clips for the Examples tab
             if len(ex) >= 6:
@@ -146,14 +193,23 @@ def run_step(i):
                     pass
         s["examples"] = ex
         say(s, "making the first frame and video")
-        frame, video, note = O.make(step, p, refs, out, DUR, eq, lambda m: say(s, m))
+        frame, video, note = O.make(step, p, refs, work, DUR, eq, lambda m: say(s, m))
         print(f"[step {i}] {note}")
-        s["frames"], s["video"], s["status"] = keyframes(video, out, i), f"/media/step{i}/video.mp4", "ready"
+        base = f"step{i:02d}_{slug(s['title'])}_{stamp}"  # e.g. step02_add-staining-solution_2026-12-07_153012
+        shutil.copy(frame, d / "frames" / f"{base}.png")
+        shutil.copy(video, d / "videos" / f"{base}.mp4")
+        for k, r in enumerate(refs, 1):
+            shutil.copy(work / r["image"], d / "refs" / f"{base}_ref{k}.jpg")
+        s["frames"], s["video"], s["status"] = keyframes(d / "videos" / f"{base}.mp4", d, base), f"/media/{d.name}/videos/{base}.mp4", "ready"
+        info.update(note=note, files={"frame": f"frames/{base}.png", "video": f"videos/{base}.mp4"})
         say(s, "done")
     except Exception as ex:
         s["status"] = "failed"
         say(s, f"failed ({ex})")
+        info["error"] = str(ex)
         print(f"[step {i}] FAILED: {ex}")
+    (d / "steps" / f"step{i:02d}_{stamp}.json").write_text(json.dumps({**info, "step": s}, indent=2, default=str), encoding="utf-8")  # scores and costs live here, not in the page
+    save_run()
 
 
 @app.get("/")
@@ -170,12 +226,32 @@ def favicon():
 
 @app.get("/media/<path:p>")
 def media(p):
-    return send_from_directory(MEDIA, p, conditional=True)
+    return send_from_directory(OUT, p, conditional=True)
 
 
 @app.get("/clips/<path:p>")
 def clips(p):
     return send_from_directory(Path(EXPVID).resolve(), p, conditional=True)
+
+
+@app.post("/api/speak")
+def speak():
+    """Narration made by OpenRouter's speech model, so reading aloud does not depend on the browser's own voices. Cached per text."""
+    text = (request.get_json(force=True).get("text") or "").strip()
+    if not text:
+        return jsonify(error="no text"), 400
+    name = hashlib.sha1(f"{O.SPEECH}|{O.VOICE}|{text}".encode()).hexdigest() + ".mp3"
+    if not (AUDIO / name).exists():
+        try:
+            O.speak(text, AUDIO / name)
+        except Exception as ex:
+            return jsonify(error=str(ex)), 502
+    return jsonify(url="/audio/" + name)
+
+
+@app.get("/audio/<path:p>")
+def audio(p):
+    return send_from_directory(AUDIO, p, conditional=True)
 
 
 @app.get("/api/state")
@@ -186,8 +262,10 @@ def state():
 @app.post("/api/upload")
 def upload():
     try:
-        pdf = WORK / "protocol.pdf"
-        request.files["pdf"].save(pdf)
+        f = request.files["pdf"]
+        d = new_run(f.filename or "protocol")
+        pdf = d / "protocol.pdf"
+        f.save(pdf)
         text = R.read_pdf(str(pdf))
         steps = R.extract_steps(text)
         lines, found = protocol_lines(pdf), []
@@ -196,9 +274,9 @@ def upload():
             found.append({"id": s["id"], "text": s["text"], "title": s["text"][:40], "status": "idle", "duration": DUR, "stage": "", "line": line, "page": page})
     except Exception as ex:
         return jsonify(error=str(ex) or "could not read the PDF"), 500
-    shutil.rmtree(MEDIA, ignore_errors=True)
-    MEDIA.mkdir(parents=True)
-    ST.update(protocol=text, equipment=request.form.get("equipment", ""), message=f"Found {len(found)} steps", steps=found)
+    (d / "protocol.txt").write_text(text, encoding="utf-8")
+    ST.update(protocol=text, equipment=request.form.get("equipment", ""), message=f"Found {len(found)} steps", steps=found, run=d.name, pdf_name=f.filename)
+    save_run()
     return state()
 
 
@@ -224,6 +302,8 @@ def free_port(start):
     return start
 
 
+resume()
+
 if __name__ == "__main__":
     if "--models" in sys.argv:  # needs no API key
         raise SystemExit(O.list_models())
@@ -233,6 +313,7 @@ if __name__ == "__main__":
         print("WARNING: OPENROUTER_API_KEY is not set in this terminal. Uploads will fail until you set it and restart.")
     if not (ROOT / "index.html").exists():
         print(f"WARNING: index.html not found next to server.py in {ROOT}.")
+    print(f"Results folder: {OUT}" + (f"  (reopened last run: {RUN['dir'].name})" if RUN["dir"] else ""))
     print(f"Models: text {R.LLM_MODEL} | image {O.IMAGE} | video {O.VIDEO}")
     print(f"\nServer starting. Open {url}\nKeep this window open while you use the page. Press Ctrl+C to stop.\n")
     threading.Timer(1.0, lambda: __import__("webbrowser").open(url)).start()

@@ -1,0 +1,106 @@
+{
+  "stamp": "2026-12-16_182555",
+  "models": {
+    "text": "openai/gpt-6-luna",
+    "image": "bytedance-seed/seedream-5-0-flash",
+    "video": "bytedance/seedance-2.0-mini"
+  },
+  "prompts": {
+    "technical_script": "At the bench, a vial containing the dry Developer Mix B is ready beside Assay Buffer 2 and an ice bath. Use a pipette to draw 220 \u00b5L of Assay Buffer 2 and dispense it into the Developer Mix B vial. The buffer enters the vial and wets the dry mix; the mix dissolves into the liquid as it is reconstituted. Do not add any other reagent or make up a different volume. Once reconstituted, keep the vial on ice during the assay. The visible endpoint is Developer Mix B reconstituted in Assay Buffer 2, with the vial resting on ice. The protocol does not specify a vial size or material, a mixing technique, or a dissolution time, so none is added to the depiction.",
+    "key_event": "Reconstitute Developer Mix B in Assay Buffer 2.",
+    "single_action": "A pipette adds 220 \u00b5L of Assay Buffer 2 to the vial, and the dry Developer Mix B dissolves into it.",
+    "start_state": "The vial of dry Developer Mix B and Assay Buffer 2 are on the bench beside an ice bath.",
+    "visual_score": 4,
+    "aligned": true,
+    "frame_prompt": "A small clear vial holding a thin layer of dry grains rests among crushed ice in a shallow clear plastic tray. A slim hand-held pipette with a clear tip holds a small measured amount of clear liquid above the vial opening, ready to dispense. A large blue-gloved hand steadies the pipette at the center of the view. Live-action documentary footage in a real laboratory, natural light, real nitrile gloves and plastic labware; photorealistic, never cartoon, illustration, 3D render or CGI. One continuous close-up, fixed camera at bench level, soft even lab lighting.",
+    "motion_prompt": "The blue-gloved hand smoothly presses the pipette, sending the measured clear liquid into the vial. The liquid wets the dry grains, which visibly dissolve until the contents look evenly mixed. The vial remains nestled in the ice, and the hand holds the pipette poised above it. All objects stay in view and keep their shape; the camera stays fixed. The clip ends on a held pose."
+  },
+  "note": "frame 100% checks / realism 4/5, video 100% / 4/5, cost $0.76",
+  "files": {
+    "frame": "frames/step04_reconstitute-developer-mix-b_2026-12-16_182555.png",
+    "video": "videos/step04_reconstitute-developer-mix-b_2026-12-16_182555.mp4"
+  },
+  "step": {
+    "id": 4,
+    "text": "Reconstitute Developer Mix B in 220 \u00b5L Assay Buffer 2. Keep on ice during the assay.",
+    "title": "Reconstitute Developer Mix B",
+    "status": "ready",
+    "duration": 10,
+    "stage": "done",
+    "line": "Developer Mix B: Reconstitute in 220 \u00b5L Assay Buffer 2. Keep on ice during the assay.",
+    "page": 1,
+    "moves": [
+      "Add 220 \u00b5L Assay Buffer 2 to the vial.",
+      "Let the dry Developer Mix B dissolve.",
+      "Keep the mix on ice during the assay."
+    ],
+    "key_points": [
+      "Use Assay Buffer 2.",
+      "Reconstitute with 220 \u00b5L.",
+      "Keep on ice during the assay."
+    ],
+    "expected": "Developer Mix B is dissolved in Assay Buffer 2 and kept on ice during the assay.",
+    "key_event": "Reconstitute Developer Mix B in Assay Buffer 2.",
+    "det": [],
+    "tips": [
+      {
+        "text": "Briefly spin the vial at low speed before opening so any dry material near the cap is brought down into the vial.",
+        "cat": "technique",
+        "line": "Reagent Preparation: Briefly centrifuge small vials at low speed prior to opening."
+      },
+      {
+        "text": "Pipette the specified Assay Buffer 2 into the vial carefully, avoiding splashing or loss of the dry mix while dispensing.",
+        "cat": "mistake",
+        "line": "Reconstitute in 220 \u00b5L Assay Buffer 2."
+      },
+      {
+        "text": "Mix gently until the dry material is dissolved; check the vial before use so undissolved material is not left behind.",
+        "cat": "technique",
+        "line": "Reconstitute in 220 \u00b5L Assay Buffer 2."
+      },
+      {
+        "text": "Keep the reconstituted mix on ice while setting up and running the assay, and return it promptly to ice between dispensing steps.",
+        "cat": "technique",
+        "line": "Keep on ice during the assay."
+      }
+    ],
+    "examples": [
+      {
+        "video": "/clips/videos/level_1/61054/clip_36.mp4",
+        "caption": "Dilute the secondary body in assay diluent solution and mix gently.",
+        "score": 0.116
+      },
+      {
+        "video": "/clips/videos/level_1/58892/clip_27.mp4",
+        "caption": "Pipette the appropriate amount of assay buffer into each well of the assay plate.",
+        "score": 0.34
+      },
+      {
+        "video": "/clips/videos/level_1/58283/clip_12.mp4",
+        "caption": "Grow these colonies in a shaking incubator at 220 rpm in 37 degree Celsius for 16 hours.",
+        "score": 0.122
+      },
+      {
+        "video": "/clips/videos/level_1/61013/clip_45.mp4",
+        "caption": "Remove the wafer from the developer and immerse it deionized water for one minute.",
+        "score": 0.119
+      },
+      {
+        "video": "/clips/videos/level_1/2465/clip_45.mp4",
+        "caption": "Now using a multi pipette add 150 microliters of Pico green solution to each well and mix the solution and DNA samples.",
+        "score": 0.111
+      },
+      {
+        "video": "/clips/videos/level_1/57343/clip_36.mp4",
+        "caption": "Then, using a 10-milliliter glass serological pipette, add 7.5 milliliters of TCA to each tube.",
+        "score": 0.097
+      }
+    ],
+    "frames": [
+      "/media/2026-12-16_1750_protocol/keyframes/step04_reconstitute-developer-mix-b_2026-12-16_182555_before.jpg",
+      "/media/2026-12-16_1750_protocol/keyframes/step04_reconstitute-developer-mix-b_2026-12-16_182555_during.jpg",
+      "/media/2026-12-16_1750_protocol/keyframes/step04_reconstitute-developer-mix-b_2026-12-16_182555_after.jpg"
+    ],
+    "video": "/media/2026-12-16_1750_protocol/videos/step04_reconstitute-developer-mix-b_2026-12-16_182555.mp4"
+  }
+}

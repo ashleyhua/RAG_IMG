@@ -1,0 +1,105 @@
+{
+  "stamp": "2026-12-16_175106",
+  "models": {
+    "text": "openai/gpt-6-luna",
+    "image": "bytedance-seed/seedream-5-0-flash",
+    "video": "bytedance/seedance-2.0-mini"
+  },
+  "prompts": {
+    "technical_script": "At the bench, the supplied container of Assay Buffer 2 is still at its stored cold temperature. Keep the buffer in its container and let it stand in the room until it has equilibrated to room temperature, before using it. The protocol gives no equilibration time, so do not assign a fixed waiting period; the endpoint is the buffer reaching room temperature. Nothing is transferred, diluted, mixed, or added during this step. The buffer may look unchanged as it warms: there is no specified color change or other visible reaction. Frame the container resting undisturbed on the bench, with the buffer inside; the action is the passive warming itself, not a dramatic change in appearance. The final state is Assay Buffer 2 at room temperature, ready for use. The protocol does not specify the container\u2019s type, size, or material, so depict only an unspecified supplied container and do not add laboratory equipment.",
+    "key_event": "Equilibrate Assay Buffer 2 to room temperature.",
+    "single_action": "The container of Assay Buffer 2 rests on the bench as the buffer warms to room temperature.",
+    "start_state": "The cold container of Assay Buffer 2 is already resting on the bench.",
+    "visual_score": 1,
+    "aligned": true,
+    "frame_prompt": "A close view of a plain, clear plastic container holding a still, transparent liquid rests upright near the center of a clean laboratory bench. The container is already in place, with its top closed and its sides catching soft, even light. The bench fills the background, keeping the container clearly visible and ready to remain undisturbed as the liquid warms. Live-action documentary footage in a real laboratory, natural light, photorealistic, fixed camera at bench level.",
+    "motion_prompt": "In one continuous fixed shot, the clear liquid rests still inside the container as it gradually warms to the surrounding room temperature. The container remains upright and motionless on the bench, and its appearance stays steady throughout the ten seconds. The action is the quiet warming itself; the clip ends with the container held in the same position."
+  },
+  "note": "frame 100% checks / realism 4/5, video 83% / 4/5, cost $1.52",
+  "files": {
+    "frame": "frames/step02_equilibrate-assay-buffer_2026-12-16_175106.png",
+    "video": "videos/step02_equilibrate-assay-buffer_2026-12-16_175106.mp4"
+  },
+  "step": {
+    "id": 2,
+    "text": "Equilibrate Assay Buffer 2 to room temperature prior to use.",
+    "title": "Equilibrate Assay Buffer",
+    "status": "ready",
+    "duration": 10,
+    "stage": "done",
+    "line": "Equilibrate to room temperature prior to use.",
+    "page": 1,
+    "moves": [
+      "Place Assay Buffer 2 on the bench",
+      "Allow the buffer to warm",
+      "Use after it reaches room temperature"
+    ],
+    "key_points": [
+      "Equilibrate Assay Buffer 2 before use",
+      "Let it reach room temperature"
+    ],
+    "expected": "Assay Buffer 2 rests on the bench and reaches room temperature before use.",
+    "key_event": "Equilibrate Assay Buffer 2 to room temperature.",
+    "det": [],
+    "tips": [
+      {
+        "text": "Let the buffer reach room temperature before dispensing; using it while still cold can make pipetting and assay setup less consistent.",
+        "cat": "technique",
+        "line": "Equilibrate to room temperature prior to use."
+      },
+      {
+        "text": "Once thawed, gently invert or swirl the buffer to ensure it is uniform; avoid vigorous shaking that could introduce bubbles.",
+        "cat": "technique",
+        "line": "Equilibrate to room temperature prior to use."
+      },
+      {
+        "text": "Bring only the volume you expect to use to room temperature, and return the remaining buffer to its specified storage promptly.",
+        "cat": "mistake",
+        "line": "Equilibrate to room temperature prior to use."
+      },
+      {
+        "text": "Check the bottle or aliquot for visible ice before use; a partly frozen solution may not dispense evenly.",
+        "cat": "mistake",
+        "line": "Equilibrate to room temperature prior to use."
+      }
+    ],
+    "examples": [
+      {
+        "video": "/clips/videos/level_1/58892/clip_27.mp4",
+        "caption": "Pipette the appropriate amount of assay buffer into each well of the assay plate.",
+        "score": 0.326
+      },
+      {
+        "video": "/clips/videos/level_1/58290/clip_17.mp4",
+        "caption": "To prepare the compound plates, warm to room temperature 40 milliliters of maintenance medium supplemented with 1% volume-by-volume penicillin streptomycin.",
+        "score": 0.184
+      },
+      {
+        "video": "/clips/videos/level_1/56779/clip_35.mp4",
+        "caption": "Incubate the ovaries in fixation buffer for 15 minutes at room temperature.",
+        "score": 0.176
+      },
+      {
+        "video": "/clips/videos/level_1/63039/clip_11.mp4",
+        "caption": "After adding DNase 1, incubate the suspension for five minutes at room temperature and centrifuge at 600 times G for three minutes at room temperature.",
+        "score": 0.168
+      },
+      {
+        "video": "/clips/videos/level_1/58164/clip_29.mp4",
+        "caption": "After this, allow the plate to incubate at room temperature for five minutes.",
+        "score": 0.167
+      },
+      {
+        "video": "/clips/videos/level_1/201062/clip_20.mp4",
+        "caption": "Now incubate the washed cells in one milliliter of blocking buffer for 30 minutes at room temperature.",
+        "score": 0.166
+      }
+    ],
+    "frames": [
+      "/media/2026-12-16_1750_protocol/keyframes/step02_equilibrate-assay-buffer_2026-12-16_175106_before.jpg",
+      "/media/2026-12-16_1750_protocol/keyframes/step02_equilibrate-assay-buffer_2026-12-16_175106_during.jpg",
+      "/media/2026-12-16_1750_protocol/keyframes/step02_equilibrate-assay-buffer_2026-12-16_175106_after.jpg"
+    ],
+    "video": "/media/2026-12-16_1750_protocol/videos/step02_equilibrate-assay-buffer_2026-12-16_175106.mp4"
+  }
+}

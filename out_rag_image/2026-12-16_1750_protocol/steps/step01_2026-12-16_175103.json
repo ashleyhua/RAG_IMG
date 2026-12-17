@@ -1,0 +1,105 @@
+{
+  "stamp": "2026-12-16_175103",
+  "models": {
+    "text": "openai/gpt-6-luna",
+    "image": "bytedance-seed/seedream-5-0-flash",
+    "video": "bytedance/seedance-2.0-mini"
+  },
+  "prompts": {
+    "technical_script": "At the bench, small, closed vials containing the kit components are ready to be centrifuged. Use a centrifuge with a rotor that accepts the vials; the protocol does not specify vial size or material, centrifuge model, speed, or duration. Keep each vial closed throughout this step. Place the vials in the rotor, then run the centrifuge briefly at low speed. The defining visible action is the rotor turning, carrying the vials around as it spins; do not substitute a hand swirl or a high-speed spin. Let the rotor come fully to a stop before removing the vials. If any contents were caught in a cap or seal, they may now be collected with the rest of the contents at the bottom, though the protocol does not require a particular visible change. At the end of this step, the vials remain closed and are ready to be opened in a later step. Do not open them as part of this action.",
+    "key_event": "centrifuge",
+    "single_action": "The centrifuge spins the closed vials briefly at low speed, then stops.",
+    "start_state": "Small closed vials are already seated in the centrifuge rotor, with the lid open.",
+    "visual_score": 4,
+    "aligned": true,
+    "frame_prompt": "Live-action documentary footage in a real laboratory, close-up at bench level. A compact white-and-gray tabletop spinning machine sits on the bench, its clear hinged lid raised above a dark round holder. Several small clear plastic vials with matching closed caps sit upright and evenly spaced in the holder. The round holder is visible through the open lid, ready to turn with the vials. Soft, even natural laboratory light shows the plastic surfaces and gentle reflections. Fixed camera, photorealistic, real lab materials, simple uncluttered composition.",
+    "motion_prompt": "In one continuous fixed-camera shot, the dark round holder turns slowly, carrying the closed clear vials around in a smooth, brief low-speed spin. The holder gradually slows until it comes fully to rest, with every vial still upright and capped. The movement fills the ten seconds and ends on a steady held view of the stopped holder. Soft, even laboratory light, photorealistic live-action documentary footage."
+  },
+  "note": "frame 100% checks / realism 5/5, video 100% / 4/5, cost $0.76",
+  "files": {
+    "frame": "frames/step01_centrifuge-closed-vials_2026-12-16_175103.png",
+    "video": "videos/step01_centrifuge-closed-vials_2026-12-16_175103.mp4"
+  },
+  "step": {
+    "id": 1,
+    "text": "Briefly centrifuge small vials at low speed prior to opening.",
+    "title": "Centrifuge Closed Vials",
+    "status": "ready",
+    "duration": 10,
+    "stage": "done",
+    "line": "Centrifuge 2 minutes at 4\u00b0C at top speed in a cold microcentrifuge to remove any insoluble material.",
+    "page": 2,
+    "moves": [
+      "Keep vials closed.",
+      "Spin briefly at low speed.",
+      "Wait for the centrifuge to stop."
+    ],
+    "key_points": [
+      "Centrifuge the vials before opening.",
+      "Use low speed and a brief spin."
+    ],
+    "expected": "The closed vials have spun briefly at low speed, and the centrifuge has stopped.",
+    "key_event": "centrifuge",
+    "det": [],
+    "tips": [
+      {
+        "text": "Make sure the vial is capped securely and the outside is dry before spinning; this helps prevent spills and keeps the sample contained.",
+        "cat": "technique",
+        "line": "Reagent Preparation: Briefly centrifuge small vials at low speed prior to opening."
+      },
+      {
+        "text": "Use a rotor or adapter that holds the small vial upright and securely. An ill-fitting vial can wobble or tip during the spin.",
+        "cat": "equipment",
+        "line": "Reagent Preparation: Briefly centrifuge small vials at low speed prior to opening."
+      },
+      {
+        "text": "Balance the vial with a suitable counterbalance before centrifuging, even for a brief spin.",
+        "cat": "technique",
+        "line": "Reagent Preparation: Briefly centrifuge small vials at low speed prior to opening."
+      },
+      {
+        "text": "Avoid extending the spin or increasing the speed to compensate if contents remain on the cap; check that the vial is seated correctly and repeat a brief low-speed spin if needed.",
+        "cat": "mistake",
+        "line": "Reagent Preparation: Briefly centrifuge small vials at low speed prior to opening."
+      }
+    ],
+    "examples": [
+      {
+        "video": "/clips/videos/level_1/59700/clip_22.mp4",
+        "caption": "Briefly spin down the tubes and put them back on ice.",
+        "score": 0.193
+      },
+      {
+        "video": "/clips/videos/level_1/62623/clip_10.mp4",
+        "caption": "Transfer the suspension to a centrifuge and spin at room temperature for 20 minutes at 900 G.",
+        "score": 0.187
+      },
+      {
+        "video": "/clips/videos/level_1/3521/clip_15.mp4",
+        "caption": "Briefly allow the vial to cool enough to be handled and then uncap it while swirling the vial.",
+        "score": 0.17
+      },
+      {
+        "video": "/clips/videos/level_1/57385/clip_10.mp4",
+        "caption": "Next, briefly spin down the pooled hemolymph for 10 seconds.",
+        "score": 0.146
+      },
+      {
+        "video": "/clips/videos/level_1/51846/clip_27.mp4",
+        "caption": "Determine the maximal sustained running speed of each mouse by adjusting the speed and watching the mouse record this speed.",
+        "score": 0.129
+      },
+      {
+        "video": "/clips/videos/level_1/54899/clip_15.mp4",
+        "caption": "Then, briefly agitate the plates and aspirate the buffer.",
+        "score": 0.122
+      }
+    ],
+    "frames": [
+      "/media/2026-12-16_1750_protocol/keyframes/step01_centrifuge-closed-vials_2026-12-16_175103_before.jpg",
+      "/media/2026-12-16_1750_protocol/keyframes/step01_centrifuge-closed-vials_2026-12-16_175103_during.jpg",
+      "/media/2026-12-16_1750_protocol/keyframes/step01_centrifuge-closed-vials_2026-12-16_175103_after.jpg"
+    ],
+    "video": "/media/2026-12-16_1750_protocol/videos/step01_centrifuge-closed-vials_2026-12-16_175103.mp4"
+  }
+}

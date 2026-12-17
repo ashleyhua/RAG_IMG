@@ -1,0 +1,106 @@
+{
+  "stamp": "2026-12-16_182529",
+  "models": {
+    "text": "openai/gpt-6-luna",
+    "image": "bytedance-seed/seedream-5-0-flash",
+    "video": "bytedance/seedance-2.0-mini"
+  },
+  "prompts": {
+    "technical_script": "At the start, the OxiRed\u2122 Probe is a frozen DMSO solution in its vial. Warm the vial at 37\u00b0C until the solution is completely thawed, about 5 minutes; the solid or frozen appearance gives way to a thawed liquid. Once thawed, place the vial on the vortex mixer and vortex briefly. The liquid visibly swirls inside the vial as the mixer runs, bringing the solution into a homogeneous state. Then briefly spin down the vial in a centrifuge so any contents trapped in the cap or seal collect back with the solution. The centrifuge runs briefly and the vial comes to rest. At the end, the OxiRed\u2122 Probe DMSO solution is completely thawed and homogeneous, with any contents from the cap or seal collected down in the vial. Do not extend this step into storing or using the probe; the bench action ends after the brief spin down.",
+    "key_event": "vortex",
+    "single_action": "The thawed vial sits on the vortex mixer as the liquid swirls briefly into a homogeneous solution.",
+    "start_state": "The OxiRed\u2122 Probe vial is thawed and ready beside the vortex mixer.",
+    "visual_score": 5,
+    "aligned": true,
+    "frame_prompt": "A small clear glass vial containing fully thawed, pale clear liquid sits centered on the black rubber cup of a compact benchtop mixer, with a blue-gloved hand gently steadying its upper half. The mixer has a squat white plastic body and a dark top. The vial is upright and ready to vibrate, its liquid visible through the glass. The hand and vial fill most of the close-up, with the mixer directly beneath them. Live-action documentary footage in a real laboratory, fixed bench-level camera, soft even natural light, photorealistic.",
+    "motion_prompt": "The blue-gloved hand holds the vial against the mixer as the device vibrates steadily for the full ten seconds. The pale liquid swirls visibly around the inside of the glass, becoming evenly blended. The hand, vial, and mixer stay centered in one continuous fixed-camera close-up; nothing enters or leaves, and every object keeps its shape. The vibration stops, and the shot ends with the vial held still."
+  },
+  "note": "frame 100% checks / realism 4/5, video 83% / 3/5, cost $1.52",
+  "files": {
+    "frame": "frames/step03_thaw-and-mix-probe_2026-12-16_182529.png",
+    "video": "videos/step03_thaw-and-mix-probe_2026-12-16_182529.mp4"
+  },
+  "step": {
+    "id": 3,
+    "text": "Warm the OxiRed\u2122 Probe DMSO solution at 37\u00b0C until completely thawed (~5 minutes), vortex briefly to create a homogenous solution, and spin down briefly to collect any contents trapped in the cap or seal.",
+    "title": "Thaw and Mix Probe",
+    "status": "ready",
+    "duration": 10,
+    "stage": "done",
+    "line": "Warm the DMSO solution at 37 \u00b0C until completely thawed (~ 5 minutes), vortex briefly to create a homogenous solution, and spin down briefly to collect any contents trapped in the cap or seal.",
+    "page": 1,
+    "moves": [
+      "Warm at 37\u00b0C until completely thawed (~5 minutes).",
+      "Vortex briefly to create a homogeneous solution.",
+      "Spin briefly to collect contents from the cap or seal."
+    ],
+    "key_points": [
+      "Vortex only after thawing.",
+      "Mix until the solution is homogeneous.",
+      "Briefly spin down after vortexing."
+    ],
+    "expected": "The thawed solution is homogeneous, with contents from the cap or seal collected at the bottom.",
+    "key_event": "vortex",
+    "det": [],
+    "tips": [
+      {
+        "text": "Check that the solution is fully thawed before vortexing; any remaining frozen material can make the probe unevenly mixed. Briefly vortex again if the solution still looks nonuniform.",
+        "cat": "technique",
+        "line": "Warm the DMSO solution at 37\u202f\u00b0C until completely thawed (~ 5 minutes), vortex briefly to create a homogenous solution, and spin down briefly to collect any contents trapped in the cap or seal."
+      },
+      {
+        "text": "Keep the vial closed while warming and mixing, and reseal promptly after use. The probe is moisture-sensitive, so avoid leaving it open while preparing the aliquot.",
+        "cat": "mistake",
+        "line": "Warm the DMSO solution at 37\u202f\u00b0C until completely thawed (~ 5 minutes), vortex briefly to create a homogenous solution, and spin down briefly to collect any contents trapped in the cap or seal."
+      },
+      {
+        "text": "After vortexing, briefly centrifuge the closed vial so droplets in the cap or seal return to the bottom; check that the vial is seated securely before spinning.",
+        "cat": "equipment",
+        "line": "Warm the DMSO solution at 37\u202f\u00b0C until completely thawed (~ 5 minutes), vortex briefly to create a homogenous solution, and spin down briefly to collect any contents trapped in the cap or seal."
+      },
+      {
+        "text": "Avoid warming the vial longer than needed once thawed. This limits unnecessary time at elevated temperature before the probe is used.",
+        "cat": "technique",
+        "line": "Warm the DMSO solution at 37\u202f\u00b0C until completely thawed (~ 5 minutes), vortex briefly to create a homogenous solution, and spin down briefly to collect any contents trapped in the cap or seal."
+      }
+    ],
+    "examples": [
+      {
+        "video": "/clips/videos/level_1/59700/clip_22.mp4",
+        "caption": "Briefly spin down the tubes and put them back on ice.",
+        "score": 0.258
+      },
+      {
+        "video": "/clips/videos/level_1/57774/clip_22.mp4",
+        "caption": "Resuspend the cells in 425 microliters of digestion master mix and vortex briefly.",
+        "score": 0.198
+      },
+      {
+        "video": "/clips/videos/level_1/57385/clip_10.mp4",
+        "caption": "Next, briefly spin down the pooled hemolymph for 10 seconds.",
+        "score": 0.194
+      },
+      {
+        "video": "/clips/videos/level_1/200229/clip_7.mp4",
+        "caption": "Afterward, close the newly completed dilution tube and briefly vortex it.",
+        "score": 0.145
+      },
+      {
+        "video": "/clips/videos/level_1/52090/clip_44.mp4",
+        "caption": "Then spin it down at 3,250 G at eight degrees Celsius for 20 minutes.",
+        "score": 0.137
+      },
+      {
+        "video": "/clips/videos/level_1/61124/clip_18.mp4",
+        "caption": "After allowing the sample to incubate overnight, collect liquid from the cap by briefly spinning the tube, then place the tube on a magnetic rack.",
+        "score": 0.132
+      }
+    ],
+    "frames": [
+      "/media/2026-12-16_1750_protocol/keyframes/step03_thaw-and-mix-probe_2026-12-16_182529_before.jpg",
+      "/media/2026-12-16_1750_protocol/keyframes/step03_thaw-and-mix-probe_2026-12-16_182529_during.jpg",
+      "/media/2026-12-16_1750_protocol/keyframes/step03_thaw-and-mix-probe_2026-12-16_182529_after.jpg"
+    ],
+    "video": "/media/2026-12-16_1750_protocol/videos/step03_thaw-and-mix-probe_2026-12-16_182529.mp4"
+  }
+}

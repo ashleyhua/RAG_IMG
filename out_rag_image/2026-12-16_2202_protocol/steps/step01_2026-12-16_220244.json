@@ -1,0 +1,102 @@
+{
+  "stamp": "2026-12-16_220244",
+  "models": {
+    "text": "openai/gpt-6-luna",
+    "image": "bytedance-seed/seedream-5-0-flash",
+    "video": "bytedance/seedance-2.5"
+  },
+  "prompts": {
+    "technical_script": "At the bench, small, still-closed vials are positioned in a centrifuge. Their contents are in the vials, and the vials have not yet been opened. Start the centrifuge and let it run briefly at low speed, as specified by the protocol. The visible event is the centrifuge operating: the vial holder turns, carrying the closed vials around inside the instrument. Do not depict a particular speed, duration, vial material, or additional preparation, since none is specified in this step. When the brief low-speed spin is complete, the centrifuge stops and the vials remain closed. The contents have been briefly centrifuged, and the vials are now in the state required before opening. Keep the shot on this preparation step; do not show opening the vials or any later reagent handling.",
+    "key_event": "Centrifuge the small vials briefly at low speed.",
+    "single_action": "The centrifuge spins the small, closed vials briefly at low speed.",
+    "start_state": "Small, closed vials are already positioned in the centrifuge, ready for a brief low-speed spin.",
+    "visual_score": 4,
+    "aligned": true,
+    "frame_prompt": "Live-action documentary footage in a real laboratory, photorealistic. A compact, rounded gray spinning machine sits on a bench, its clear lid showing a circular holder inside. Several small, pale, cylindrical vials with closed tops are already seated evenly around the holder. The vials are plainly visible through the lid, ready to turn. Fixed bench-level close-up, soft even natural light, simple uncluttered background, with the machine and vials centered and filling the frame. Realistic surfaces and proportions.",
+    "motion_prompt": "In one continuous fixed-camera close-up, the machine turns its inner circular holder at a gentle, steady pace. The small closed vials travel smoothly around inside, staying seated as the holder carries them. After a brief spin, the holder gradually slows and stops with the vials still closed and in place. The machine and vials keep their shape, nothing enters or leaves, and the final view holds still."
+  },
+  "note": "frame 67% checks / realism 5/5, video 100% / 4/5, cost $2.32",
+  "files": {
+    "frame": "frames/step01_briefly-spin-vials_2026-12-16_220244.png",
+    "video": "videos/step01_briefly-spin-vials_2026-12-16_220244.mp4"
+  },
+  "step": {
+    "id": 1,
+    "text": "Briefly centrifuge small vials at low speed prior to opening.",
+    "title": "Briefly Spin Vials",
+    "status": "ready",
+    "duration": 10,
+    "stage": "done",
+    "line": "Centrifuge 2 minutes at 4\u00b0C at top speed in a cold microcentrifuge to remove any insoluble material.",
+    "page": 2,
+    "moves": [
+      "Place the closed vials in the centrifuge",
+      "Set the centrifuge to low speed",
+      "Spin the vials briefly",
+      "Open the vials afterward"
+    ],
+    "key_points": [
+      "Keep vials closed during centrifugation.",
+      "Use low speed and spin briefly.",
+      "Centrifuge before opening."
+    ],
+    "expected": "The small, closed vials have been briefly spun at low speed before opening.",
+    "key_event": "Centrifuge the small vials briefly at low speed.",
+    "det": [],
+    "tips": [
+      {
+        "text": "Check that each vial is fully closed and seated securely before spinning; use an adapter if the vial does not fit snugly in the rotor.",
+        "cat": "equipment",
+        "line": "Reagent Preparation: Briefly centrifuge small vials at low speed prior to opening."
+      },
+      {
+        "text": "Balance the rotor with a vial of similar mass opposite the sample to avoid vibration and uneven spinning.",
+        "cat": "technique",
+        "line": "Reagent Preparation: Briefly centrifuge small vials at low speed prior to opening."
+      },
+      {
+        "text": "Open the vial only after the rotor has stopped, then check that any liquid on the cap or walls has collected at the bottom before pipetting.",
+        "cat": "technique",
+        "line": "Reagent Preparation: Briefly centrifuge small vials at low speed prior to opening."
+      }
+    ],
+    "examples": [
+      {
+        "video": "/clips/videos/level_1/59700/clip_22.mp4",
+        "caption": "Briefly spin down the tubes and put them back on ice.",
+        "score": 0.192
+      },
+      {
+        "video": "/clips/videos/level_1/62623/clip_10.mp4",
+        "caption": "Transfer the suspension to a centrifuge and spin at room temperature for 20 minutes at 900 G.",
+        "score": 0.186
+      },
+      {
+        "video": "/clips/videos/level_1/3521/clip_15.mp4",
+        "caption": "Briefly allow the vial to cool enough to be handled and then uncap it while swirling the vial.",
+        "score": 0.169
+      },
+      {
+        "video": "/clips/videos/level_1/57385/clip_10.mp4",
+        "caption": "Next, briefly spin down the pooled hemolymph for 10 seconds.",
+        "score": 0.145
+      },
+      {
+        "video": "/clips/videos/level_1/51846/clip_27.mp4",
+        "caption": "Determine the maximal sustained running speed of each mouse by adjusting the speed and watching the mouse record this speed.",
+        "score": 0.128
+      },
+      {
+        "video": "/clips/videos/level_1/54899/clip_15.mp4",
+        "caption": "Then, briefly agitate the plates and aspirate the buffer.",
+        "score": 0.121
+      }
+    ],
+    "frames": [
+      "/media/2026-12-16_2202_protocol/keyframes/step01_briefly-spin-vials_2026-12-16_220244_before.jpg",
+      "/media/2026-12-16_2202_protocol/keyframes/step01_briefly-spin-vials_2026-12-16_220244_during.jpg",
+      "/media/2026-12-16_2202_protocol/keyframes/step01_briefly-spin-vials_2026-12-16_220244_after.jpg"
+    ],
+    "video": "/media/2026-12-16_2202_protocol/videos/step01_briefly-spin-vials_2026-12-16_220244.mp4"
+  }
+}

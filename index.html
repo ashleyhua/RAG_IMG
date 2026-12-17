@@ -283,13 +283,23 @@ function nav(n){let i=st.i+n;while(i>=1&&i<=S.length&&st.known.has(i))i+=n;if(i<
  st.i=i;st.p=0;st.play=false;st.more=false;st.lm=-1;list();main();cue.step();const s=S[i-1];say(`Step ${i}. ${s.t}.`+(s.ready?" Say play to start.":" This step is not generated yet."))}
 function repeat(){const s=S[st.i-1];if(!s.ready)return;st.p=0;st.play=true;st.lm=-1;say(`Step ${st.i}. ${s.t}.`);paint()}
 const note=t=>{toast(t);const e=$("#spkmsg");if(e)e.textContent=t};
-function readStep(){const s=S[st.i-1];
+const SILENT="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAESsAACJWAAACABAAZGF0YQAAAAA=";
+const stepText=s=>`Step ${st.i}. ${s.t}.`+(s.line?` The protocol says: ${s.line}`:"")+" "+s.moves.map((m,k)=>`${k+1}. ${m}.`).join(" ")+(s.bul.length?" Key points. "+s.bul.join(". ")+".":"")+(s.exp?" It should look like this: "+s.exp:"");
+function stopAudio(){if(st.audio){st.audio.pause();st.audio=null}if(window.speechSynthesis)speechSynthesis.cancel();st.reading=false}
+function browserRead(text){
  if(!window.speechSynthesis){note("This browser cannot read aloud. Try Chrome, Edge or Safari.");return}
- if(st.reading&&speechSynthesis.speaking){speechSynthesis.cancel();st.reading=false;note("Stopped reading.");return}
- if(!st.snd){st.snd=true;const b=$("#sndbtn");if(b)b.textContent="🔊 Sound on"}
- st.started=0;st.reading=true;note("Reading this step aloud. Press the button again to stop.");
- say(`Step ${st.i}. ${s.t}.`+(s.line?` The protocol says: ${s.line}`:"")+" "+s.moves.map((m,k)=>`${k+1}. ${m}.`).join(" ")+(s.bul.length?" Key points. "+s.bul.join(". ")+".":"")+(s.exp?" It should look like this: "+s.exp:""));
+ st.started=0;st.reading=true;note("Reading this step aloud with the browser voice. Press the button again to stop.");say(text);
  setTimeout(()=>{const Y=window.speechSynthesis;if(Y&&st.reading&&!st.started&&!Y.speaking)note(Y.getVoices().length?"The browser accepted the request but did not start speaking. Check the system volume and that this tab is not muted, or try Chrome or Edge.":"This browser has no speech voices installed, so it cannot read aloud. Try Chrome or Edge.")},2000)}
+async function readStep(){const s=S[st.i-1];
+ if(st.reading||(st.audio&&!st.audio.paused)){stopAudio();note("Stopped reading.");return}
+ if(!st.snd){st.snd=true;const b=$("#sndbtn");if(b)b.textContent="🔊 Sound on"}
+ if(API){const a=new Audio(SILENT);a.play().catch(()=>{});  // unlock audio inside the click, which Safari requires
+  st.reading=true;note("Preparing the voice…");
+  try{const d=await api("/api/speak",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:stepText(s)})});
+   if(!st.reading)return;a.src=d.url;a.onended=()=>{st.audio=null;st.reading=false;st.quiet=Date.now()+900;note("")};
+   a.onerror=()=>{st.reading=false;note("The audio file could not be played.")};st.audio=a;await a.play();note("Reading this step aloud. Press the button again to stop.");return}
+  catch(e){st.audio=null;st.reading=false;note("The AI voice is unavailable ("+String(e.message).slice(0,90)+"). Using the browser voice.")}}
+ browserRead(stepText(s))}
 let rec;
 function mic(){const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){toast("Voice commands are not supported in this browser.");return}
  st.mic=!st.mic;const b=$("#micbtn");b.textContent=st.mic?"🎙 Listening":"🎙 Voice commands";b.classList.toggle("ghost",!st.mic);
@@ -297,8 +307,8 @@ function mic(){const R=window.SpeechRecognition||window.webkitSpeechRecognition;
  rec=new R();rec.continuous=true;rec.onresult=e=>cmd(e.results[e.results.length-1][0].transcript.toLowerCase());rec.onend=()=>{if(st.mic)try{rec.start()}catch{}};
  rec.onerror=e=>{if(e.error==="not-allowed"){st.mic=false;b.textContent="🎙 Voice commands";b.classList.add("ghost");toast("Microphone blocked. Allow it to use voice commands.")}};
  try{rec.start();toast("Listening. Say next, back, repeat, pause, play, read or tips.")}catch{}}
-function cmd(w){const talking=window.speechSynthesis&&(speechSynthesis.speaking||Date.now()<(st.quiet||0));
- if(/\b(stop|pause|quiet)\b/.test(w)){if(window.speechSynthesis)speechSynthesis.cancel();st.play=false;toast("Heard: “"+w.trim()+"”");paint();return}
+function cmd(w){const talking=(window.speechSynthesis&&(speechSynthesis.speaking||Date.now()<(st.quiet||0)))||(st.audio&&!st.audio.paused);
+ if(/\b(stop|pause|quiet)\b/.test(w)){stopAudio();st.play=false;toast("Heard: “"+w.trim()+"”");paint();return}
  if(talking)return;  // the microphone also hears the page's own voice, so commands are ignored while it speaks
  toast("Heard: “"+w.trim()+"”");
  if(/next/.test(w))nav(1);else if(/back|previous/.test(w))nav(-1);else if(/repeat|again/.test(w))repeat();else if(/play|start|resume/.test(w)){const s=S[st.i-1];if(s.ready){if(st.p>=1)st.p=0;st.play=true;paint()}}else if(/read/.test(w))readStep();else if(/tip/.test(w))readAll()}

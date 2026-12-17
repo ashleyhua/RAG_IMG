@@ -21,6 +21,9 @@ ORIGIN = os.environ.get("OPENROUTER_API_ORIGIN", "https://openrouter.ai")
 TEXT = R.LLM_MODEL
 IMAGE = os.environ.get("OR_IMAGE_MODEL", "bytedance-seed/seedream-5-0-flash")
 VIDEO = os.environ.get("OR_VIDEO_MODEL", "bytedance/seedance-2.0-mini")
+# VIDEO = os.environ.get("OR_VIDEO_MODEL", "bytedance/seedance-2.5")
+SPEECH = os.environ.get("OR_SPEECH_MODEL", "mistralai/voxtral-mini-tts-2603")
+VOICE = os.environ.get("OR_SPEECH_VOICE", "en_paul_neutral")
 FRAME_TRIES, ROUNDS, VIDEO_TRIES = (int(os.environ.get(k, d)) for k, d in (("FRAME_TRIES", 2), ("FRAME_ROUNDS", 2), ("VIDEO_TRIES", 2)))
 H = lambda: {"Authorization": f"Bearer {os.environ['OPENROUTER_API_KEY']}", "Content-Type": "application/json"}
 
@@ -215,6 +218,15 @@ def make(step, p, refs, out, dur, equipment, note):
     return frame, video, f"frame {ffrac * 100:.0f}% checks / realism {frl:.0f}/5, video {vfrac * 100:.0f}% / {vrl:.0f}/5" + (f", cost ${cost:.2f}" if cost else "")
 
 
+def speak(text, dest):
+    """Text-to-speech through OpenRouter (priced per character of text). Saves an mp3."""
+    r = requests.post(f"{ORIGIN}/api/v1/audio/speech", headers=H(), timeout=120,
+                      json={"model": SPEECH, "input": text[:4000], "voice": VOICE, "response_format": "mp3"})
+    if r.status_code != 200 or not r.content:
+        raise RuntimeError(f"OpenRouter speech {r.status_code}: {r.text[:200]}")
+    Path(dest).write_bytes(r.content)
+
+
 def list_models():
     """Public endpoints: works without an API key, so you can check feasibility and prices before signing up."""
     g = lambda p: requests.get(f"{ORIGIN}/api/v1/{p}", timeout=60).json()["data"]
@@ -227,5 +239,9 @@ def list_models():
         ref = (m.get("supported_parameters") or {}).get("input_references")
         if ref:
             print(f"  {m['id']:<42} up to {ref.get('max')}")
+    try:
+        print("\nSPEECH MODELS (OR_SPEECH_MODEL, voice in OR_SPEECH_VOICE):\n  " + "\n  ".join(m["id"] for m in g("audio/speech/models")))
+    except Exception:
+        pass
     vis = sorted(m["id"] for m in g("models") if "image" in (m.get("architecture") or {}).get("input_modalities", []) and "text" in (m.get("architecture") or {}).get("output_modalities", []))
     print("\nTEXT + VISION MODELS (OR_TEXT_MODEL / OR_VLM_MODEL), first 40:\n  " + "\n  ".join(vis[:40]))
